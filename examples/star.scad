@@ -29,11 +29,9 @@ assert(hub_diameter / 2 < inner_radius, "hub_diameter must fit inside the inner 
 assert(bar_width >= MIN_WALL, "bar_width is too thin to print");
 
 module star() {
-    linear_extrude(thickness) {
-        rim();
-        struts();
-        circle(d = hub_diameter);
-    }
+    linear_extrude(thickness) rim();
+    linear_extrude(thickness) struts();
+    linear_extrude(thickness) circle(d = hub_diameter);
 }
 
 module rim() {
