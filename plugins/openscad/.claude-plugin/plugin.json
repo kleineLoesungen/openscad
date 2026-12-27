@@ -1,0 +1,8 @@
+{
+  "name": "openscad",
+  "version": "0.1.0",
+  "description": "Aufbau, Formatierung und Druckregeln für OpenSCAD-Modelle",
+  "author": {
+    "name": "kleineLoesungen"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "kleineloesungen-openscad",
+  "description": "OpenSCAD-Skill für Claude Code",
+  "owner": {
+    "name": "kleineLoesungen"
+  },
+  "plugins": [
+    {
+      "name": "openscad",
+      "source": "./plugins/openscad",
+      "description": "Aufbau, Formatierung und Druckregeln für OpenSCAD-Modelle"
+    }
+  ]
+}
