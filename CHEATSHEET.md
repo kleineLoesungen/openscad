@@ -116,7 +116,7 @@ linear_extrude(5)
 | `scale([1, 1, 2])` / `resize([20, 0, 0])` | Skalieren / auf Maß bringen |
 | `offset(r = 2)` | 2D vergrößern, Ecken rund |
 | `offset(delta = -2)` | 2D verkleinern, Ecken spitz |
-| `color("red")` / `color("red", 0.4)` | Farbe / halb transparent, nur Anzeige |
+| `color("red")` | Farbe |
 
 Ein Befehl wirkt nur auf das **eine Objekt oder den einen `{ }`-Block danach**. Die Kette liest sich von innen nach außen:
 
@@ -156,8 +156,6 @@ rotate(45) translate([20, 0]) square(10);   // erst verschieben, dann um den Nul
 - **2D und 3D nicht mischen.** Erst extrudieren, dann kombinieren.
 - **Flimmernde Flächen bei `difference()`:** Das Werkzeug muss auf beiden Seiten herausragen.
 - **`[0 : n]` hat n + 1 Schritte.** Im Kreis deshalb `[0 : n - 1]`.
-- **`%` wirkt nicht auf gefärbte Teile.** `color()` macht sie wieder deckend, `#` funktioniert weiter. Farben zur Fehlersuche abschalten, siehe Rezept „Baugruppe“.
-- **Farben fehlen im STL**, in Version 2021.01 auch nach F6.
 - **Echte Spitzen** kann eine 0,4-mm-Düse nicht drucken, der Slicer kürzt sie.
 
 ## Rezepte
@@ -273,50 +271,6 @@ linear_extrude(height = 15, scale = 0)
             [r * cos(w), r * sin(w)]
     ]);
 ```
-
-**Baugruppe mit abschaltbaren Farben und Einzelteilen**
-
-```openscad
-/* [View] */
-// Show everything or a single part for export
-part = "assembly"; // [assembly, base, axle]
-// Turn off while debugging with %
-with_colors = true;
-
-/* [Hidden] */
-$fn = 64;
-base_height = 10;
-axle_diameter = 8;
-clearance = 0.2; // gap per side
-
-module assembly() {
-    tint("SteelBlue") base();
-    tint("Orange") axle();
-}
-
-module base() {
-    linear_extrude(base_height)
-        difference() {
-            circle(d = 40);
-            circle(d = axle_diameter + 2 * clearance);
-        }
-}
-
-module axle() {
-    linear_extrude(base_height + 15) circle(d = axle_diameter);
-}
-
-module tint(name) {
-    if (with_colors) color(name) children();
-    else children();
-}
-
-if (part == "assembly") assembly();
-if (part == "base") base();
-if (part == "axle") axle();
-```
-
-Ein Teil exportieren: `openscad -o axle.stl -D 'part="axle"' model.scad`
 
 Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](examples/star.scad)
 

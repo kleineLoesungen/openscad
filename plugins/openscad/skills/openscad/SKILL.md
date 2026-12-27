@@ -16,7 +16,7 @@ Eine Datei pro Modell, Dateiname in `kebab-case.scad`. Immer in dieser Reihenfol
 3. **`/* [Hidden] */`:** `$fn`, Konstanten, abgeleitete Werte.
 4. **Prüfungen** mit `assert()`.
 5. **Module:** zuerst das Hauptmodul als Übersicht, darunter die Bauteile, zuletzt Hilfsfunktionen.
-6. **Genau ein Aufruf** des Hauptmoduls als letzte Zeile (Ausnahme: [Baugruppen](#baugruppen)).
+6. **Genau ein Aufruf** des Hauptmoduls als letzte Zeile.
 
 ```openscad
 // Round coaster with a raised rim.
@@ -85,21 +85,6 @@ coaster();
 - **Ein Modul pro Bauteil.** Wiederholungen als `for`-Schleife, nicht kopiert.
 - **Schnittkörper ragen heraus:** Bei 3D-`difference()` steht das Werkzeug auf beiden Seiten 1 mm über. Teile, die verbunden sein sollen, überlappen.
 - Rundungen in 2D: `offset(r = radius) offset(delta = -radius)`. `minkowski()` in 3D vermeiden, es ist langsam und verändert die Außenmaße.
-
-## Baugruppen
-
-Nur für Modelle aus mehreren getrennt gedruckten Teilen. Einteilige Modelle bleiben ohne Farbe.
-
-- **Parameter `part`** wählt die Ansicht: `"assembly"` zeigt alles zusammengesetzt, jeder andere Wert genau ein Teil in Drucklage. Die `if (part == …)`-Zeilen ersetzen den einen Aufruf am Dateiende.
-- **Farbe nur in der Baugruppe**, nie im Modul eines Bauteils, und nur zur Unterscheidung.
-- **Farbe ist abschaltbar:** Parameter `with_colors` und ein Modul `tint()`. Grund: `color()` hebt die Transparenz von `%` auf und stört damit die Fehlersuche.
-
-```openscad
-module tint(name) {
-    if (with_colors) color(name) children();
-    else children();
-}
-```
 
 ## Druckregeln
 
