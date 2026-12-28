@@ -1,0 +1,48 @@
+import { t } from './i18n.ts'
+
+type Attributes = Record<string, string | boolean | ((event: Event) => void)>
+
+/**
+ * Creates an element. Children are added as text, never as HTML, so content cannot inject code.
+ * Example: `element('a', { href: '#/skill' }, 'Skill')`
+ */
+export function element<Tag extends keyof HTMLElementTagNameMap>(
+  tag: Tag,
+  attributes: Attributes = {},
+  ...children: (Node | string)[]
+): HTMLElementTagNameMap[Tag] {
+  const node = document.createElement(tag)
+  for (const [name, value] of Object.entries(attributes)) {
+    if (typeof value === 'function') node.addEventListener(name, value)
+    else if (typeof value === 'boolean') node.toggleAttribute(name, value)
+    else node.setAttribute(name, value)
+  }
+  node.append(...children)
+  return node
+}
+
+const COPIED_MESSAGE_MS = 1500
+
+export function copyButton(text: string): HTMLButtonElement {
+  const button = element('button', { type: 'button', 'aria-live': 'polite' }, t('copy'))
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      button.textContent = t('copied')
+    } catch {
+      button.textContent = t('copyFailed')
+    }
+    setTimeout(() => {
+      button.textContent = t('copy')
+    }, COPIED_MESSAGE_MS)
+  })
+  return button
+}
+
+export const codeBlock = (code: string): HTMLElement =>
+  element(
+    'div',
+    { class: 'code' },
+    element('pre', { tabindex: '0' }, element('code', {}, code)),
+    copyButton(code),
+  )

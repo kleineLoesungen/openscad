@@ -1,0 +1,454 @@
+/* Technical drawing: blue ink on graph paper (light), chalk on blueprint (dark). */
+/* Registered as colours, so that the 3D view reads the value of the current theme. */
+@property --filament {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e279b0;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b3b6f;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c3d1e8;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f7fc, #14315a);
+  --sheet: light-dark(#ffffff, #193a68);
+  --ink: light-dark(#1b3b6f, #e3edfb);
+  --ink-soft: light-dark(#4c668f, #a9c0e2);
+  --line: light-dark(#c3d1e8, #3b5f94);
+  --filament: light-dark(#e279b0, #ef94c4);
+  --accent: light-dark(#a82a71, #ffb3da);
+  --on-accent: light-dark(#ffffff, #14315a);
+  --graph:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 20px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20px 100%;
+  font:
+    16px / 1.55 ui-monospace,
+    "Cascadia Code",
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must win over any display value */
+  display: none !important;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  accent-color: var(--accent);
+}
+
+h1,
+h2,
+p,
+ul,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  max-width: 36ch;
+}
+h2 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--sheet);
+  border: 1px solid var(--ink-soft);
+  padding: 0.3rem 0.65rem;
+}
+button {
+  cursor: pointer;
+}
+button:hover:enabled {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.primary:hover:enabled {
+  color: var(--on-accent);
+  filter: brightness(1.1);
+}
+
+/* Header and footer */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+nav a {
+  text-decoration: none;
+}
+nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.switches {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+main {
+  padding: 2rem 0 4rem;
+  min-height: 70vh;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0 2rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.lead {
+  margin-top: 0.5rem;
+  max-width: 65ch;
+}
+
+/* Model list */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+.filter input {
+  flex: 0 1 20rem;
+  min-width: 0;
+}
+.tag[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  text-decoration: none;
+}
+.sheet:hover {
+  border-color: var(--accent);
+  color: inherit;
+}
+.drawing {
+  position: relative;
+  background: var(--graph);
+}
+.drawing img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  padding: 0.5rem 1rem 2.25rem;
+}
+.title-block {
+  flex: 1;
+  border-top: 2px solid var(--ink);
+  padding: 0.75rem 1rem;
+}
+.title-block p {
+  font-size: 0.875rem;
+}
+.tags {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+/* Measurement with arrow line, as on a drawing */
+.dimension {
+  position: absolute;
+  inset: auto 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.dimension:empty {
+  display: none;
+}
+.dimension::before,
+.dimension::after {
+  content: "";
+  flex: 1;
+  height: 9px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+.dimension::before {
+  border-left: 1px solid var(--ink);
+}
+.dimension::after {
+  border-right: 1px solid var(--ink);
+}
+
+/* Covers the grid of the print bed behind the numbers. */
+.stage .dimension {
+  inset: auto 0 0;
+  padding: 0.3rem 1rem;
+  background: var(--sheet);
+}
+
+/* Model page */
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+.stage {
+  position: sticky;
+  top: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+}
+.view {
+  height: min(70vh, 38rem);
+}
+.view canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.stage button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  font-size: 0.8rem;
+}
+.status {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.75rem;
+  right: 12rem;
+  font-size: 0.875rem;
+}
+.failed .status {
+  color: var(--accent);
+  font-weight: 600;
+}
+.failed canvas {
+  opacity: 0.25;
+}
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+fieldset {
+  border: 0;
+  border-top: 1px solid var(--ink-soft);
+  margin: 0 0 1rem;
+  padding: 0.5rem 0 0;
+  min-width: 0;
+}
+legend {
+  padding: 0 0.6rem 0 0;
+  font-weight: 700;
+}
+.field {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+}
+.field code {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+.field input[type="checkbox"] {
+  justify-self: start;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.slider input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.slider input[type="number"] {
+  width: 5.5rem;
+}
+.list {
+  display: flex;
+  gap: 0.5rem;
+}
+.list input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Templates and skill */
+.blocks {
+  margin-top: 1.5rem;
+}
+.block {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.block-image {
+  background: var(--graph);
+  align-self: start;
+}
+.block-image:empty {
+  background: none;
+}
+.block-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.block-text {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  font-size: 0.9rem;
+}
+.block-text p {
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+details {
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.code {
+  position: relative;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+.code pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+}
+.code button {
+  display: block;
+  margin: 0 1rem 0.9rem;
+  font-size: 0.8rem;
+}
+.prose {
+  max-width: 46rem;
+}
+.prose h2 {
+  margin-top: 2rem;
+}
+.prose ul {
+  padding-left: 1.25rem;
+  margin: 1rem 0;
+}
+.prose > p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 52rem) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    position: relative;
+    top: 0;
+  }
+  .view {
+    height: 55vh;
+  }
+}
+@media (max-width: 36rem) {
+  .switches {
+    margin-left: 0;
+  }
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .block-image {
+    width: 10rem;
+  }
+}

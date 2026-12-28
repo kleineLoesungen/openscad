@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { beforeEach, test } from 'node:test'
+import { publishModels } from '../build/models.ts'
+
+const FRONT_MATTER = `/* ---
+public_page: true
+title_de: Würfel
+title_en: Cube
+description_de: Ein Würfel
+description_en: A cube
+tags: test
+--- */
+`
+const CUBE = `${FRONT_MATTER}/* [Cube] */
+// Edge length (mm)
+edge = 20; // [5:1:40]
+cube([edge, edge, 10]);`
+
+let modelFolder: string
+let siteFolder: string
+
+beforeEach(async () => {
+  modelFolder = await mkdtemp(join(tmpdir(), 'models-'))
+  siteFolder = await mkdtemp(join(tmpdir(), 'site-'))
+  await mkdir(join(siteFolder, 'images'))
+})
+
+const saveModel = (name: string, source: string) => writeFile(join(modelFolder, name), source)
+const publish = () => publishModels(modelFolder, siteFolder)
+
+test('publishes a public model with size, parameters and files', async () => {
+  await saveModel('cube.scad', CUBE)
+  const [model] = await publish()
+  assert.equal(model?.id, 'cube')
+  assert.deepEqual(model?.size, [20, 20, 10])
+  assert.deepEqual(
+    model?.parameters.map(({ name, group }) => [name, group]),
+    [['edge', 'Cube']],
+  )
+  assert.deepEqual(await readdir(join(siteFolder, 'images')), ['cube.png'])
+})
+
+test('keeps drafts away from the website, even broken ones', async () => {
+  await saveModel('draft.scad', CUBE.replace('true', 'false'))
+  await saveModel('sketch.scad', 'cube(')
+  assert.deepEqual(await publish(), [])
+  assert.deepEqual(await readdir(join(siteFolder, 'models')), [])
+})
+
+const rejected: [string, string, RegExp][] = [
+  ['a syntax error', `${FRONT_MATTER}cube(`, /cube\.scad/],
+  ['a failed check', `${FRONT_MATTER}assert(false, "too thin"); cube(1);`, /too thin/],
+  ['a parameter without description', `${FRONT_MATTER}edge = 5;\ncube(edge);`, /edge/],
+  ['a second file', `${FRONT_MATTER}use <lib.scad>\ncube(1);`, /single file/],
+  ['text, which has no font in the browser', `${FRONT_MATTER}text("Hi");`, /fonts/],
+]
+for (const [reason, source, message] of rejected) {
+  test(`rejects a public model with ${reason}`, async () => {
+    await saveModel('cube.scad', source)
+    await assert.rejects(publish(), message)
+  })
+}
+
+test('reports the problems of all models at once', async () => {
+  await saveModel('first.scad', `${FRONT_MATTER}cube(`)
+  await saveModel('Second.scad', CUBE)
+  await assert.rejects(publish(), /Second\.scad[\s\S]*first\.scad/)
+})

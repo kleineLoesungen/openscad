@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { strFromU8, unzipSync } from 'fflate'
+import type { Model, Parameter } from '../src/catalog.ts'
+import { languageOfSystem } from '../src/i18n.ts'
+import { create3mf } from '../src/models/export-3mf.ts'
+import { measureSize, parseStl } from '../src/models/mesh.ts'
+import { limitNumber, toDefinitions } from '../src/models/parameters.ts'
+import { collectTags, filterModels } from '../src/models/search.ts'
+import { findErrorMessage, renderStl } from '../src/openscad.ts'
+
+const model = (id: string, title: string, tags: string[]): Model => ({
+  id,
+  title: { de: title, en: id },
+  description: { de: '', en: '' },
+  tags,
+  size: [1, 1, 1],
+  parameters: [],
+})
+const models = [
+  model('star', 'Stern', ['decoration', 'christmas']),
+  model('hook', 'Haken', ['wall']),
+]
+const found = (text: string, tags: string[] = []) =>
+  filterModels(models, { text, tags }).map(({ id }) => id)
+
+test('finds models by title in both languages', () => {
+  assert.deepEqual(found('ster'), ['star'])
+  assert.deepEqual(found('STAR'), ['star'])
+})
+
+test('needs every selected tag and every word', () => {
+  assert.deepEqual(found('', ['decoration', 'christmas']), ['star'])
+  assert.deepEqual(found('', ['decoration', 'wall']), [])
+  assert.deepEqual(found('stern haken'), [])
+})
+
+test('lists every tag once, sorted', () => {
+  assert.deepEqual(collectTags(models), ['christmas', 'decoration', 'wall'])
+})
+
+test('uses English for every system language except German', () => {
+  assert.equal(languageOfSystem('de-AT'), 'de')
+  assert.equal(languageOfSystem('fr-FR'), 'en')
+})
+
+test('OpenSCAD understands every kind of value', async () => {
+  const definitions = toDefinitions({ size: [10, 20], is_flat: true, name: 'a "b"' })
+  const source = `size = [1, 1]; is_flat = false; name = "";
+    assert(name == "a \\"b\\""); cube([size[0], size[1], is_flat ? 1 : 9]);`
+  assert.deepEqual(measureSize(parseStl(await renderStl(source, definitions))), [10, 20, 1])
+})
+
+test('keeps numbers in their range and replaces empty input', () => {
+  const parameter: Parameter = { name: 'a', group: '', type: 'number', initial: 5, min: 1, max: 9 }
+  assert.equal(limitNumber(20, parameter), 9)
+  assert.equal(limitNumber(Number.NaN, parameter), 5)
+})
+
+test('shows the text of a failed assert', () => {
+  const log = [`ERROR: Assertion '(a < b)' failed: "a is too big" in file model.scad, line 3`]
+  assert.equal(findErrorMessage(log), 'a is too big')
+})
+
+test('writes a closed mesh with shared corners as 3MF', async () => {
+  const file = unzipSync(create3mf(parseStl(await renderStl('cube(10);'))))
+  const xml = strFromU8(file['3D/3dmodel.model'] ?? new Uint8Array())
+  assert.equal(xml.match(/<vertex /g)?.length, 8)
+  assert.equal(xml.match(/<triangle /g)?.length, 12)
+})
+
+test('leaves out triangles without area', () => {
+  const triangles = new Float32Array([0, 0, 0, 0, 0, 0, 1, 1, 1])
+  const file = unzipSync(create3mf(triangles))
+  assert.doesNotMatch(strFromU8(file['3D/3dmodel.model'] ?? new Uint8Array()), /<triangle /)
+})
