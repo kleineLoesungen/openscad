@@ -18,7 +18,8 @@ const CONTENT_TYPES: Record<string, string> = {
 createServer(async ({ url = '/' }, response) => {
   const { pathname } = new URL(url, 'http://localhost')
   // normalize() on an absolute path removes "..", so requests cannot leave the site folder
-  const path = join(site, normalize(pathname === '/' ? '/index.html' : pathname))
+  const file = pathname.endsWith('/') ? `${pathname}index.html` : pathname
+  const path = join(site, normalize(file))
   try {
     const content = await readFile(path)
     const type = CONTENT_TYPES[extname(path)] ?? 'application/octet-stream'

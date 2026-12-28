@@ -11,6 +11,9 @@ title_en:
 description_de:
 description_en:
 tags:
+makerworld:
+printables:
+thingiverse:
 --- */
 
 // Short description of the model.

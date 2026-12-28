@@ -42,6 +42,6 @@ test('new_model starts as a draft with every entry for the website', async () =>
 
   const filled = code
     .replace('public_page: false', 'public_page: true')
-    .replace(/^(\w+):$/gm, '$1: x')
+    .replace(/^((title|description)_..|tags):$/gm, '$1: x')
   assert.deepEqual(readModelFrontMatter(filled)?.tags, ['x'])
 })

@@ -1,5 +1,7 @@
 /** Data that the build writes to catalog.json and the website reads. */
 
+import type { Platform } from './platforms.ts'
+
 export type Language = 'de' | 'en'
 export type Translated = Record<Language, string>
 
@@ -27,6 +29,8 @@ export interface Model {
   title: Translated
   description: Translated
   tags: string[]
+  /** The same model on other platforms. */
+  platformLinks: Partial<Record<Platform, string>>
   size: Size
   parameters: Parameter[]
 }

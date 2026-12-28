@@ -17,6 +17,7 @@ test('reads the entries of a public model', () => {
     title: { de: 'Stern', en: 'Star' },
     description: { de: 'Flach: mit Nabe', en: 'Flat' },
     tags: ['decoration', 'wall-mount'],
+    platformLinks: {},
   })
 })
 
@@ -44,6 +45,27 @@ test('rejects unknown entries, for example typing errors', () => {
 test('rejects tags in square brackets, because OpenSCAD reads them as a group', () => {
   const source = publicModel.replace('decoration, wall-mount', '[decoration]')
   assert.throws(() => readModelFrontMatter(source), /lower case/)
+})
+
+const withLink = (line: string) => publicModel.replace('--- */', `${line}\n--- */`)
+
+test('reads links to platforms and ignores empty ones', () => {
+  const source = withLink('printables: https://www.printables.com/model/1-star\nthingiverse:')
+  assert.deepEqual(readModelFrontMatter(source)?.platformLinks, {
+    printables: 'https://www.printables.com/model/1-star',
+  })
+})
+
+test('rejects links that do not belong to the platform', () => {
+  const wrongLinks = [
+    'makerworld: https://www.printables.com/model/1',
+    'makerworld: https://notmakerworld.com/1',
+    'makerworld: http://makerworld.com/1',
+    'makerworld: javascript:alert(1)',
+  ]
+  for (const line of wrongLinks) {
+    assert.throws(() => readModelFrontMatter(withLink(line)), /must be a link like/)
+  }
 })
 
 test('separates the entries of a template from its code', () => {

@@ -1,4 +1,5 @@
-import type { Translated } from '../src/catalog.ts'
+import type { Model, Translated } from '../src/catalog.ts'
+import { platformKeys, platforms } from '../src/platforms.ts'
 
 /** What the website shows about models and templates. */
 export interface TemplateFrontMatter {
@@ -8,13 +9,14 @@ export interface TemplateFrontMatter {
 
 export interface ModelFrontMatter extends TemplateFrontMatter {
   title: Translated
+  platformLinks: Model['platformLinks']
 }
 
 /** Problem in a model or template; the message tells the author what to change. */
 export class FileError extends Error {}
 
 const TEMPLATE_KEYS = ['description_de', 'description_en', 'tags']
-const MODEL_KEYS = ['public_page', 'title_de', 'title_en', ...TEMPLATE_KEYS]
+const MODEL_KEYS = ['public_page', 'title_de', 'title_en', ...TEMPLATE_KEYS, ...platformKeys]
 
 /** Lower case words joined by hyphens, for example `wall-mount`. */
 export const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -37,7 +39,11 @@ export function readModelFrontMatter(source: string): ModelFrontMatter | undefin
     throw new FileError('public_page must be true or false')
   }
   if (isPublic === 'false') return undefined
-  return { title: requireTranslated(entries, 'title'), ...readSharedEntries(entries) }
+  return {
+    title: requireTranslated(entries, 'title'),
+    ...readSharedEntries(entries),
+    platformLinks: readPlatformLinks(entries),
+  }
 }
 
 /**
@@ -67,6 +73,23 @@ function requireEntry(entries: Entries, key: string): string {
   const value = entries.get(key)
   if (!value) throw new FileError(`${key} is missing`)
   return value
+}
+
+/** Links are optional. Checking the domain finds links that were put into the wrong line. */
+function readPlatformLinks(entries: Entries): Model['platformLinks'] {
+  const links: Model['platformLinks'] = {}
+  for (const key of platformKeys) {
+    const link = entries.get(key)
+    if (!link) continue
+    const { domain } = platforms[key]
+    const url = URL.parse(link)
+    const isOnPlatform = url?.hostname === domain || url?.hostname.endsWith(`.${domain}`)
+    if (url?.protocol !== 'https:' || !isOnPlatform) {
+      throw new FileError(`${key} must be a link like https://${domain}/…, found "${link}"`)
+    }
+    links[key] = url.href
+  }
+  return links
 }
 
 function parseEntries(block: string, allowedKeys: string[]): Entries {

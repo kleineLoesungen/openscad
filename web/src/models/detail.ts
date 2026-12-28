@@ -1,7 +1,8 @@
 import type { Model } from '../catalog.ts'
-import { element } from '../dom.ts'
+import { copyButton, element } from '../dom.ts'
 import { t, translate } from '../i18n.ts'
-import { links } from '../links.ts'
+import { directLink, links } from '../links.ts'
+import { platformKeys, platforms } from '../platforms.ts'
 import { customizer } from './customizer.ts'
 import { RenderEngine, type RenderResult } from './engine.ts'
 import { create3mf } from './export-3mf.ts'
@@ -28,6 +29,7 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
     back,
     element('h1', {}, translate(model.title)),
     element('p', { class: 'lead' }, translate(model.description)),
+    sharing(model),
     element(
       'div',
       { class: 'workbench' },
@@ -41,6 +43,20 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
     stopRendering()
     viewer?.dispose()
   }
+}
+
+/** Links to the model on other platforms and the address to use there. */
+function sharing({ id, platformLinks }: Model): HTMLElement {
+  const anchors = platformKeys.flatMap((key) => {
+    const href = platformLinks[key]
+    return href ? [element('a', { href }, platforms[key].name)] : []
+  })
+  return element(
+    'p',
+    { class: 'sharing' },
+    ...(anchors.length > 0 ? [t('alsoOn'), ...anchors] : []),
+    copyButton(directLink('models', id), t('copyLink')),
+  )
 }
 
 type Stage = ReturnType<typeof createStage>

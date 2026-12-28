@@ -1,6 +1,6 @@
 import type { Catalog } from './catalog.ts'
 import { element } from './dom.ts'
-import { currentLanguage, t, toggleLanguage } from './i18n.ts'
+import { currentLanguage, t, toggleLanguage, translate } from './i18n.ts'
 import { links } from './links.ts'
 import { showModel } from './models/detail.ts'
 import { modelList } from './models/list.ts'
@@ -25,20 +25,31 @@ async function start() {
   showCurrentPage()
 }
 
-/** Addresses: #/models, #/models/star, #/templates, #/skill */
+/**
+ * Addresses: #/models, #/models/star, #/templates, #/templates/slot, #/skill
+ * Pages like models/star/ have no hash and name their entry in <meta name="route">.
+ */
 function showPage(catalog: Catalog) {
   leavePage()
   leavePage = () => {}
-  const [section = 'models', id] = location.hash.replace(/^#\//, '').split('/').filter(Boolean)
+  const pageRoute = document.querySelector<HTMLMetaElement>('meta[name="route"]')?.content ?? ''
+  const route = location.hash.replace(/^#\//, '') || pageRoute
+  const [section = 'models', id] = route.split('/').filter(Boolean)
   document.documentElement.lang = currentLanguage()
-  document.title = t('pageTitle')
+  document.title = pageTitle(catalog, section, id)
 
   const main = element('main')
   document.body.replaceChildren(header(section, catalog), main, footer())
-  if (section === 'templates') main.append(templatePage(catalog.templates))
+  if (section === 'templates') main.append(templatePage(catalog.templates, id))
   else if (section === 'skill') main.append(skillPage())
   else if (id) leavePage = showModel(main, catalog.models, id)
   else main.append(modelList(catalog.models))
+}
+
+function pageTitle(catalog: Catalog, section: string, id: string | undefined): string {
+  const model = catalog.models.find((candidate) => candidate.id === id)
+  if (section === 'models' && model) return translate(model.title)
+  return section === 'templates' && id ? id : t('pageTitle')
 }
 
 function header(section: string, catalog: Catalog): HTMLElement {

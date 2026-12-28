@@ -2,6 +2,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { build } from 'esbuild'
 import type { Catalog } from '../src/catalog.ts'
+import { createDirectPages } from './direct-pages.ts'
 import { FileError } from './front-matter.ts'
 import { publishModels } from './models.ts'
 import { publishTemplates } from './templates.ts'
@@ -24,6 +25,7 @@ async function buildSite() {
     ),
   }
   await writeFile(join(site, 'catalog.json'), JSON.stringify(catalog))
+  await createDirectPages(catalog, site)
   await bundleScripts()
 }
 

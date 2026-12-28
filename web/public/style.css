@@ -255,6 +255,17 @@ footer {
   background: var(--sheet);
 }
 
+/* Links to other platforms and buttons for copying */
+.sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.lead + .sharing {
+  margin-top: 0.9rem;
+}
+
 /* Model page */
 .back {
   display: inline-block;

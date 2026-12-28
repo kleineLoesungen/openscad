@@ -19,6 +19,12 @@ export const texts = {
     de: 'Nichts passt dazu. Suche kürzen oder Tags abwählen.',
     en: 'Nothing matches. Shorten the search or deselect tags.',
   },
+  alsoOn: { de: 'Auch auf', en: 'Also on' },
+  allTemplates: { de: 'Alle Vorlagen', en: 'All templates' },
+  templateNotFound: {
+    de: 'Diese Vorlage gibt es hier nicht.',
+    en: 'This template does not exist here.',
+  },
   back: { de: 'Alle Modelle', en: 'All models' },
   notFound: {
     de: 'Dieses Modell gibt es hier nicht.',
@@ -41,6 +47,7 @@ export const texts = {
   },
   view3d: { de: '3D-Ansicht des Modells', en: '3D view of the model' },
   copy: { de: 'Kopieren', en: 'Copy' },
+  copyLink: { de: 'Link kopieren', en: 'Copy link' },
   copied: { de: 'Kopiert', en: 'Copied' },
   copyFailed: { de: 'Bitte von Hand kopieren', en: 'Please copy by hand' },
   templatesIntro: {

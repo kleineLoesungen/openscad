@@ -23,8 +23,8 @@ export function element<Tag extends keyof HTMLElementTagNameMap>(
 
 const COPIED_MESSAGE_MS = 1500
 
-export function copyButton(text: string): HTMLButtonElement {
-  const button = element('button', { type: 'button', 'aria-live': 'polite' }, t('copy'))
+export function copyButton(text: string, label = t('copy')): HTMLButtonElement {
+  const button = element('button', { type: 'button', 'aria-live': 'polite' }, label)
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text)
@@ -33,7 +33,7 @@ export function copyButton(text: string): HTMLButtonElement {
       button.textContent = t('copyFailed')
     }
     setTimeout(() => {
-      button.textContent = t('copy')
+      button.textContent = label
     }, COPIED_MESSAGE_MS)
   })
   return button

@@ -46,7 +46,7 @@ Unmögliche Werte brechen bei `rounded_rectangle`, `slot`, `rounded_extrude` und
 
 ## Neue Vorlage anlegen
 
-Eine `.scad`-Datei in diesem Ordner. Der Dateiname ist der Name in der Liste und der des Moduls.
+Eine `.scad`-Datei in diesem Ordner. Der Dateiname ist der Name in der Liste, der des Moduls und Teil des Direktlinks (`…/openscad/templates/slot/`). Nach dem Teilen nicht mehr umbenennen.
 
 ```scad
 /* ---

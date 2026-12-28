@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
+import { createPage } from '../build/direct-pages.ts'
 import type { Model, Parameter } from '../src/catalog.ts'
 import { collectTags, filterItems } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
@@ -14,6 +15,7 @@ const model = (id: string, title: string, tags: string[]): Model => ({
   title: { de: title, en: id },
   description: { de: '', en: '' },
   tags,
+  platformLinks: {},
   size: [1, 1, 1],
   parameters: [],
 })
@@ -67,6 +69,17 @@ test('writes a closed mesh with shared corners as 3MF', async () => {
   const xml = strFromU8(file['3D/3dmodel.model'] ?? new Uint8Array())
   assert.equal(xml.match(/<vertex /g)?.length, 8)
   assert.equal(xml.match(/<triangle /g)?.length, 12)
+})
+
+test('escapes texts in the head of a direct page', () => {
+  const html = createPage('<!-- page start --><!-- page end -->', {
+    section: 'models',
+    id: 'star',
+    title: '"A" <b>',
+    description: '',
+  })
+  assert.match(html, /<title>&quot;A&quot; &lt;b&gt;<\/title>/)
+  assert.match(html, /<meta name="route" content="models\/star">/)
 })
 
 test('leaves out triangles without area', () => {
