@@ -12,14 +12,17 @@ Die `.json`-Dateien in den Ordner `templates` im OpenSCAD-Konfigurationsordner k
 | Windows | `%LOCALAPPDATA%\OpenSCAD\templates\` |
 | Linux | `~/.config/OpenSCAD/templates/` |
 
-Auf dem Mac geht das im Terminal, im Ordner dieses Repos:
+Auf dem Mac geht beides in einem Schritt im Terminal, ohne das Repo vorher herunterzuladen:
 
 ```bash
-mkdir -p ~/Library/"Application Support"/OpenSCAD/templates
-cp templates/*.json ~/Library/"Application Support"/OpenSCAD/templates/
+target="$HOME/Library/Application Support/OpenSCAD/templates"
+mkdir -p "$target"
+curl -fsSL https://github.com/kleineLoesungen/openscad/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=2 -C "$target" '*/templates/*.json'
+ls "$target"
 ```
 
-Für Updates denselben Kopierbefehl noch einmal ausführen.
+Für Updates denselben Befehl noch einmal ausführen. Er überschreibt gleichnamige Vorlagen, eigene mit anderem Namen bleiben erhalten.
 
 ## Benutzen
 
