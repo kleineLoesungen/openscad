@@ -235,6 +235,22 @@ linear_extrude(outer.z)
     }
 ```
 
+**Weicher Übergang zwischen zwei Formen** (2D, wie die Skizzen-Abrundung in Fusion)
+
+```openscad
+$fn = 96;
+transition_radius = 10;
+
+// Grow, then shrink: only inner corners get rounded
+offset(r = -transition_radius)
+    offset(delta = transition_radius) {
+        circle(d = 50);
+        translate([35, 0]) circle(d = 40);
+    }
+```
+
+Umgekehrt, `offset(r = 5) offset(delta = -5)`, werden nur die äußeren Ecken rund.
+
 **Alle Kanten abrunden oder anfasen** (Ersatz für den Fusion-Klick)
 
 ```openscad
@@ -339,6 +355,8 @@ Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](exa
 | Extrusion | `linear_extrude()` |
 | Drehen (Revolve) | `rotate_extrude()` |
 | Versatz (Offset) | `offset()` |
+| Abrundung in der Skizze | doppeltes `offset()`, siehe Rezept „Weicher Übergang“ |
+| Spline | gibt es nicht, Punkte berechnen und mit `polygon()` verbinden |
 | Runde Anordnung | `for` + `rotate()` |
 | Rechteckige Anordnung | `for (x = …, y = …)` + `translate()` |
 | Kombinieren: Verbinden / Ausschneiden / Schnittmenge | `union()` / `difference()` / `intersection()` |
