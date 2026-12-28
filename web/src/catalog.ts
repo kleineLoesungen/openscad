@@ -34,8 +34,9 @@ export interface Model {
 export interface Template {
   id: string
   description: Translated
+  /** What the website copies, without the example. */
   code: string
-  /** The call at the end of the code; missing if the block draws something itself. */
+  /** A call that shows the block; missing if the block draws something itself. */
   example?: string
   hasImage: boolean
 }

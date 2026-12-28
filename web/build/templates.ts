@@ -27,17 +27,16 @@ export async function publishTemplates(folder: string, siteFolder: string): Prom
     if (!template.description_de || !template.description_en) {
       throw new Error(`templates/${file}: description_de and description_en are required`)
     }
-    const code = template.content.replace(CURSOR_MARK, '').replaceAll('\t', '    ')
+    const content = template.content.replace(CURSOR_MARK, '').replaceAll('\t', '    ')
     const hasImage = !isParameter(template)
     if (hasImage) {
-      const image = await drawTemplate(code)
+      const image = await drawTemplate(content)
       await writeFile(join(siteFolder, 'images', `template-${template.key}.png`), image)
     }
     templates.push({
       id: template.key,
       description: { de: template.description_de, en: template.description_en },
-      code,
-      ...findExample(code),
+      ...splitExample(content),
       hasImage,
     })
   }
@@ -45,17 +44,20 @@ export async function publishTemplates(folder: string, siteFolder: string): Prom
 }
 
 /**
- * The line after the end mark uses the block, so that something is visible after inserting it.
- * Patterns have no such line, because they draw something themselves.
+ * Separates the block from the example after the end mark, because the website copies only the
+ * block. Patterns have no example, because they draw something themselves.
  */
-export function findExample(code: string): { example?: string } {
-  const example = code.split(END_MARK)[1]?.trim()
-  return example ? { example } : {}
+function splitExample(content: string): Pick<Template, 'code' | 'example'> {
+  const endMark = content.match(END_MARK)
+  if (!endMark) return { code: content }
+  const blockLength = (endMark.index ?? 0) + endMark[0].length
+  const example = content.slice(blockLength).trim()
+  return { code: `${content.slice(0, blockLength)}\n`, ...(example && { example }) }
 }
 
 /** Also proves that the template works: a broken one stops the build. */
-async function drawTemplate(code: string): Promise<Buffer> {
-  const source = `$fn = 64;\n${code}`
+async function drawTemplate(content: string): Promise<Buffer> {
+  const source = `$fn = 64;\n${content}`
   try {
     return drawPreview(parseStl(await renderStl(source)))
   } catch (error) {

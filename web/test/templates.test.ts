@@ -16,11 +16,15 @@ async function publishContent(content: string) {
   return publishTemplates(folder, folder)
 }
 
-test('finds the example after the end mark', async () => {
+test('keeps the example out of the code that gets copied', async () => {
   const [template] = await publishContent(
     '// --- begin: block ---\nmodule block() cube(5);\n// --- end: block ---\n^~^block();\n',
   )
   assert.equal(template?.example, 'block();')
+  assert.equal(
+    template?.code,
+    '// --- begin: block ---\nmodule block() cube(5);\n// --- end: block ---\n',
+  )
 })
 
 test('rejects a template that shows nothing after inserting it', async () => {

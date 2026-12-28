@@ -42,7 +42,7 @@ module slot(length, width) { … }
 
 Ausgenommen sind `new_model` (ganze Datei) und die beiden Regler (nur zwei Zeilen).
 
-Vorlagen mit Modulen bringen hinter der Ende-Zeile einen **Beispielaufruf** mit, zum Beispiel `slot(30, 8);`. So siehst du nach F5 sofort etwas. Passe ihn an, oder verschiebe ihn dorthin, wo du die Form brauchst. Bleibt er stehen, gehört er zu deinem Modell.
+Vorlagen mit Modulen bringen hinter der Ende-Zeile einen **Beispielaufruf** mit, zum Beispiel `slot(30, 8);`. So siehst du nach F5 sofort etwas. Passe ihn an, oder verschiebe ihn dorthin, wo du die Form brauchst. Bleibt er stehen, gehört er zu deinem Modell. Beim Kopieren von der Website ist er nicht dabei.
 
 ## Vorlagen
 
