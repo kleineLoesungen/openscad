@@ -15,6 +15,7 @@ const site = join(repository, 'site')
 async function buildSite() {
   await rm(site, { recursive: true, force: true })
   await cp(join(web, 'public'), site, { recursive: true })
+  await rm(join(site, 'logos/README.md'))
   await mkdir(join(site, 'images'))
 
   const catalog: Catalog = {

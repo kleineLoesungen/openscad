@@ -14,6 +14,7 @@ tags:
 makerworld:
 printables:
 thingiverse:
+other_links:
 --- */
 
 // Short description of the model.

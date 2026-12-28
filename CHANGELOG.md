@@ -8,7 +8,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 
 - Website mit Modellen zum Anpassen und Herunterladen als 3MF oder STL, dazu Vorlagen und Skill. Deutsch und Englisch, hell und dunkel.
 - Ordner `models/` mit Freigabe pro Modell (`public_page`), Suche und Tags.
-- Links zu MakerWorld, Printables und Thingiverse pro Modell.
+- Links zu MakerWorld, Printables, Thingiverse und beliebigen weiteren Seiten pro Modell.
 - Direktlinks zu jedem Modell und jeder Vorlage, mit Titel und Vorschaubild.
 - Der Skill kennt die Bedingungen der Website und fragt, ob ein Modell veröffentlicht werden soll.
 

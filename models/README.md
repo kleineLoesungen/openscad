@@ -21,12 +21,15 @@ tags: decoration, christmas
 makerworld: https://makerworld.com/…
 printables:
 thingiverse:
+other_links: https://example.com/star https://example.org/star
 --- */
 ```
 
 - **Entwurf:** ohne Block oder mit `public_page: false`. Entwürfe werden nicht geprüft und dürfen kaputt sein. Auf GitHub sind sie trotzdem für alle sichtbar, weil das Repo öffentlich ist.
 - **Tags:** englisch, klein, mehrere Wörter mit Bindestrich (`wall-mount`), mit Komma getrennt. Keine eckigen Klammern, sonst zeigt OpenSCAD die Tags als Gruppe im Customizer. Vorhandene Tags bevorzugen.
 - **Plattformen:** freiwillig, der vollständige Link zum Modell dort. Leere Zeilen sind erlaubt. Die Seite zeigt nur ausgefüllte an.
+- **`other_links`:** alle weiteren Links, mit Leerzeichen getrennt. Die Seite zeigt die Domain als Namen, zum Beispiel `example.com`.
+- **Logos:** liegen in [`web/public/logos/`](../web/public/logos/).
 - Größe, Regler und Vorschaubild entstehen automatisch.
 
 ## Direktlink
@@ -47,7 +50,7 @@ Die Pipeline prüft sie bei jedem Pull Request. Ist eine verletzt, wird nichts v
 | --- | --- |
 | Dateiname wie `wall-mount.scad` | wird zur Adresse und zum Namen der Downloads |
 | `public_page`, Titel, Beschreibung und Tags ausgefüllt | die Seite ist zweisprachig |
-| Links zu Plattformen beginnen mit `https://` und passen zur Plattform | schützt vor vertauschten Zeilen |
+| Links beginnen mit `https://`, die drei Plattformen passen zu ihrer Zeile | schützt vor vertauschten Zeilen |
 | Eine einzige Datei: kein `use`, `include`, `import`, `surface` | die Seite lädt nur diese Datei |
 | Kein `text()` | im Browser fehlen die Schriften |
 | Jeder Regler hat einen Kommentar darüber, oder er steht unter `[Hidden]` | der Kommentar ist die Beschriftung |

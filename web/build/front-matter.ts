@@ -1,5 +1,5 @@
-import type { Model, Translated } from '../src/catalog.ts'
-import { platformKeys, platforms } from '../src/platforms.ts'
+import type { Translated } from '../src/catalog.ts'
+import { type Platform, platformKeys, platforms } from './platforms.ts'
 
 /** What the website shows about models and templates. */
 export interface TemplateFrontMatter {
@@ -7,16 +7,29 @@ export interface TemplateFrontMatter {
   tags: string[]
 }
 
+export interface SharedLink {
+  platform?: Platform
+  name: string
+  url: string
+}
+
 export interface ModelFrontMatter extends TemplateFrontMatter {
   title: Translated
-  platformLinks: Model['platformLinks']
+  links: SharedLink[]
 }
 
 /** Problem in a model or template; the message tells the author what to change. */
 export class FileError extends Error {}
 
 const TEMPLATE_KEYS = ['description_de', 'description_en', 'tags']
-const MODEL_KEYS = ['public_page', 'title_de', 'title_en', ...TEMPLATE_KEYS, ...platformKeys]
+const MODEL_KEYS = [
+  'public_page',
+  'title_de',
+  'title_en',
+  ...TEMPLATE_KEYS,
+  ...platformKeys,
+  'other_links',
+]
 
 /** Lower case words joined by hyphens, for example `wall-mount`. */
 export const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -42,7 +55,7 @@ export function readModelFrontMatter(source: string): ModelFrontMatter | undefin
   return {
     title: requireTranslated(entries, 'title'),
     ...readSharedEntries(entries),
-    platformLinks: readPlatformLinks(entries),
+    links: readLinks(entries),
   }
 }
 
@@ -75,21 +88,34 @@ function requireEntry(entries: Entries, key: string): string {
   return value
 }
 
-/** Links are optional. Checking the domain finds links that were put into the wrong line. */
-function readPlatformLinks(entries: Entries): Model['platformLinks'] {
-  const links: Model['platformLinks'] = {}
-  for (const key of platformKeys) {
-    const link = entries.get(key)
-    if (!link) continue
-    const { domain } = platforms[key]
-    const url = URL.parse(link)
-    const isOnPlatform = url?.hostname === domain || url?.hostname.endsWith(`.${domain}`)
-    if (url?.protocol !== 'https:' || !isOnPlatform) {
-      throw new FileError(`${key} must be a link like https://${domain}/…, found "${link}"`)
-    }
-    links[key] = url.href
+/** Links are optional. Known platforms come first, `other_links` are separated by spaces. */
+function readLinks(entries: Entries): SharedLink[] {
+  const platformLinks = platformKeys.flatMap((platform) => {
+    const text = entries.get(platform)
+    return text ? [readPlatformLink(platform, text)] : []
+  })
+  const otherLinks = (entries.get('other_links') ?? '').split(/\s+/).filter(Boolean)
+  return [...platformLinks, ...otherLinks.map(readOtherLink)]
+}
+
+/** Checking the domain finds links that were put into the wrong line. */
+function readPlatformLink(platform: Platform, text: string): SharedLink {
+  const { name, domain } = platforms[platform]
+  const url = URL.parse(text)
+  const isOnPlatform = url?.hostname === domain || url?.hostname.endsWith(`.${domain}`)
+  if (url?.protocol !== 'https:' || !isOnPlatform) {
+    throw new FileError(`${platform} must be a link like https://${domain}/…, found "${text}"`)
   }
-  return links
+  return { platform, name, url: url.href }
+}
+
+/** Example: `https://www.example.com/star` is shown as `example.com` */
+function readOtherLink(text: string): SharedLink {
+  const url = URL.parse(text)
+  if (url?.protocol !== 'https:') {
+    throw new FileError(`other_links must start with https://, found "${text}"`)
+  }
+  return { name: url.hostname.replace(/^www\./, ''), url: url.href }
 }
 
 function parseEntries(block: string, allowedKeys: string[]): Entries {

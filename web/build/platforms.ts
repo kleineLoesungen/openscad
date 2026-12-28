@@ -1,6 +1,7 @@
 /**
  * Platforms where models are shared. The key is the entry in the front matter of a model.
- * To support another platform, add it here and to the template new_model.
+ * To support another platform, add it here and to the template new_model. Its logo is shown if
+ * public/logos has an SVG file named like the key.
  */
 export const platforms = {
   makerworld: { name: 'MakerWorld', domain: 'makerworld.com' },

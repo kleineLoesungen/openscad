@@ -11,6 +11,12 @@ import { publishFiles } from './publish-files.ts'
 /** Example: `// Example: slot(30, 8);` gives `slot(30, 8);` */
 const EXAMPLE = /^\/\/ Example: (.+)$/m
 
+/** Example: `// --- begin: slot ---` gives `slot` */
+const MARK = /^\/\/ --- (?:begin|end): (.*) ---$/gm
+
+/** Example: `module slot(length, width)` gives `slot` */
+const DEFINITION = /^(?:module|function)\s+(\w+)\s*\(/gm
+
 /** Settings alone have no shape. */
 const isParameter = (id: string) => id.startsWith('parameter_')
 
@@ -19,6 +25,7 @@ export async function publishTemplates(folder: string, siteFolder: string): Prom
   const templates = await publishFiles(folder, async (id, source): Promise<Template> => {
     const { code, description, tags } = readTemplate(source)
     const example = code.match(EXAMPLE)?.[1]
+    checkName(id, code, example)
     const hasImage = !isParameter(id)
     if (hasImage) {
       const image = await drawTemplate(code, example)
@@ -28,6 +35,25 @@ export async function publishTemplates(folder: string, siteFolder: string): Prom
   })
   await writeFile(join(siteFolder, 'openscad-templates.zip'), createEditorFiles(templates))
   return templates
+}
+
+/**
+ * The file name is what people see in lists and links, so it must be the name they can call.
+ * Example: slot.scad has the marks `slot`, defines `module slot(` and shows `slot(30, 8);`
+ */
+function checkName(id: string, code: string, example: string | undefined): void {
+  const wrongMark = [...code.matchAll(MARK)].find(([, name]) => name !== id)
+  if (wrongMark) throw new FileError(`"${wrongMark[0]}" must have the file name "${id}"`)
+
+  const isCallable = example !== undefined
+  if (!isCallable) return
+  const definitions = [...code.matchAll(DEFINITION)].map(([, name]) => name)
+  if (!definitions.includes(id)) {
+    throw new FileError(`must define a module or function "${id}", like the file name`)
+  }
+  if (!new RegExp(`\\b${id}\\s*\\(`).test(example)) {
+    throw new FileError(`the example must call "${id}", found "${example}"`)
+  }
 }
 
 /** Also proves that the template works: a broken one stops the build. */

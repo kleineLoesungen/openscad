@@ -15,7 +15,7 @@ const model = (id: string, title: string, tags: string[]): Model => ({
   title: { de: title, en: id },
   description: { de: '', en: '' },
   tags,
-  platformLinks: {},
+  links: [],
   size: [1, 1, 1],
   parameters: [],
 })

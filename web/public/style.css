@@ -262,6 +262,17 @@ footer {
   align-items: center;
   gap: 0.6rem;
 }
+.shared-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+/* Logos are made for white, so they stay readable on the blueprint. */
+.shared-link img {
+  height: 1.5rem;
+  padding: 0.15rem;
+  background: #ffffff;
+}
 .lead + .sharing {
   margin-top: 0.9rem;
 }

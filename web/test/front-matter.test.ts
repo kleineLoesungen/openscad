@@ -17,7 +17,7 @@ test('reads the entries of a public model', () => {
     title: { de: 'Stern', en: 'Star' },
     description: { de: 'Flach: mit Nabe', en: 'Flat' },
     tags: ['decoration', 'wall-mount'],
-    platformLinks: {},
+    links: [],
   })
 })
 
@@ -51,9 +51,22 @@ const withLink = (line: string) => publicModel.replace('--- */', `${line}\n--- *
 
 test('reads links to platforms and ignores empty ones', () => {
   const source = withLink('printables: https://www.printables.com/model/1-star\nthingiverse:')
-  assert.deepEqual(readModelFrontMatter(source)?.platformLinks, {
-    printables: 'https://www.printables.com/model/1-star',
-  })
+  assert.deepEqual(readModelFrontMatter(source)?.links, [
+    { platform: 'printables', name: 'Printables', url: 'https://www.printables.com/model/1-star' },
+  ])
+})
+
+test('names other links after their domain', () => {
+  const source = withLink('other_links: https://www.example.com/a https://cults3d.com/b')
+  assert.deepEqual(
+    readModelFrontMatter(source)?.links.map(({ name }) => name),
+    ['example.com', 'cults3d.com'],
+  )
+})
+
+test('rejects other links without https', () => {
+  const source = withLink('other_links: javascript:alert(1)')
+  assert.throws(() => readModelFrontMatter(source), /must start with https/)
 })
 
 test('rejects links that do not belong to the platform', () => {

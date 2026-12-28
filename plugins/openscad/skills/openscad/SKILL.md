@@ -122,7 +122,7 @@ Gilt, wenn das Projekt einen Ordner `models/` mit einer `README.md` hat, die Bed
 - **Ort:** Neue Modelle kommen nach `models/`. Der Block `/* --- … --- */` mit Titel, Beschreibung und Tags steht vor dem Kopfkommentar.
 - **Freigabe:** Neue Modelle sind Entwürfe (`public_page: false`). Ist das Modell fertig, einmal fragen, ob es auf die Website soll. `public_page: true` nur nach ausdrücklicher Zustimmung setzen.
 - **Texte und Tags** in beiden Sprachen selbst vorschlagen und mit der Frage zeigen. Vorhandene Tags aus den anderen Modellen bevorzugen.
-- **Plattformen:** `makerworld`, `printables` und `thingiverse` sind Links zum selben Modell dort. Nur eintragen, was der Nutzer nennt, nie raten. Leer lassen ist in Ordnung.
+- **Plattformen:** `makerworld`, `printables` und `thingiverse` sind Links zum selben Modell dort, `other_links` ist für alle weiteren. Nur eintragen, was der Nutzer nennt, nie raten. Leer lassen ist in Ordnung.
 - **Bedingungen früh beachten:** Soll das Modell auf die Website, von Anfang an ohne `text()`, `use`, `include` und `import` planen und lange Berechnungen vermeiden. Braucht es etwas davon, den Konflikt nennen und fragen, was wichtiger ist.
 - **Prüfen:** Vor dem Abschluss den Build der Website ausführen, wenn das Projekt einen hat, und gemeldete Probleme beheben.
 

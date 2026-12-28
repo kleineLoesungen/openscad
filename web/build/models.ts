@@ -1,14 +1,10 @@
+import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Model, Parameter } from '../src/catalog.ts'
+import type { Model, ModelLink, Parameter } from '../src/catalog.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { renderStl, runOpenScad } from '../src/openscad.ts'
-import {
-  FileError,
-  KEBAB_CASE,
-  type ModelFrontMatter,
-  readModelFrontMatter,
-} from './front-matter.ts'
+import { FileError, KEBAB_CASE, readModelFrontMatter, type SharedLink } from './front-matter.ts'
 import { drawPreview } from './preview-image.ts'
 import { publishFiles } from './publish-files.ts'
 
@@ -27,16 +23,22 @@ export async function publishModels(modelFolder: string, siteFolder: string): Pr
     const stl = await renderInTime(source)
     await writeFile(join(siteFolder, 'models', `${id}.scad`), source)
     await writeFile(join(siteFolder, 'images', `${id}.png`), drawPreview(parseStl(stl)))
-    return createEntry(id, frontMatter, stl, await readParameters(source))
+    return {
+      id,
+      ...frontMatter,
+      links: frontMatter.links.map((link) => addLogo(link, siteFolder)),
+      size: measureSize(parseStl(stl)),
+      parameters: await readParameters(source),
+    }
   })
 }
 
-const createEntry = (
-  id: string,
-  frontMatter: ModelFrontMatter,
-  stl: Uint8Array,
-  parameters: Parameter[],
-): Model => ({ id, ...frontMatter, size: measureSize(parseStl(stl)), parameters })
+/** Without a logo file the website shows only the name. */
+function addLogo({ platform, name, url }: SharedLink, siteFolder: string): ModelLink {
+  const logo = `logos/${platform}.svg`
+  const hasLogo = platform !== undefined && existsSync(join(siteFolder, logo))
+  return { name, url, ...(hasLogo && { logo }) }
+}
 
 /** The website loads a single file per model, so other files would be missing there. */
 function checkFile(id: string, source: string): void {

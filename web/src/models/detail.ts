@@ -2,7 +2,6 @@ import type { Model } from '../catalog.ts'
 import { copyButton, element } from '../dom.ts'
 import { t, translate } from '../i18n.ts'
 import { directLink, links } from '../links.ts'
-import { platformKeys, platforms } from '../platforms.ts'
 import { customizer } from './customizer.ts'
 import { RenderEngine, type RenderResult } from './engine.ts'
 import { create3mf } from './export-3mf.ts'
@@ -45,12 +44,16 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
   }
 }
 
-/** Links to the model on other platforms and the address to use there. */
-function sharing({ id, platformLinks }: Model): HTMLElement {
-  const anchors = platformKeys.flatMap((key) => {
-    const href = platformLinks[key]
-    return href ? [element('a', { href }, platforms[key].name)] : []
-  })
+/** Links to the model on other websites and the address to use there. */
+function sharing({ id, links: sharedLinks }: Model): HTMLElement {
+  const anchors = sharedLinks.map(({ name, url, logo }) =>
+    element(
+      'a',
+      { href: url, class: 'shared-link' },
+      ...(logo ? [element('img', { src: logo, alt: '' })] : []),
+      name,
+    ),
+  )
   return element(
     'p',
     { class: 'sharing' },

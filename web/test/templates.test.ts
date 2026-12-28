@@ -35,6 +35,17 @@ test('rejects a template that shows nothing', async () => {
   await assert.rejects(publishCode('module block() cube(5);\n'), /block\.scad: shows nothing/)
 })
 
+const wrongNames: [string, string, RegExp][] = [
+  ['another module', '// Example: other();\nmodule other() cube(5);\n', /must define/],
+  ['another example', '// Example: cube(5);\nmodule block() cube(5);\n', /must call "block"/],
+  ['other marks', '// --- begin: other ---\ncube(5);\n// --- end: other ---\n', /file name/],
+]
+for (const [reason, code, message] of wrongNames) {
+  test(`rejects a template whose file name differs from ${reason}`, async () => {
+    await assert.rejects(publishCode(code), message)
+  })
+}
+
 test('new_model starts as a draft with every entry for the website', async () => {
   const file = '../../plugins/openscad/skills/openscad/templates/new_model.scad'
   const { code } = readTemplate(await readFile(join(import.meta.dirname, file), 'utf8'))
