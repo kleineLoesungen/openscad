@@ -1,0 +1,4 @@
+{
+  "key": "slot",
+  "content": "// Rounded slot, length is measured over the ends\nmodule slot(length, width) {\n\thull() {\n\t\ttranslate([-(length - width) / 2, 0]) circle(d = width);\n\t\ttranslate([(length - width) / 2, 0]) circle(d = width);\n\t}\n}\n^~^"
+}
