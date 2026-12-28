@@ -267,11 +267,11 @@ footer {
   align-items: center;
   gap: 0.35rem;
 }
-/* Logos are made for white, so they stay readable on the blueprint. */
+/* One of the logos is white, so all of them get a dark background in both themes. */
 .shared-link img {
   height: 1.5rem;
   padding: 0.15rem;
-  background: #ffffff;
+  background: #14315a;
 }
 .lead + .sharing {
   margin-top: 0.9rem;
@@ -356,8 +356,20 @@ footer {
   border-top: 1px solid var(--line);
 }
 .views button {
-  flex: 1 0 auto;
-  font-size: 0.8rem;
+  flex: 1;
+  padding: 0.35rem;
+}
+.icon {
+  display: block;
+  height: 1.6rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+.icon-face {
+  fill: var(--filament);
+  stroke: none;
 }
 .status {
   position: absolute;

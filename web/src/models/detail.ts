@@ -7,6 +7,7 @@ import { RenderEngine, type RenderResult } from './engine.ts'
 import { create3mf } from './export-3mf.ts'
 import { measureSize, parseStl } from './mesh.ts'
 import { initialValues, type ParameterValues, toDefinitions } from './parameters.ts'
+import { createViewIcon } from './view-icon.ts'
 import { createViewer, type View, type Viewer, views } from './viewer.ts'
 
 /** Kept while the page is open, so switching language or theme does not lose the values. */
@@ -89,7 +90,16 @@ function tryCreateViewer(stage: Stage): Viewer | undefined {
 }
 
 const viewButton = (view: View, viewer: Viewer): HTMLButtonElement =>
-  element('button', { type: 'button', click: () => viewer.lookFrom(view) }, t(`${view}View`))
+  element(
+    'button',
+    {
+      type: 'button',
+      title: t(`${view}View`),
+      'aria-label': t(`${view}View`),
+      click: () => viewer.lookFrom(view),
+    },
+    createViewIcon(view),
+  )
 
 function createDownloads(id: string) {
   let stl: Uint8Array | undefined
