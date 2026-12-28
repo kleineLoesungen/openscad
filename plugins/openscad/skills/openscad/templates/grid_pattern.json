@@ -1,0 +1,4 @@
+{
+  "key": "grid_pattern",
+  "content": "columns = 4;\nrows = 3;\nspacing = 10;\nfor (x = [0 : columns - 1], y = [0 : rows - 1])\n\ttranslate([x * spacing, y * spacing])\n\t\t^~^circle(d = 5);\n"
+}

@@ -16,6 +16,7 @@ Auf dem Mac gilt `Cmd` statt `Ctrl`, F-Tasten eventuell mit `fn`.
 | F4 | Datei neu laden und Vorschau |
 | Ctrl+D / Ctrl+Shift+D | Zeilen aus- / einkommentieren |
 | Ctrl+I / Ctrl+Shift+I | Ein- / ausrücken |
+| Rechtsklick → Insert Template | Codebaustein einfügen, [eigene Vorlagen](plugins/openscad/skills/openscad/templates/README.md) möglich |
 | Ctrl+4 / Ctrl+8 / Ctrl+0 | Ansicht oben / vorne / diagonal |
 | Ctrl+Shift+V | Alles anzeigen |
 | Ctrl+1 / Ctrl+2 | Kanten / Achsen ein- und ausblenden |

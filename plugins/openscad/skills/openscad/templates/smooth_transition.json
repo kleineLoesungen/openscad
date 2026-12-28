@@ -1,0 +1,4 @@
+{
+  "key": "smooth_transition",
+  "content": "// Rounds only the inner corners between 2D shapes\nmodule smooth_transition(radius) {\n\toffset(r = -radius) offset(delta = radius) children();\n}\n^~^"
+}

@@ -104,6 +104,14 @@ coaster();
 - **Kopieren** nur einzelne kleine Module, wenn das Modell eine Datei bleiben soll. Quelle, Autor und Lizenz stehen im Kommentar darüber, bei MIT und BSD mit vollständigem Lizenztext.
 - **Lizenz vor dem Kopieren prüfen.** Ohne Lizenz oder mit NC-Klausel (nicht kommerziell) nicht kopieren. Sie muss zur Lizenz des Zielprojekts passen.
 
+## Vorlagen
+
+Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `templates/*.json`: Dateigerüst, Muster, Langloch, abgerundetes Rechteck, weicher Übergang, Kurve, Rundung, Fase, Senkloch.
+
+- Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben. Der Code steht im Feld `content`.
+- Beim Übernehmen `^~^` entfernen und Tabs durch 4 Leerzeichen ersetzen.
+- Nur einfügen, was das Modell braucht, und Namen und Maße anpassen.
+
 ## Druckregeln
 
 Startwerte für FDM mit 0,4-mm-Düse. Angaben des Nutzers zu Drucker und Material gehen vor.
