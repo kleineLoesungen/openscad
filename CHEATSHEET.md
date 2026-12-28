@@ -79,6 +79,17 @@ linear_extrude(5)
         square(width, center = true);
 ```
 
+**Interne Parameter** zeigt der Customizer nicht an:
+
+| Wo | Wofür |
+| --- | --- |
+| Unter `/* [Hidden] */` | Werte für mehrere Module, die niemand einstellen soll |
+| Berechnet, z. B. `radius = width / 2;` | Abgeleitete Maße |
+| Nach der ersten `{`, also nach dem ersten Modul | Vermeiden: Hier fehlen auch gewollte Regler |
+| Innerhalb eines Moduls | Werte, die nur dieses Modul braucht |
+
+Über die Kommandozeile lassen sich auch versteckte Werte setzen: `-D '$fn=32'`. Variablen innerhalb eines Moduls nicht.
+
 ## Formen
 
 | 2D | |
