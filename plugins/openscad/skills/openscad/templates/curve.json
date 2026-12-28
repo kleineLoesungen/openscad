@@ -1,4 +1,0 @@
-{
-  "key": "curve",
-  "content": "// --- begin: curve ---\n// Point on a curve from start (t = 0) to end (t = 1), pulled towards control\nfunction curve(start, control, end, t) =\n\t(1 - t)^2 * start + 2 * (1 - t) * t * control + t^2 * end;\n// --- end: curve ---\n^~^"
-}

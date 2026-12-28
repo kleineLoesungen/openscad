@@ -106,12 +106,25 @@ coaster();
 
 ## Vorlagen
 
-Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `templates/*.json`: Dateigerüst, Muster, Langloch, abgerundetes Rechteck, weicher Übergang, Kurve, Rundung, Fase, Senkloch.
+Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `templates/*.scad`: Dateigerüst, Muster, Langloch, abgerundetes Rechteck, weicher Übergang, Kurve, Rundung, Fase, Senkloch.
 
-- Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben. Der Code steht im Feld `content`.
+- Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben.
 - Die Kommentare `// --- begin: … ---` und `// --- end: … ---` mit übernehmen, sie zeigen, was zusammengehört.
-- Beim Übernehmen `^~^` entfernen und Tabs durch 4 Leerzeichen ersetzen.
+- Den ersten Block `/* --- … --- */` nicht übernehmen, er beschreibt die Vorlage.
+- `// Example: …` zeigt den Aufruf. Der Kommentar bleibt stehen, der eigene Aufruf kommt ins passende Modul.
+- Neue Dateien mit `new_model` beginnen. Dessen eigener zweiter Block ist für die Website des Projekts. Ihn nur behalten, wenn das Projekt eine Website für Modelle hat.
 - Nur einfügen, was das Modell braucht, und Namen und Maße anpassen.
+
+## Modelle für eine Website
+
+Gilt, wenn das Projekt einen Ordner `models/` mit einer `README.md` hat, die Bedingungen für freigegebene Modelle nennt. Diese Datei vor dem Schreiben lesen, sie geht im Zweifel vor.
+
+- **Ort:** Neue Modelle kommen nach `models/`. Der Block `/* --- … --- */` mit Titel, Beschreibung und Tags steht vor dem Kopfkommentar.
+- **Freigabe:** Neue Modelle sind Entwürfe (`public_page: false`). Ist das Modell fertig, einmal fragen, ob es auf die Website soll. `public_page: true` nur nach ausdrücklicher Zustimmung setzen.
+- **Texte und Tags** in beiden Sprachen selbst vorschlagen und mit der Frage zeigen. Vorhandene Tags aus den anderen Modellen bevorzugen.
+- **Plattformen:** `makerworld`, `printables` und `thingiverse` sind Links zum selben Modell dort, `other_links` ist für alle weiteren. Nur eintragen, was der Nutzer nennt, nie raten. Leer lassen ist in Ordnung.
+- **Bedingungen früh beachten:** Soll das Modell auf die Website, von Anfang an ohne `text()`, `use`, `include` und `import` planen und lange Berechnungen vermeiden. Braucht es etwas davon, den Konflikt nennen und fragen, was wichtiger ist.
+- **Prüfen:** Vor dem Abschluss den Build der Website ausführen, wenn das Projekt einen hat, und gemeldete Probleme beheben.
 
 ## Druckregeln
 

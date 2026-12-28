@@ -1,0 +1,20 @@
+# Changelog
+
+Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
+
+## [0.5.0] - 2026-12-28
+
+### Hinzugefügt
+
+- Website mit Modellen zum Anpassen und Herunterladen als 3MF oder STL, dazu Vorlagen und Skill. Deutsch und Englisch, hell und dunkel.
+- Ordner `models/` mit Freigabe pro Modell (`public_page`), Suche und Tags.
+- Links zu MakerWorld, Printables, Thingiverse und beliebigen weiteren Seiten pro Modell.
+- Direktlinks zu jedem Modell und jeder Vorlage, mit Titel und Vorschaubild.
+- Der Skill kennt die Bedingungen der Website und fragt, ob ein Modell veröffentlicht werden soll.
+
+### Geändert
+
+- Der Stern liegt jetzt in `models/star.scad` statt in `examples/`.
+- Vorlagen sind normale `.scad`-Dateien mit Beschreibung und Tags statt JSON. Den Aufruf nennt jede als Kommentar `// Example: …`.
+- Die Dateien für den OpenSCAD-Editor kommen jetzt als ZIP von der Website, der Installationsbefehl hat sich geändert.
+- `new_model` enthält den Block für die Website. Neue Modelle beginnen als Entwurf.

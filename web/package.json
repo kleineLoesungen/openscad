@@ -1,0 +1,27 @@
+{
+  "name": "openscad-model-website",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build/build.ts",
+    "start": "npm run build && node build/serve.ts",
+    "check": "tsc --noEmit && biome check .",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "openscad-wasm-prebuilt": "1.2.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

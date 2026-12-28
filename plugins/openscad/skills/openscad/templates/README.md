@@ -1,28 +1,26 @@
 # Vorlagen für den OpenSCAD-Editor
 
-Fertige Codebausteine, die du im Editor per Klick einfügst.
+Geprüfte Codebausteine, die du im Editor per Klick einfügst. Mit Bild, Suche und Tags findest du sie auch auf der [Website](https://kleineloesungen.github.io/openscad/#/templates).
 
 ## Einrichten
 
-Die `.json`-Dateien in den Ordner `templates` im OpenSCAD-Konfigurationsordner kopieren und OpenSCAD neu starten.
-
-| System | Ordner |
-| --- | --- |
-| macOS | `~/Library/Application Support/OpenSCAD/templates/` |
-| Windows | `%LOCALAPPDATA%\OpenSCAD\templates\` |
-| Linux | `~/.config/OpenSCAD/templates/` |
-
-Auf dem Mac geht beides in einem Schritt im Terminal, ohne das Repo vorher herunterzuladen:
+Der Editor braucht die Vorlagen als `.json`-Dateien. Die Website stellt sie als [ZIP-Datei](https://kleineloesungen.github.io/openscad/openscad-templates.zip) bereit. Auf dem Mac geht alles im Terminal:
 
 ```bash
 target="$HOME/Library/Application Support/OpenSCAD/templates"
 mkdir -p "$target"
-curl -fsSL https://github.com/kleineLoesungen/openscad/archive/refs/heads/main.tar.gz \
-  | tar -xz --strip-components=6 -C "$target" '*/templates/*.json'
-ls "$target"
+curl -fsSLo /tmp/openscad-templates.zip https://kleineloesungen.github.io/openscad/openscad-templates.zip
+unzip -o /tmp/openscad-templates.zip -d "$target"
 ```
 
-Für Updates denselben Befehl noch einmal ausführen. Er überschreibt gleichnamige Vorlagen, eigene mit anderem Namen bleiben erhalten.
+Auf anderen Systemen die ZIP-Datei in diesen Ordner entpacken:
+
+| System | Ordner |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\OpenSCAD\templates\` |
+| Linux | `~/.config/OpenSCAD/templates/` |
+
+Danach OpenSCAD neu starten. Für Updates dasselbe noch einmal ausführen. Gleichnamige Vorlagen werden überschrieben, eigene mit anderem Namen bleiben erhalten.
 
 ## Benutzen
 
@@ -30,59 +28,42 @@ Für Updates denselben Befehl noch einmal ausführen. Er überschreibt gleichnam
 2. Rechtsklick → **Insert Template** (oder `Alt+Ins`).
 3. Vorlage doppelklicken.
 
-**Wichtig:** Oben in der Datei `$fn = 64;` setzen. Sonst werden Rundungen eckig und Maße minimal kleiner. In `new_model` ist es schon enthalten.
-
-Jeder Baustein ist mit Anfang und Ende markiert, auch wenn er aus mehreren Modulen besteht. So siehst du, was zusammengehört, und kannst ihn als Ganzes verschieben oder löschen:
+Module zeichnen erst etwas, wenn du sie aufrufst. Wie das geht, steht als Kommentar im Baustein:
 
 ```scad
 // --- begin: slot ---
+// Rounded slot, length is measured over the ends
+// Example: slot(30, 8);
 module slot(length, width) { … }
 // --- end: slot ---
 ```
 
-Ausgenommen sind `new_model` (ganze Datei) und die beiden Regler (nur zwei Zeilen).
+Zum Ausprobieren das `// Example:` vor dem Aufruf löschen oder den Aufruf dorthin kopieren, wo du die Form brauchst. Anfang und Ende zeigen, was zusammengehört, auch bei mehreren Modulen.
 
-Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst du sie auf wie in der Spalte „Aufruf“.
-
-## Vorlagen
-
-**Direkt einsetzen**
-
-| Vorlage | Ergebnis |
-| --- | --- |
-| `new_model` | Gerüst für eine neue Datei: Regler, Prüfung, Hauptmodul |
-| `parameter_number` | Regler für eine Zahl |
-| `parameter_choice` | Auswahlliste |
-| `circular_pattern` | Formen im Kreis |
-| `grid_pattern` | Formen im Raster |
-
-**Einfügen und aufrufen**
-
-| Vorlage | Aufruf |
-| --- | --- |
-| `rounded_rectangle` | `rounded_rectangle([40, 20], 4);` |
-| `slot` | `slot(30, 8);` |
-| `smooth_transition` | `smooth_transition(5) { circle(20); translate([25, 0]) circle(15); }` |
-| `curve` | `polygon([for (i = [0 : 20]) curve([0, 0], [25, 40], [50, 0], i / 20)]);` |
-| `rounded_extrude` | `rounded_extrude(8, 2) circle(20);` |
-| `chamfered_extrude` | `chamfered_extrude(8, 2) circle(20);` |
-| `countersunk_hole` | `difference() { cylinder(h = 5, d = 20); countersunk_hole(5); }` |
+**Wichtig:** Oben in der Datei `$fn = 64;` setzen. Sonst werden Rundungen eckig und Maße minimal kleiner. In `new_model` ist es schon enthalten.
 
 Unmögliche Werte brechen bei `rounded_rectangle`, `slot`, `rounded_extrude` und `chamfered_extrude` mit einer Meldung ab. Nicht geprüft wird, ob die Form an schmalen Stellen breit genug für Rundung oder Fase ist.
 
-Der Skill für Claude Code nutzt dieselben Dateien.
+## Neue Vorlage anlegen
 
-## Eigene Vorlage anlegen
+Eine `.scad`-Datei in diesem Ordner. Der Dateiname ist der Name in der Liste, der des Moduls und Teil des Direktlinks (`…/openscad/templates/slot/`). Nach dem Teilen nicht mehr umbenennen.
 
-Eine `.json`-Datei pro Vorlage:
+```scad
+/* ---
+description_de: Langloch, gemessen über die runden Enden.
+description_en: Slot, measured over its round ends.
+tags: 2d, hole
+--- */
 
-```json
-{
-  "key": "hole",
-  "content": "translate([0, 0, -1])\n\tcylinder(h = ^~^10, d = 3.4);\n"
-}
+// --- begin: slot ---
+// Example: slot(30, 8);
+module slot(length, width) { … }
+// --- end: slot ---
 ```
 
-- `key` ist der Name in der Liste.
-- `\n` ist ein Zeilenumbruch, `\t` eine Einrückung.
-- `^~^` markiert, wo danach der Cursor steht.
+- **Block am Anfang:** für Suche und Tags auf der Website. Er wird nicht mit eingefügt.
+- **Tags:** englisch, klein, mit Komma getrennt, ohne eckige Klammern. Vorhandene bevorzugen.
+- **Ein Name:** Dateiname, Anfang und Ende sowie das Modul oder die Funktion heißen gleich, und das Beispiel ruft genau diese auf. Hilfsmodule dürfen anders heißen.
+- **`// Example:`** in einer Zeile. Daraus entsteht das Vorschaubild. Nur Vorlagen, die selbst etwas zeichnen, brauchen es nicht.
+
+Mehr ist nicht nötig. Website, Skill und die Dateien für den Editor entstehen daraus. Der Build bricht ab, wenn eine Angabe fehlt, die Namen nicht zusammenpassen oder die Vorlage nichts zeichnet.

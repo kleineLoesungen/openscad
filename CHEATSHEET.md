@@ -361,7 +361,7 @@ linear_extrude(height = 15, scale = 0)
     ]);
 ```
 
-Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](examples/star.scad)
+Ein vollständiges Modell nach den Regeln des Skills: [`models/star.scad`](models/star.scad)
 
 ## Bibliotheken
 
@@ -411,8 +411,8 @@ ScrewHole(outer_diam = 8, height = 10)
 ## Kommandozeile
 
 ```bash
-openscad -o star.stl examples/star.scad
-openscad -o star-8.stl -D 'point_count=8' examples/star.scad
+openscad -o star.stl models/star.scad
+openscad -o star-8.stl -D 'point_count=8' models/star.scad
 ```
 
 ## Mehr
