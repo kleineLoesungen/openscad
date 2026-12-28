@@ -235,7 +235,50 @@ linear_extrude(outer.z)
     }
 ```
 
-**Fase an der Oberkante** (Ersatz für den Fusion-Klick)
+**Alle Kanten abrunden oder anfasen** (Ersatz für den Fusion-Klick)
+
+```openscad
+$fn = 64;
+
+module shape() {
+    circle(d = 30);
+    translate([-20, -10]) square([40, 10]);
+}
+
+module rounded_extrude(height, radius) {
+    translate([0, 0, radius])
+        minkowski() {
+            linear_extrude(height - 2 * radius)
+                offset(delta = -radius) children();
+            sphere(r = radius, $fn = 32);
+        }
+}
+
+module chamfered_extrude(height, chamfer) {
+    translate([0, 0, chamfer])
+        minkowski() {
+            linear_extrude(height - 2 * chamfer)
+                offset(delta = -chamfer) children();
+            double_cone(chamfer);
+        }
+}
+
+module double_cone(size) {
+    cylinder(h = size, r1 = size, r2 = 0, $fn = 32);
+    mirror([0, 0, 1]) cylinder(h = size, r1 = size, r2 = 0, $fn = 32);
+}
+
+rounded_extrude(8, 2) shape();
+translate([50, 0]) chamfered_extrude(8, 2) shape();
+```
+
+- Eine Kugel ergibt Rundungen, ein Doppelkegel 45°-Fasen. Die Außenmaße bleiben bis auf wenige Hundertstel gleich.
+- Der Wert muss kleiner sein als die halbe Höhe und die halbe Breite der schmalsten Stelle.
+- Senkrechte Außenecken werden in beiden Fällen rund.
+- Unten auf dem Druckbett ist die Fase besser: Sie hängt nur 45° über, eine Rundung zunächst fast waagerecht.
+- Löcher und Fenster erst danach abziehen, dann bleiben deren Kanten scharf.
+
+**Fase nur oben** (schnell, nur für Formen ohne Einbuchtung)
 
 ```openscad
 $fn = 64;
@@ -300,8 +343,8 @@ Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](exa
 | Rechteckige Anordnung | `for (x = …, y = …)` + `translate()` |
 | Kombinieren: Verbinden / Ausschneiden / Schnittmenge | `union()` / `difference()` / `intersection()` |
 | Spiegeln | Original und `mirror()` |
-| Abrundung (Fillet) | in 2D `offset()`, in 3D nur mit Umweg |
-| Fase (Chamfer) | `hull()`, siehe Rezept |
+| Abrundung (Fillet) | in 2D `offset()`, in 3D `minkowski()` mit Kugel, siehe Rezept |
+| Fase (Chamfer) | `minkowski()` mit Doppelkegel, siehe Rezept |
 | Erhebung (Loft) | `hull()`, nur für konvexe Formen |
 | Zeitachse | der Code selbst, Verlauf in Git |
 | STEP-Export | gibt es nicht, nur Netze wie STL und 3MF |

@@ -85,7 +85,12 @@ coaster();
 - **Ein Modul pro Bauteil.** Wiederholungen als `for`-Schleife, nicht kopiert.
 - **`for` in `intersection()` oder als erstes Objekt in `difference()`** immer in `union()` setzen. Sonst rechnet der OpenSCAD Playground (Option `lazy-union`) mit jedem Durchlauf einzeln, und Teile fehlen.
 - **Schnittkörper ragen heraus:** Bei 3D-`difference()` steht das Werkzeug auf beiden Seiten 1 mm über. Teile, die verbunden sein sollen, überlappen.
-- Rundungen in 2D: `offset(r = radius) offset(delta = -radius)`. `minkowski()` in 3D vermeiden, es ist langsam und verändert die Außenmaße.
+- Rundungen in 2D: `offset(r = radius) offset(delta = -radius)`.
+- **Umlaufende Kanten in 3D** mit `minkowski()`: Kugel für Rundungen, Doppelkegel für 45°-Fasen. Dabei:
+  - Kontur und Höhe vorher um den Kantenwert verkleinern, damit die Außenmaße stimmen.
+  - Am Werkzeug `$fn = 32`, sonst wird es langsam.
+  - Pro Bauteil einmal anwenden und Ausschnitte erst danach abziehen.
+  - An der Kante auf dem Druckbett die Fase bevorzugen.
 
 ## Mehrere Bauteile
 
