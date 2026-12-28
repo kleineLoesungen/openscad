@@ -24,7 +24,7 @@ https://ochafik.com/openscad2#url=<URL-kodierte Raw-Adresse der Datei>
 
 ```bash
 claude plugin marketplace add kleineLoesungen/openscad
-claude plugin install openscad@kleineloesungen-openscad
+claude plugin install openscad@openscad-skills
 ```
 
 Claude lädt den Skill automatisch, wenn eine `.scad`-Datei geschrieben oder geprüft wird. Manuell: `/openscad:openscad`.
