@@ -6,9 +6,19 @@ OpenSCAD ist das Hauptprojekt: ein freies CAD-Programm, in dem Modelle als Code 
 
 ## Schnellstart
 
-1. OpenSCAD installieren: [openscad.org/downloads](https://openscad.org/downloads.html). Der Development Snapshot rendert deutlich schneller als Version 2021.01.
+1. OpenSCAD installieren, am besten den aktuellen [Release Candidate](https://openscad.org/downloads.html#rc). Er rendert deutlich schneller als Version 2021.01.
 2. [`examples/star.scad`](examples/star.scad) öffnen, **F6** drücken und die Regler im Customizer ausprobieren.
 3. Das [Cheatsheet](CHEATSHEET.md) daneben legen.
+
+## Ohne Installation ausprobieren
+
+[**Stern im OpenSCAD Playground öffnen**](https://ochafik.com/openscad2#url=https%3A%2F%2Fraw.githubusercontent.com%2FkleineLoesungen%2Fopenscad%2Fmain%2Fexamples%2Fstar.scad)
+
+Der [Playground](https://github.com/openscad/openscad-playground) läuft komplett im Browser, auch am Smartphone, mit Reglern und Export als STL oder 3MF. Für jede öffentliche `.scad`-Datei auf GitHub geht das so:
+
+```text
+https://ochafik.com/openscad2#url=<URL-kodierte Raw-Adresse der Datei>
+```
 
 ## Skill in Claude Code nutzen
 

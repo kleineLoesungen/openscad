@@ -83,6 +83,7 @@ coaster();
 - **Erst 2D, dann extrudieren.** Kontur mit `offset`, `difference` und `hull` in 2D bauen, danach `linear_extrude` oder `rotate_extrude`. 3D-Körper nur, wenn die Form es verlangt.
 - **Jedes Bauteil einzeln extrudieren**, eine Zeile pro Teil im Hauptmodul, kein gemeinsamer `linear_extrude`-Block. So lässt sich jedes Teil mit `#`, `%`, `*` oder `!` für sich ansehen und in der Höhe ändern.
 - **Ein Modul pro Bauteil.** Wiederholungen als `for`-Schleife, nicht kopiert.
+- **`for` in `intersection()` oder als erstes Objekt in `difference()`** immer in `union()` setzen. Sonst rechnet der OpenSCAD Playground (Option `lazy-union`) mit jedem Durchlauf einzeln, und Teile fehlen.
 - **Schnittkörper ragen heraus:** Bei 3D-`difference()` steht das Werkzeug auf beiden Seiten 1 mm über. Teile, die verbunden sein sollen, überlappen.
 - Rundungen in 2D: `offset(r = radius) offset(delta = -radius)`. `minkowski()` in 3D vermeiden, es ist langsam und verändert die Außenmaße.
 

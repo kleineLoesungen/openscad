@@ -42,13 +42,16 @@ module rim() {
 }
 
 // All struts have full length; the outline trims them to fit.
+// union() is needed because the Playground would intersect every strut separately.
 module struts() {
     intersection() {
         outline();
-        for (i = [0 : corner_count - 1])
-            rotate(i * corner_angle)
-                translate([0, -bar_width / 2])
-                    square([outer_radius, bar_width]);
+        union() {
+            for (i = [0 : corner_count - 1])
+                rotate(i * corner_angle)
+                    translate([0, -bar_width / 2])
+                        square([outer_radius, bar_width]);
+        }
     }
 }
 

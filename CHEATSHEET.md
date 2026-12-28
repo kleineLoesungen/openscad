@@ -26,7 +26,7 @@ Auf dem Mac gilt `Cmd` statt `Ctrl`, F-Tasten eventuell mit `fn`.
 
 | Wo | Was | Warum |
 | --- | --- | --- |
-| Preferences → Advanced → 3D Rendering | Backend **Manifold** (nur Development Snapshot) | F6 wird deutlich schneller |
+| Preferences → Advanced → 3D Rendering | Backend **Manifold** (ab Version 2026.11, auch im Release Candidate) | F6 wird deutlich schneller |
 | Design | Automatic Reload and Preview | Vorschau bei jedem Speichern, auch mit externem Editor |
 | Window | Customizer einblenden | Regler für die Parameter |
 
@@ -156,6 +156,7 @@ rotate(45) translate([20, 0]) square(10);   // erst verschieben, dann um den Nul
 - **2D und 3D nicht mischen.** Erst extrudieren, dann kombinieren.
 - **Flimmernde Flächen bei `difference()`:** Das Werkzeug muss auf beiden Seiten herausragen.
 - **`[0 : n]` hat n + 1 Schritte.** Im Kreis deshalb `[0 : n - 1]`.
+- **Im Playground fehlen Teile:** Eine `for`-Schleife in `intersection()` oder als erstes Objekt in `difference()` dort in `union() { … }` setzen.
 - **Echte Spitzen** kann eine 0,4-mm-Düse nicht drucken, der Slicer kürzt sie.
 
 ## Rezepte
