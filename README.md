@@ -12,7 +12,7 @@ OpenSCAD ist das Hauptprojekt: ein freies CAD-Programm, in dem Modelle als Code 
 
 ## Ohne Installation ausprobieren
 
-[**Stern im OpenSCAD Playground öffnen**](https://ochafik.com/openscad2#url=https%3A%2F%2Fraw.githubusercontent.com%2FkleineLoesungen%2Fopenscad%2Fmain%2Fexamples%2Fstar.scad)
+[**Stern im OpenSCAD Playground öffnen**](https://ochafik.com/openscad2#%7B%22params%22%3A%7B%22activePath%22%3A%22%2Fstar.scad%22%2C%22sources%22%3A%5B%7B%22path%22%3A%22%2Fstar.scad%22%2C%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2FkleineLoesungen%2Fopenscad%2Fmain%2Fexamples%2Fstar.scad%22%7D%5D%2C%22features%22%3A%5B%5D%7D%2C%22view%22%3A%7B%22layout%22%3A%7B%22mode%22%3A%22multi%22%2C%22editor%22%3Afalse%2C%22viewer%22%3Atrue%2C%22customizer%22%3Atrue%2C%22lineNumbers%22%3Atrue%2C%22showAxis%22%3Atrue%7D%7D%7D)
 
 Der [Playground](https://github.com/openscad/openscad-playground) läuft komplett im Browser, auch am Smartphone, mit Reglern und Export als STL oder 3MF. Für jede öffentliche `.scad`-Datei auf GitHub geht das so:
 
