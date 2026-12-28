@@ -267,11 +267,13 @@ footer {
   align-items: center;
   gap: 0.35rem;
 }
-/* Logos are made for white, so they stay readable on the blueprint. */
 .shared-link img {
   height: 1.5rem;
+}
+/* This logo is white, so it needs a dark background in both themes. */
+.shared-link img[src$="makerworld.svg"] {
   padding: 0.15rem;
-  background: #ffffff;
+  background: #000000;
 }
 .lead + .sharing {
   margin-top: 0.9rem;
@@ -303,17 +305,79 @@ footer {
   touch-action: none;
   cursor: grab;
 }
-.stage button {
+.picture {
+  position: relative;
+}
+.view-cube {
+  --edge: 3.75rem;
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  font-size: 0.8rem;
+  top: 1.75rem;
+  right: 1.75rem;
+  /* Only the sides react, not the invisible boxes around and inside the cube. */
+  pointer-events: none;
+  width: var(--edge);
+  height: var(--edge);
+}
+.cube {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  font-size: 0.7rem;
+  backface-visibility: hidden;
+  pointer-events: auto;
+}
+/* Each side is turned into its place, then moved from the centre to the surface. */
+.face-top {
+  transform: translateZ(calc(var(--edge) / 2));
+}
+.face-bottom {
+  transform: rotateX(180deg) translateZ(calc(var(--edge) / 2));
+}
+.face-front {
+  transform: rotateX(-90deg) translateZ(calc(var(--edge) / 2));
+}
+.face-back {
+  transform: rotateZ(180deg) rotateX(-90deg) translateZ(calc(var(--edge) / 2));
+}
+.face-left {
+  transform: rotateZ(90deg) rotateX(-90deg) translateZ(calc(var(--edge) / 2));
+}
+.face-right {
+  transform: rotateZ(-90deg) rotateX(-90deg) translateZ(calc(var(--edge) / 2));
+}
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.views button {
+  flex: 1;
+  padding: 0.35rem;
+}
+.icon {
+  display: block;
+  height: 1.6rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+.icon-face {
+  fill: var(--filament);
+  stroke: none;
 }
 .status {
   position: absolute;
   top: 0.6rem;
   left: 0.75rem;
-  right: 12rem;
+  right: 7.5rem;
   font-size: 0.875rem;
 }
 .failed .status {

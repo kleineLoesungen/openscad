@@ -3,11 +3,12 @@ import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import { createPage } from '../build/direct-pages.ts'
 import type { Model, Parameter } from '../src/catalog.ts'
-import { collectTags, filterItems } from '../src/filter/search.ts'
+import { collectTags, filterItems, findUsefulTags } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
 import { create3mf } from '../src/models/export-3mf.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { limitNumber, toDefinitions } from '../src/models/parameters.ts'
+import { toCssRotation } from '../src/models/view-cube.ts'
 import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
 const model = (id: string, title: string, tags: string[]): Model => ({
@@ -39,6 +40,14 @@ test('needs every selected tag and every word', () => {
 
 test('lists every tag once, sorted', () => {
   assert.deepEqual(collectTags(models), ['christmas', 'decoration', 'wall'])
+})
+
+test('offers only tags that lead to a result, and always the selected ones', () => {
+  const tagsFor = (filter: { text: string; tags: string[] }) =>
+    findUsefulTags(filterItems(models, filter), filter)
+  assert.deepEqual(tagsFor({ text: '', tags: ['christmas'] }), ['christmas', 'decoration'])
+  assert.deepEqual(tagsFor({ text: 'haken', tags: [] }), ['wall'])
+  assert.deepEqual(tagsFor({ text: 'nothing', tags: ['wall'] }), ['wall'])
 })
 
 test('uses English for every system language except German', () => {
@@ -80,6 +89,11 @@ test('escapes texts in the head of a direct page', () => {
   })
   assert.match(html, /<title>&quot;A&quot; &lt;b&gt;<\/title>/)
   assert.match(html, /<meta name="route" content="models\/star">/)
+})
+
+test('drops the camera position and flips y for the view cube', () => {
+  const camera = [1, 2, 3, 0, 4, 5, 6, 0, 7, 8, 9, 0, 10, 20, 30, 1]
+  assert.deepEqual(toCssRotation(camera), [1, -2, 3, 0, -4, 5, -6, 0, 7, -8, 9, 0, 0, 0, 0, 1])
 })
 
 test('leaves out triangles without area', () => {
