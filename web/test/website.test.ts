@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import type { Model, Parameter } from '../src/catalog.ts'
+import { collectTags, filterItems } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
 import { create3mf } from '../src/models/export-3mf.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { limitNumber, toDefinitions } from '../src/models/parameters.ts'
-import { collectTags, filterModels } from '../src/models/search.ts'
 import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
 const model = (id: string, title: string, tags: string[]): Model => ({
@@ -22,7 +22,7 @@ const models = [
   model('hook', 'Haken', ['wall']),
 ]
 const found = (text: string, tags: string[] = []) =>
-  filterModels(models, { text, tags }).map(({ id }) => id)
+  filterItems(models, { text, tags }).map(({ id }) => id)
 
 test('finds models by title in both languages', () => {
   assert.deepEqual(found('ster'), ['star'])

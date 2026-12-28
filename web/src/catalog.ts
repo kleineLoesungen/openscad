@@ -34,7 +34,7 @@ export interface Model {
 export interface Template {
   id: string
   description: Translated
-  /** What the website copies, without the example. */
+  tags: string[]
   code: string
   /** A call that shows the block; missing if the block draws something itself. */
   example?: string

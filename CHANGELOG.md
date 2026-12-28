@@ -13,5 +13,6 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Geändert
 
 - Der Stern liegt jetzt in `models/star.scad` statt in `examples/`.
-- Vorlagen mit Modulen enthalten einen Beispielaufruf, damit nach dem Einfügen sofort etwas zu sehen ist.
+- Vorlagen sind normale `.scad`-Dateien mit Beschreibung und Tags statt JSON. Den Aufruf nennt jede als Kommentar `// Example: …`.
+- Die Dateien für den OpenSCAD-Editor kommen jetzt als ZIP von der Website, der Installationsbefehl hat sich geändert.
 - `new_model` enthält den Block für die Website. Neue Modelle beginnen als Entwurf.

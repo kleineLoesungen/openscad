@@ -1,6 +1,0 @@
-{
-  "key": "new_model",
-  "content": "/* ---\npublic_page: false\ntitle_de: ^~^\ntitle_en:\ndescription_de:\ndescription_en:\ntags:\n--- */\n\n// Short description of the model.\n// Print flat on the bed, no supports needed.\n\n/* [Model] */\n// Outer diameter (mm)\nouter_diameter = 40; // [10:1:200]\n// Total thickness (mm)\nthickness = 3; // [1:0.2:20]\n\n/* [Hidden] */\n$fn = 64;\nMIN_WALL = 0.8; // two lines of a 0.4 mm nozzle\n\nassert(thickness >= MIN_WALL, \"thickness is too thin to print\");\n\nmodule model() {\n\tlinear_extrude(thickness) outline();\n}\n\nmodule outline() {\n\tcircle(d = outer_diameter);\n}\n\nmodel();\n",
-  "description_de": "Gerüst für eine neue Datei: Angaben für die Website, Regler, Prüfung und Hauptmodul.",
-  "description_en": "Skeleton for a new file: website details, parameters, a check and the main module."
-}

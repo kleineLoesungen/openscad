@@ -1,6 +1,0 @@
-{
-  "key": "parameter_choice",
-  "content": "// ^~^Description\nstyle = \"round\"; // [round, square]\n",
-  "description_de": "Auswahlliste im Customizer.",
-  "description_en": "Customizer list to choose from."
-}

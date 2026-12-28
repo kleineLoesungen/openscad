@@ -14,9 +14,10 @@ export const texts = {
   toDark: { de: 'dunkel', en: 'dark' },
   switchTheme: { de: 'Farbschema wechseln', en: 'Switch colour theme' },
   search: { de: 'Modelle suchen', en: 'Search models' },
+  searchTemplates: { de: 'Vorlagen suchen', en: 'Search templates' },
   noResults: {
-    de: 'Kein Modell passt dazu. Suche kürzen oder Tags abwählen.',
-    en: 'No model matches. Shorten the search or deselect tags.',
+    de: 'Nichts passt dazu. Suche kürzen oder Tags abwählen.',
+    en: 'Nothing matches. Shorten the search or deselect tags.',
   },
   back: { de: 'Alle Modelle', en: 'All models' },
   notFound: {
@@ -46,10 +47,11 @@ export const texts = {
     de: 'Geprüfte Bausteine für eigene Modelle. Oben in der Datei $fn = 64; setzen, damit Rundungen glatt werden.',
     en: 'Tested blocks for your own models. Set $fn = 64; at the top of the file to get smooth curves.',
   },
-  templatesInstall: {
-    de: 'Direkt im OpenSCAD-Editor nutzen',
-    en: 'Use them in the OpenSCAD editor',
+  templatesDownload: {
+    de: 'Alle für den OpenSCAD-Editor herunterladen',
+    en: 'Download all for the OpenSCAD editor',
   },
+  templatesInstall: { de: 'Anleitung', en: 'Guide (German)' },
   usage: { de: 'Beispiel', en: 'Example' },
   showCode: { de: 'Code anzeigen', en: 'Show code' },
   skillIntro: {

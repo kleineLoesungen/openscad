@@ -1,69 +1,62 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { strToU8, zipSync } from 'fflate'
 import type { Template } from '../src/catalog.ts'
 import { parseStl } from '../src/models/mesh.ts'
 import { OpenScadError, renderStl } from '../src/openscad.ts'
+import { FileError, readTemplate } from './front-matter.ts'
 import { drawPreview } from './preview-image.ts'
+import { publishFiles } from './publish-files.ts'
 
-/** File format of the OpenSCAD editor; it ignores the entries that only the website needs. */
-interface TemplateFile {
-  key: string
-  content: string
-  description_de: string
-  description_en: string
-}
-
-const CURSOR_MARK = '^~^'
-const END_MARK = /^\/\/ --- end: .* ---$/m
+/** Example: `// Example: slot(30, 8);` gives `slot(30, 8);` */
+const EXAMPLE = /^\/\/ Example: (.+)$/m
 
 /** Settings alone have no shape. */
-const isParameter = ({ key }: TemplateFile) => key.startsWith('parameter_')
+const isParameter = (id: string) => id.startsWith('parameter_')
 
+/** Checks all templates and writes preview images and the download for the OpenSCAD editor. */
 export async function publishTemplates(folder: string, siteFolder: string): Promise<Template[]> {
-  const files = (await readdir(folder)).filter((name) => name.endsWith('.json')).sort()
-  const templates: Template[] = []
-  for (const file of files) {
-    const template: TemplateFile = JSON.parse(await readFile(join(folder, file), 'utf8'))
-    if (!template.description_de || !template.description_en) {
-      throw new Error(`templates/${file}: description_de and description_en are required`)
-    }
-    const content = template.content.replace(CURSOR_MARK, '').replaceAll('\t', '    ')
-    const hasImage = !isParameter(template)
+  const templates = await publishFiles(folder, async (id, source): Promise<Template> => {
+    const { code, description, tags } = readTemplate(source)
+    const example = code.match(EXAMPLE)?.[1]
+    const hasImage = !isParameter(id)
     if (hasImage) {
-      const image = await drawTemplate(content)
-      await writeFile(join(siteFolder, 'images', `template-${template.key}.png`), image)
+      const image = await drawTemplate(code, example)
+      await writeFile(join(siteFolder, 'images', `template-${id}.png`), image)
     }
-    templates.push({
-      id: template.key,
-      description: { de: template.description_de, en: template.description_en },
-      ...splitExample(content),
-      hasImage,
-    })
-  }
+    return { id, description, tags, code, ...(example && { example }), hasImage }
+  })
+  await writeFile(join(siteFolder, 'openscad-templates.zip'), createEditorFiles(templates))
   return templates
 }
 
-/**
- * Separates the block from the example after the end mark, because the website copies only the
- * block. Patterns have no example, because they draw something themselves.
- */
-function splitExample(content: string): Pick<Template, 'code' | 'example'> {
-  const endMark = content.match(END_MARK)
-  if (!endMark) return { code: content }
-  const blockLength = (endMark.index ?? 0) + endMark[0].length
-  const example = content.slice(blockLength).trim()
-  return { code: `${content.slice(0, blockLength)}\n`, ...(example && { example }) }
-}
-
 /** Also proves that the template works: a broken one stops the build. */
-async function drawTemplate(content: string): Promise<Buffer> {
-  const source = `$fn = 64;\n${content}`
+async function drawTemplate(code: string, example = ''): Promise<Buffer> {
+  const source = `$fn = 64;\n${code}\n${example}`
   try {
     return drawPreview(parseStl(await renderStl(source)))
   } catch (error) {
     if (!(error instanceof OpenScadError)) throw error
-    // Most likely a flat shape, which cannot be exported as STL without a height.
+    return drawFlatTemplate(source)
+  }
+}
+
+/** Flat shapes cannot be exported as STL, so they get a height. */
+async function drawFlatTemplate(source: string): Promise<Buffer> {
+  try {
     const extruded = `linear_extrude(2) shape();\nmodule shape() {\n${source}\n}`
     return drawPreview(parseStl(await renderStl(extruded)))
+  } catch (error) {
+    if (!(error instanceof OpenScadError)) throw error
+    throw new FileError(`shows nothing; modules need a line "// Example: …" (${error.message})`)
   }
+}
+
+/** The OpenSCAD editor reads one JSON file per template and replaces tabs by its own indentation. */
+function createEditorFiles(templates: Template[]): Uint8Array {
+  const files = templates.map(({ id, code }) => {
+    const content = code.replace(/^( {4})+/gm, (indent) => '\t'.repeat(indent.length / 4))
+    return [`${id}.json`, strToU8(JSON.stringify({ key: id, content }, null, 2))]
+  })
+  return zipSync(Object.fromEntries(files))
 }

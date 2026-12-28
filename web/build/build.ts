@@ -2,7 +2,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { build } from 'esbuild'
 import type { Catalog } from '../src/catalog.ts'
-import { ModelError } from './front-matter.ts'
+import { FileError } from './front-matter.ts'
 import { publishModels } from './models.ts'
 import { publishTemplates } from './templates.ts'
 
@@ -45,7 +45,9 @@ const bundleScripts = () =>
 try {
   await buildSite()
 } catch (error) {
-  if (!(error instanceof ModelError)) throw error
-  console.error(`\n${error.message}\n\nThe rules are in models/README.md`)
+  if (!(error instanceof FileError)) throw error
+  console.error(
+    `\n${error.message}\n\nThe rules are in models/README.md and in the README.md of the templates`,
+  )
   process.exitCode = 1
 }

@@ -1,6 +1,0 @@
-{
-  "key": "smooth_transition",
-  "content": "// --- begin: smooth_transition ---\n// Rounds only the inner corners between 2D shapes\nmodule smooth_transition(radius) {\n\toffset(r = -radius) offset(delta = radius) children();\n}\n// --- end: smooth_transition ---\n^~^smooth_transition(5) { circle(20); translate([25, 0]) circle(15); }\n",
-  "description_de": "Rundet nur die inneren Ecken zwischen 2D-Formen.",
-  "description_en": "Rounds only the inner corners between 2D shapes."
-}

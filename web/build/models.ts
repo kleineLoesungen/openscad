@@ -1,64 +1,51 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Model, Parameter } from '../src/catalog.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { renderStl, runOpenScad } from '../src/openscad.ts'
-import { type FrontMatter, KEBAB_CASE, ModelError, readFrontMatter } from './front-matter.ts'
+import {
+  FileError,
+  KEBAB_CASE,
+  type ModelFrontMatter,
+  readModelFrontMatter,
+} from './front-matter.ts'
 import { drawPreview } from './preview-image.ts'
+import { publishFiles } from './publish-files.ts'
 
 /** Phones are several times slower than the build, so slower models are not usable there. */
 const MAX_RENDER_SECONDS = 15
 
-/**
- * Checks all models and writes the public ones with their preview images to the website.
- * @throws ModelError listing every problem, so the author can fix them in one go
- */
+/** Checks all models and writes the public ones with their preview images to the website. */
 export async function publishModels(modelFolder: string, siteFolder: string): Promise<Model[]> {
   await mkdir(join(siteFolder, 'models'), { recursive: true })
-  const files = (await readdir(modelFolder)).filter((name) => name.endsWith('.scad')).sort()
-  const models: Model[] = []
-  const problems: string[] = []
-  for (const file of files) {
-    try {
-      const model = await publishModel(join(modelFolder, file), file, siteFolder)
-      console.log(`${model ? 'public' : 'draft '}  ${file}`)
-      if (model) models.push(model)
-    } catch (error) {
-      problems.push(`models/${file}: ${error instanceof Error ? error.message : error}`)
-    }
-  }
-  if (problems.length > 0) throw new ModelError(problems.join('\n'))
-  return models
-}
+  return publishFiles(modelFolder, async (id, source) => {
+    const frontMatter = readModelFrontMatter(source)
+    console.log(`${frontMatter ? 'public' : 'draft '}  ${id}`)
+    if (!frontMatter) return undefined
 
-async function publishModel(path: string, file: string, siteFolder: string) {
-  const source = await readFile(path, 'utf8')
-  const frontMatter = readFrontMatter(source)
-  if (!frontMatter) return undefined
-
-  const id = file.replace(/\.scad$/, '')
-  checkFile(id, source)
-  const stl = await renderInTime(source)
-  await writeFile(join(siteFolder, 'models', file), source)
-  await writeFile(join(siteFolder, 'images', `${id}.png`), drawPreview(parseStl(stl)))
-  return createEntry(id, frontMatter, stl, await readParameters(source))
+    checkFile(id, source)
+    const stl = await renderInTime(source)
+    await writeFile(join(siteFolder, 'models', `${id}.scad`), source)
+    await writeFile(join(siteFolder, 'images', `${id}.png`), drawPreview(parseStl(stl)))
+    return createEntry(id, frontMatter, stl, await readParameters(source))
+  })
 }
 
 const createEntry = (
   id: string,
-  frontMatter: FrontMatter,
+  frontMatter: ModelFrontMatter,
   stl: Uint8Array,
   parameters: Parameter[],
 ): Model => ({ id, ...frontMatter, size: measureSize(parseStl(stl)), parameters })
 
 /** The website loads a single file per model, so other files would be missing there. */
 function checkFile(id: string, source: string): void {
-  if (!KEBAB_CASE.test(id)) throw new ModelError('file name must be like wall-mount.scad')
+  if (!KEBAB_CASE.test(id)) throw new FileError('file name must be like wall-mount.scad')
   const otherFile = source.match(/^\s*(use|include)\s*<.*?>|\b(import|surface)\s*\(/m)?.[0]
   if (/\btext\s*\(/.test(source)) {
-    throw new ModelError('text() has no fonts in the browser, so public models cannot use it')
+    throw new FileError('text() has no fonts in the browser, so public models cannot use it')
   }
-  if (otherFile) throw new ModelError(`public models must be a single file, found "${otherFile}"`)
+  if (otherFile) throw new FileError(`public models must be a single file, found "${otherFile}"`)
 }
 
 async function renderInTime(source: string): Promise<Uint8Array> {
@@ -66,7 +53,7 @@ async function renderInTime(source: string): Promise<Uint8Array> {
   const stl = await renderStl(source)
   const seconds = (performance.now() - start) / 1000
   if (seconds > MAX_RENDER_SECONDS) {
-    throw new ModelError(
+    throw new FileError(
       `rendering takes ${seconds.toFixed(0)} s, the limit is ${MAX_RENDER_SECONDS} s`,
     )
   }
@@ -79,7 +66,7 @@ async function readParameters(source: string): Promise<Parameter[]> {
   const undocumented = parameters.filter((parameter) => !parameter.caption)
   if (undocumented.length > 0) {
     const names = undocumented.map((parameter) => parameter.name).join(', ')
-    throw new ModelError(`add a comment above these parameters or move them to [Hidden]: ${names}`)
+    throw new FileError(`add a comment above these parameters or move them to [Hidden]: ${names}`)
   }
   return parameters
 }
