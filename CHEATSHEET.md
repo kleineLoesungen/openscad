@@ -251,6 +251,23 @@ offset(r = -transition_radius)
 
 Umgekehrt, `offset(r = 5) offset(delta = -5)`, werden nur die äußeren Ecken rund.
 
+**Freie Kurve** (Bézier, Ersatz für die Fusion-Spline)
+
+```openscad
+steps = 40; // more steps look smoother
+
+// Starts at start, ends at end, pulled towards control (example: t = 0.5 is the middle)
+function curve(start, control, end, t) =
+    (1 - t)^2 * start + 2 * (1 - t) * t * control + t^2 * end;
+
+polygon([
+    for (i = [0 : steps])
+        curve([0, 0], [25, 40], [50, 0], i / steps)
+]);
+```
+
+`polygon()` verbindet Punkte immer gerade, weich wirkt es erst durch viele Punkte. Komplizierte Umrisse besser zeichnen und mit `import("shape.svg")` laden.
+
 **Alle Kanten abrunden oder anfasen** (Ersatz für den Fusion-Klick)
 
 ```openscad
@@ -356,7 +373,7 @@ Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](exa
 | Drehen (Revolve) | `rotate_extrude()` |
 | Versatz (Offset) | `offset()` |
 | Abrundung in der Skizze | doppeltes `offset()`, siehe Rezept „Weicher Übergang“ |
-| Spline | gibt es nicht, Punkte berechnen und mit `polygon()` verbinden |
+| Spline | nicht eingebaut, siehe Rezept „Freie Kurve“ |
 | Runde Anordnung | `for` + `rotate()` |
 | Rechteckige Anordnung | `for (x = …, y = …)` + `translate()` |
 | Kombinieren: Verbinden / Ausschneiden / Schnittmenge | `union()` / `difference()` / `intersection()` |
