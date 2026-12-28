@@ -1,4 +1,0 @@
-{
-  "key": "rounded_rectangle",
-  "content": "module rounded_rectangle(size, corner_radius) {\n\toffset(r = corner_radius) offset(delta = -corner_radius)\n\t\tsquare(size, center = true);\n}\n^~^"
-}

@@ -18,7 +18,7 @@ Auf dem Mac geht beides in einem Schritt im Terminal, ohne das Repo vorher herun
 target="$HOME/Library/Application Support/OpenSCAD/templates"
 mkdir -p "$target"
 curl -fsSL https://github.com/kleineLoesungen/openscad/archive/refs/heads/main.tar.gz \
-  | tar -xz --strip-components=2 -C "$target" '*/templates/*.json'
+  | tar -xz --strip-components=6 -C "$target" '*/templates/*.json'
 ls "$target"
 ```
 
@@ -29,6 +29,8 @@ Für Updates denselben Befehl noch einmal ausführen. Er überschreibt gleichnam
 1. Cursor an die gewünschte Stelle setzen.
 2. Rechtsklick → **Insert Template** (oder `Alt+Ins`).
 3. Vorlage doppelklicken.
+
+**Wichtig:** Oben in der Datei `$fn = 64;` setzen. Sonst werden Rundungen eckig und Maße minimal kleiner. In `new_model` ist es schon enthalten.
 
 Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst du sie auf wie in der Spalte „Aufruf“.
 
@@ -55,6 +57,10 @@ Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst
 | `rounded_extrude` | `rounded_extrude(8, 2) circle(20);` |
 | `chamfered_extrude` | `chamfered_extrude(8, 2) circle(20);` |
 | `countersunk_hole` | `difference() { cylinder(h = 5, d = 20); countersunk_hole(5); }` |
+
+Unmögliche Werte brechen bei `rounded_rectangle`, `slot`, `rounded_extrude` und `chamfered_extrude` mit einer Meldung ab. Nicht geprüft wird, ob die Form an schmalen Stellen breit genug für Rundung oder Fase ist.
+
+Der Skill für Claude Code nutzt dieselben Dateien.
 
 ## Eigene Vorlage anlegen
 

@@ -1,4 +1,0 @@
-{
-  "key": "chamfered_extrude",
-  "content": "// Extrudes a 2D shape with 45 degree chamfers, outer size stays the same\nmodule chamfered_extrude(height, chamfer) {\n\ttranslate([0, 0, chamfer])\n\t\tminkowski() {\n\t\t\tlinear_extrude(height - 2 * chamfer)\n\t\t\t\toffset(delta = -chamfer) children();\n\t\t\tdouble_cone(chamfer);\n\t\t}\n}\n\nmodule double_cone(size) {\n\tcylinder(h = size, r1 = size, r2 = 0, $fn = 32);\n\tmirror([0, 0, 1]) cylinder(h = size, r1 = size, r2 = 0, $fn = 32);\n}\n^~^"
-}
