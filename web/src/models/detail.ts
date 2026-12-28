@@ -68,7 +68,7 @@ type Downloads = ReturnType<typeof createDownloads>
 function createStage() {
   const status = element('p', { class: 'status', role: 'status' }, t('loading'))
   const dimension = element('span', { class: 'dimension' })
-  const view = element('div', { class: 'view', role: 'img', 'aria-label': t('view3d') })
+  const view = element('div', { class: 'view', role: 'group', 'aria-label': t('view3d') })
   const viewButtons = element('div', { class: 'views', role: 'group', 'aria-label': t('views') })
   const picture = element('div', { class: 'picture' }, view, status, dimension)
   const node = element('div', { class: 'stage' }, picture, viewButtons)

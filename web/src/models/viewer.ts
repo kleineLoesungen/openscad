@@ -14,6 +14,7 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { measureBounds, type Triangles } from './mesh.ts'
+import { createViewCube } from './view-cube.ts'
 
 const GRID_CELL_MM = 10
 const DIAGONAL_FIELD_OF_VIEW_DEGREES = 35
@@ -74,7 +75,10 @@ export function createViewer(container: HTMLElement): Viewer {
   let bed: GridHelper | undefined
 
   const controls = new OrbitControls(camera, renderer.domElement)
-  const draw = () => renderer.render(scene, camera)
+  const draw = () => {
+    renderer.render(scene, camera)
+    cube.turn(camera.matrixWorldInverse.elements)
+  }
   controls.addEventListener('change', draw)
 
   const lookFrom = (view: View) => {
@@ -94,6 +98,8 @@ export function createViewer(container: HTMLElement): Viewer {
     controls.update()
     draw()
   }
+  const cube = createViewCube(lookFrom)
+  container.append(cube.node)
 
   const replaceBed = (triangles: Triangles) => {
     const { min, max } = measureBounds(triangles)

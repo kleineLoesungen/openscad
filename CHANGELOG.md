@@ -6,7 +6,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 
 ### Hinzugefügt
 
-- Website: Ansicht von vorne, hinten, links, rechts, oben und unten per Klick.
+- Website: Ansicht von vorne, hinten, links, rechts, oben und unten per Klick, auf Knöpfe oder einen Würfel.
 
 ### Geändert
 
