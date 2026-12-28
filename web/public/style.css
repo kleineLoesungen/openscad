@@ -267,11 +267,13 @@ footer {
   align-items: center;
   gap: 0.35rem;
 }
-/* One of the logos is white, so all of them get a dark background in both themes. */
 .shared-link img {
   height: 1.5rem;
+}
+/* This logo is white, so it needs a dark background in both themes. */
+.shared-link img[src$="makerworld.svg"] {
   padding: 0.15rem;
-  background: #14315a;
+  background: #000000;
 }
 .lead + .sharing {
   margin-top: 0.9rem;
