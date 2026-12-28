@@ -32,6 +32,16 @@ Für Updates denselben Befehl noch einmal ausführen. Er überschreibt gleichnam
 
 **Wichtig:** Oben in der Datei `$fn = 64;` setzen. Sonst werden Rundungen eckig und Maße minimal kleiner. In `new_model` ist es schon enthalten.
 
+Jeder Baustein ist mit Anfang und Ende markiert, auch wenn er aus mehreren Modulen besteht. So siehst du, was zusammengehört, und kannst ihn als Ganzes verschieben oder löschen:
+
+```scad
+// --- begin: slot ---
+module slot(length, width) { … }
+// --- end: slot ---
+```
+
+Ausgenommen sind `new_model` (ganze Datei) und die beiden Regler (nur zwei Zeilen).
+
 Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst du sie auf wie in der Spalte „Aufruf“.
 
 ## Vorlagen

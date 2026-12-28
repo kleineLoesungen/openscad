@@ -1,4 +1,4 @@
 {
   "key": "rounded_extrude",
-  "content": "// Extrudes a 2D shape and rounds all edges, outer size stays the same\nmodule rounded_extrude(height, radius) {\n\tassert(2 * radius < height, \"radius must be smaller than half the height\");\n\ttranslate([0, 0, radius])\n\t\tminkowski() {\n\t\t\tlinear_extrude(height - 2 * radius)\n\t\t\t\toffset(delta = -radius) children();\n\t\t\tsphere(r = radius, $fn = 32);\n\t\t}\n}\n^~^"
+  "content": "// --- begin: rounded_extrude ---\n// Extrudes a 2D shape and rounds all edges, outer size stays the same\nmodule rounded_extrude(height, radius) {\n\tassert(2 * radius < height, \"radius must be smaller than half the height\");\n\ttranslate([0, 0, radius])\n\t\tminkowski() {\n\t\t\tlinear_extrude(height - 2 * radius)\n\t\t\t\toffset(delta = -radius) children();\n\t\t\tsphere(r = radius, $fn = 32);\n\t\t}\n}\n// --- end: rounded_extrude ---\n^~^"
 }
