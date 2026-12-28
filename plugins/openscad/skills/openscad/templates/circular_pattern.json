@@ -1,4 +1,6 @@
 {
   "key": "circular_pattern",
-  "content": "// --- begin: circular_pattern ---\ncount = 8;\nfor (i = [0 : count - 1])\n\trotate(i * 360 / count)\n\t\ttranslate([20, 0])\n\t\t\t^~^circle(d = 5);\n// --- end: circular_pattern ---\n"
+  "content": "// --- begin: circular_pattern ---\ncount = 8;\nfor (i = [0 : count - 1])\n\trotate(i * 360 / count)\n\t\ttranslate([20, 0])\n\t\t\t^~^circle(d = 5);\n// --- end: circular_pattern ---\n",
+  "description_de": "Formen gleichmäßig im Kreis.",
+  "description_en": "Shapes spread evenly on a circle."
 }

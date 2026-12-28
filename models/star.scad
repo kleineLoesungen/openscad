@@ -1,3 +1,12 @@
+/* ---
+public_page: true
+title_de: Stern
+title_en: Star
+description_de: Flacher Stern mit Rahmen, Speichen und Nabe. Zacken, Größe und Breiten sind einstellbar.
+description_en: Flat star with rim, struts and hub. Points, size and widths are adjustable.
+tags: decoration, christmas
+--- */
+
 // Flat star ornament with rim, struts and a center hub.
 // Print flat on the bed, no supports needed.
 

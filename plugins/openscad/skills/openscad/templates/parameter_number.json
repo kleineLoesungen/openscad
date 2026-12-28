@@ -1,4 +1,6 @@
 {
   "key": "parameter_number",
-  "content": "// ^~^Description (mm)\nwidth = 20; // [1:0.5:100]\n"
+  "content": "// ^~^Description (mm)\nwidth = 20; // [1:0.5:100]\n",
+  "description_de": "Regler für eine Zahl im Customizer.",
+  "description_en": "Customizer slider for a number."
 }

@@ -1,4 +1,7 @@
 {
   "key": "rounded_rectangle",
-  "content": "// --- begin: rounded_rectangle ---\nmodule rounded_rectangle(size, corner_radius) {\n\tassert(2 * corner_radius < min(size), \"corner_radius must be smaller than half the shorter side\");\n\toffset(r = corner_radius) offset(delta = -corner_radius)\n\t\tsquare(size, center = true);\n}\n// --- end: rounded_rectangle ---\n^~^"
+  "content": "// --- begin: rounded_rectangle ---\nmodule rounded_rectangle(size, corner_radius) {\n\tassert(2 * corner_radius < min(size), \"corner_radius must be smaller than half the shorter side\");\n\toffset(r = corner_radius) offset(delta = -corner_radius)\n\t\tsquare(size, center = true);\n}\n// --- end: rounded_rectangle ---\n^~^",
+  "description_de": "Rechteck mit runden Ecken.",
+  "description_en": "Rectangle with rounded corners.",
+  "example": "rounded_rectangle([40, 20], 4);"
 }

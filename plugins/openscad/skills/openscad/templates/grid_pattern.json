@@ -1,4 +1,6 @@
 {
   "key": "grid_pattern",
-  "content": "// --- begin: grid_pattern ---\ncolumns = 4;\nrows = 3;\nspacing = 10;\nfor (x = [0 : columns - 1], y = [0 : rows - 1])\n\ttranslate([x * spacing, y * spacing])\n\t\t^~^circle(d = 5);\n// --- end: grid_pattern ---\n"
+  "content": "// --- begin: grid_pattern ---\ncolumns = 4;\nrows = 3;\nspacing = 10;\nfor (x = [0 : columns - 1], y = [0 : rows - 1])\n\ttranslate([x * spacing, y * spacing])\n\t\t^~^circle(d = 5);\n// --- end: grid_pattern ---\n",
+  "description_de": "Formen in Reihen und Spalten.",
+  "description_en": "Shapes in rows and columns."
 }

@@ -86,3 +86,4 @@ Eine `.json`-Datei pro Vorlage:
 - `key` ist der Name in der Liste.
 - `\n` ist ein Zeilenumbruch, `\t` eine Einrückung.
 - `^~^` markiert, wo danach der Cursor steht.
+- Für Vorlagen in diesem Repo zusätzlich `description_de`, `description_en` und bei Modulen `example` mit dem Aufruf. Die Website zeigt sie an, OpenSCAD ignoriert sie.
