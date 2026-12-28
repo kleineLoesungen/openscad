@@ -109,6 +109,7 @@ coaster();
 Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `templates/*.json`: Dateigerüst, Muster, Langloch, abgerundetes Rechteck, weicher Übergang, Kurve, Rundung, Fase, Senkloch.
 
 - Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben. Der Code steht im Feld `content`.
+- Die Kommentare `// --- begin: … ---` und `// --- end: … ---` mit übernehmen, sie zeigen, was zusammengehört.
 - Beim Übernehmen `^~^` entfernen und Tabs durch 4 Leerzeichen ersetzen.
 - Nur einfügen, was das Modell braucht, und Namen und Maße anpassen.
 

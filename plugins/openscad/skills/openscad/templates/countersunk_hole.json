@@ -1,4 +1,4 @@
 {
   "key": "countersunk_hole",
-  "content": "// Subtract this from a plate that lies on z = 0; default fits an M3 screw\nmodule countersunk_hole(thickness, hole_diameter = 3.4, head_diameter = 6.4) {\n\thead_depth = (head_diameter - hole_diameter) / 2; // 45 degree cone\n\ttranslate([0, 0, -1]) cylinder(h = thickness + 2, d = hole_diameter);\n\t// Runs 1 mm past the surface with the same slope\n\ttranslate([0, 0, thickness - head_depth])\n\t\tcylinder(h = head_depth + 1, d1 = hole_diameter, d2 = head_diameter + 2);\n}\n^~^"
+  "content": "// --- begin: countersunk_hole ---\n// Subtract this from a plate that lies on z = 0; default fits an M3 screw\nmodule countersunk_hole(thickness, hole_diameter = 3.4, head_diameter = 6.4) {\n\thead_depth = (head_diameter - hole_diameter) / 2; // 45 degree cone\n\ttranslate([0, 0, -1]) cylinder(h = thickness + 2, d = hole_diameter);\n\t// Runs 1 mm past the surface with the same slope\n\ttranslate([0, 0, thickness - head_depth])\n\t\tcylinder(h = head_depth + 1, d1 = hole_diameter, d2 = head_diameter + 2);\n}\n// --- end: countersunk_hole ---\n^~^"
 }
