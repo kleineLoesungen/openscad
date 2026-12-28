@@ -11,10 +11,10 @@ interface TemplateFile {
   content: string
   description_de: string
   description_en: string
-  example?: string
 }
 
 const CURSOR_MARK = '^~^'
+const END_MARK = /^\/\/ --- end: .* ---$/m
 
 /** Settings alone have no shape. */
 const isParameter = ({ key }: TemplateFile) => key.startsWith('parameter_')
@@ -30,23 +30,32 @@ export async function publishTemplates(folder: string, siteFolder: string): Prom
     const code = template.content.replace(CURSOR_MARK, '').replaceAll('\t', '    ')
     const hasImage = !isParameter(template)
     if (hasImage) {
-      const image = await drawTemplate(code, template.example ?? '')
+      const image = await drawTemplate(code)
       await writeFile(join(siteFolder, 'images', `template-${template.key}.png`), image)
     }
     templates.push({
       id: template.key,
       description: { de: template.description_de, en: template.description_en },
       code,
-      ...(template.example && { example: template.example }),
+      ...findExample(code),
       hasImage,
     })
   }
   return templates
 }
 
+/**
+ * The line after the end mark uses the block, so that something is visible after inserting it.
+ * Patterns have no such line, because they draw something themselves.
+ */
+export function findExample(code: string): { example?: string } {
+  const example = code.split(END_MARK)[1]?.trim()
+  return example ? { example } : {}
+}
+
 /** Also proves that the template works: a broken one stops the build. */
-async function drawTemplate(code: string, example: string): Promise<Buffer> {
-  const source = `$fn = 64;\n${code}\n${example}`
+async function drawTemplate(code: string): Promise<Buffer> {
+  const source = `$fn = 64;\n${code}`
   try {
     return drawPreview(parseStl(await renderStl(source)))
   } catch (error) {

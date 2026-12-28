@@ -50,7 +50,7 @@ export const texts = {
     de: 'Direkt im OpenSCAD-Editor nutzen',
     en: 'Use them in the OpenSCAD editor',
   },
-  usage: { de: 'Aufruf', en: 'Usage' },
+  usage: { de: 'Beispiel', en: 'Example' },
   showCode: { de: 'Code anzeigen', en: 'Show code' },
   skillIntro: {
     de: 'Der Skill bringt Claude Code bei, OpenSCAD-Modelle nach festen Regeln zu schreiben und zu prüfen.',

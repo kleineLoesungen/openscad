@@ -111,6 +111,8 @@ Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `t
 - Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben. Der Code steht im Feld `content`.
 - Die Kommentare `// --- begin: … ---` und `// --- end: … ---` mit übernehmen, sie zeigen, was zusammengehört.
 - Beim Übernehmen `^~^` entfernen und Tabs durch 4 Leerzeichen ersetzen.
+- Hinter dem Ende-Kommentar steht ein Beispielaufruf. Er zeigt die Verwendung und gehört nicht ins fertige Modell: durch den eigenen Aufruf im passenden Modul ersetzen.
+- Neue Dateien mit `new_model` beginnen. Den Block `/* --- … --- */` am Anfang nur behalten, wenn das Projekt eine Website für Modelle hat.
 - Nur einfügen, was das Modell braucht, und Namen und Maße anpassen.
 
 ## Modelle für eine Website

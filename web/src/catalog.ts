@@ -35,7 +35,7 @@ export interface Template {
   id: string
   description: Translated
   code: string
-  /** How to call the block after pasting it; missing if it works as it is. */
+  /** The call at the end of the code; missing if the block draws something itself. */
   example?: string
   hasImage: boolean
 }

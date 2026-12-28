@@ -13,3 +13,5 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Geändert
 
 - Der Stern liegt jetzt in `models/star.scad` statt in `examples/`.
+- Vorlagen mit Modulen enthalten einen Beispielaufruf, damit nach dem Einfügen sofort etwas zu sehen ist.
+- `new_model` enthält den Block für die Website. Neue Modelle beginnen als Entwurf.

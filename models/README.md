@@ -2,6 +2,10 @@
 
 Jede `.scad`-Datei in diesem Ordner ist ein Modell. Auf die [Website](https://kleineloesungen.github.io/openscad/) kommt es erst, wenn du es freigibst.
 
+## Neues Modell
+
+Im OpenSCAD-Editor eine leere Datei öffnen, Rechtsklick → Insert Template → `new_model`, und hier speichern. Der Block für die Website, Regler, Prüfung und Hauptmodul sind schon drin. Ohne OpenSCAD kopierst du dieselbe Vorlage von der [Website](https://kleineloesungen.github.io/openscad/#/templates).
+
 ## Freigeben
 
 Der Block steht ganz am Anfang der Datei:

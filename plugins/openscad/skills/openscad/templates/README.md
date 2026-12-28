@@ -42,7 +42,7 @@ module slot(length, width) { … }
 
 Ausgenommen sind `new_model` (ganze Datei) und die beiden Regler (nur zwei Zeilen).
 
-Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst du sie auf wie in der Spalte „Aufruf“.
+Vorlagen mit Modulen bringen hinter der Ende-Zeile einen **Beispielaufruf** mit, zum Beispiel `slot(30, 8);`. So siehst du nach F5 sofort etwas. Passe ihn an, oder verschiebe ihn dorthin, wo du die Form brauchst. Bleibt er stehen, gehört er zu deinem Modell.
 
 ## Vorlagen
 
@@ -50,15 +50,15 @@ Module und Funktionen gehören zu den anderen Modulen in der Datei. Danach rufst
 
 | Vorlage | Ergebnis |
 | --- | --- |
-| `new_model` | Gerüst für eine neue Datei: Regler, Prüfung, Hauptmodul |
+| `new_model` | Gerüst für eine neue Datei: Angaben für die Website, Regler, Prüfung, Hauptmodul |
 | `parameter_number` | Regler für eine Zahl |
 | `parameter_choice` | Auswahlliste |
 | `circular_pattern` | Formen im Kreis |
 | `grid_pattern` | Formen im Raster |
 
-**Einfügen und aufrufen**
+**Module mit Beispielaufruf**
 
-| Vorlage | Aufruf |
+| Vorlage | Beispiel |
 | --- | --- |
 | `rounded_rectangle` | `rounded_rectangle([40, 20], 4);` |
 | `slot` | `slot(30, 8);` |
@@ -86,4 +86,4 @@ Eine `.json`-Datei pro Vorlage:
 - `key` ist der Name in der Liste.
 - `\n` ist ein Zeilenumbruch, `\t` eine Einrückung.
 - `^~^` markiert, wo danach der Cursor steht.
-- Für Vorlagen in diesem Repo zusätzlich `description_de`, `description_en` und bei Modulen `example` mit dem Aufruf. Die Website zeigt sie an, OpenSCAD ignoriert sie.
+- Für Vorlagen in diesem Repo zusätzlich `description_de` und `description_en` für die Website, OpenSCAD ignoriert sie. Module brauchen einen Beispielaufruf nach der Ende-Zeile. Der Build bricht ab, wenn eine Vorlage nichts darstellt.
