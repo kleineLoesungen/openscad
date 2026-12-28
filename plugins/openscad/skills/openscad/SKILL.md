@@ -86,6 +86,12 @@ coaster();
 - **Schnittkörper ragen heraus:** Bei 3D-`difference()` steht das Werkzeug auf beiden Seiten 1 mm über. Teile, die verbunden sein sollen, überlappen.
 - Rundungen in 2D: `offset(r = radius) offset(delta = -radius)`. `minkowski()` in 3D vermeiden, es ist langsam und verändert die Außenmaße.
 
+## Mehrere Bauteile
+
+- **Namen:** Bestandteile tragen ihr Bauteil als Präfix (`base_foot`, `base_pole`). Bei nur einem Bauteil kein Präfix.
+- **Dateien:** Standard bleibt eine Datei. Wird sie unübersichtlich, die Aufteilung in eine Datei pro Bauteil (zusammengesetzt mit `use <base.scad>`) als Option nennen, nicht ungefragt umsetzen.
+- **Farben:** Standardmäßig keine. `color()` nur bei mehreren getrennt gedruckten Bauteilen vorschlagen und erst nach Zustimmung einsetzen.
+
 ## Druckregeln
 
 Startwerte für FDM mit 0,4-mm-Düse. Angaben des Nutzers zu Drucker und Material gehen vor.
