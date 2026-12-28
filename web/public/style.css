@@ -303,17 +303,25 @@ footer {
   touch-action: none;
   cursor: grab;
 }
-.stage button {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+.picture {
+  position: relative;
+}
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.views button {
+  flex: 1 0 auto;
   font-size: 0.8rem;
 }
 .status {
   position: absolute;
   top: 0.6rem;
   left: 0.75rem;
-  right: 12rem;
+  right: 0.75rem;
   font-size: 0.875rem;
 }
 .failed .status {

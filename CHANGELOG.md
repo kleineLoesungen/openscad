@@ -2,6 +2,16 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
+## Unveröffentlicht
+
+### Hinzugefügt
+
+- Website: Ansicht von vorne, hinten, links, rechts, oben und unten per Klick.
+
+### Geändert
+
+- Website: Der Filter zeigt nur noch Tags, die zusammen mit der Auswahl zu einem Ergebnis führen.
+
 ## [0.5.0] - 2026-12-28
 
 ### Hinzugefügt

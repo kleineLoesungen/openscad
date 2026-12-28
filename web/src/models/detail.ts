@@ -7,7 +7,7 @@ import { RenderEngine, type RenderResult } from './engine.ts'
 import { create3mf } from './export-3mf.ts'
 import { measureSize, parseStl } from './mesh.ts'
 import { initialValues, type ParameterValues, toDefinitions } from './parameters.ts'
-import { createViewer, type Viewer } from './viewer.ts'
+import { createViewer, type View, type Viewer, views } from './viewer.ts'
 
 /** Kept while the page is open, so switching language or theme does not lose the values. */
 const valuesByModel = new Map<string, ParameterValues>()
@@ -69,23 +69,27 @@ function createStage() {
   const status = element('p', { class: 'status', role: 'status' }, t('loading'))
   const dimension = element('span', { class: 'dimension' })
   const view = element('div', { class: 'view', role: 'img', 'aria-label': t('view3d') })
-  const centerButton = element('button', { type: 'button' }, t('resetView'))
-  const node = element('div', { class: 'stage' }, view, status, dimension, centerButton)
-  return { node, view, status, dimension, centerButton }
+  const viewButtons = element('div', { class: 'views', role: 'group', 'aria-label': t('views') })
+  const picture = element('div', { class: 'picture' }, view, status, dimension)
+  const node = element('div', { class: 'stage' }, picture, viewButtons)
+  return { node, view, status, dimension, viewButtons }
 }
 
 function tryCreateViewer(stage: Stage): Viewer | undefined {
   try {
     const viewer = createViewer(stage.view)
-    stage.centerButton.addEventListener('click', viewer.center)
+    stage.viewButtons.append(...views.map((view) => viewButton(view, viewer)))
     return viewer
   } catch (error) {
     console.error(error)
     stage.view.append(element('p', {}, t('noWebGl')))
-    stage.centerButton.hidden = true
+    stage.viewButtons.hidden = true
     return undefined
   }
 }
+
+const viewButton = (view: View, viewer: Viewer): HTMLButtonElement =>
+  element('button', { type: 'button', click: () => viewer.lookFrom(view) }, t(`${view}View`))
 
 function createDownloads(id: string) {
   let stl: Uint8Array | undefined

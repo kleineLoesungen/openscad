@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import { createPage } from '../build/direct-pages.ts'
 import type { Model, Parameter } from '../src/catalog.ts'
-import { collectTags, filterItems } from '../src/filter/search.ts'
+import { collectTags, filterItems, findUsefulTags } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
 import { create3mf } from '../src/models/export-3mf.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
@@ -39,6 +39,14 @@ test('needs every selected tag and every word', () => {
 
 test('lists every tag once, sorted', () => {
   assert.deepEqual(collectTags(models), ['christmas', 'decoration', 'wall'])
+})
+
+test('offers only tags that lead to a result, and always the selected ones', () => {
+  const tagsFor = (filter: { text: string; tags: string[] }) =>
+    findUsefulTags(filterItems(models, filter), filter)
+  assert.deepEqual(tagsFor({ text: '', tags: ['christmas'] }), ['christmas', 'decoration'])
+  assert.deepEqual(tagsFor({ text: 'haken', tags: [] }), ['wall'])
+  assert.deepEqual(tagsFor({ text: 'nothing', tags: ['wall'] }), ['wall'])
 })
 
 test('uses English for every system language except German', () => {

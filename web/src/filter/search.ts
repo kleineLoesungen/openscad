@@ -29,3 +29,10 @@ const searchableText = ({ id, title, description, tags }: Searchable): string =>
 
 export const collectTags = (items: Searchable[]): string[] =>
   [...new Set(items.flatMap((item) => item.tags))].sort()
+
+/**
+ * Tags that still lead to a result together with the current filter.
+ * Selected tags stay in the list, so that they can always be deselected.
+ */
+export const findUsefulTags = (matches: Searchable[], filter: Filter): string[] =>
+  [...new Set([...filter.tags, ...collectTags(matches)])].sort()
