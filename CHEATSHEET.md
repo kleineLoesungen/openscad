@@ -2,7 +2,7 @@
 
 Alle Maße in Millimetern, alle Winkel in Grad. Jeder Codeblock läuft für sich allein.
 
-[Bedienung](#bedienung) · [Sprache](#sprache) · [Formen](#formen) · [Verändern](#verändern) · [Kombinieren](#kombinieren) · [Fehlersuche](#fehlersuche) · [Stolperfallen](#stolperfallen) · [Rezepte](#rezepte) · [Von Fusion 360](#von-fusion-360)
+[Bedienung](#bedienung) · [Sprache](#sprache) · [Formen](#formen) · [Verändern](#verändern) · [Kombinieren](#kombinieren) · [Fehlersuche](#fehlersuche) · [Stolperfallen](#stolperfallen) · [Rezepte](#rezepte) · [Bibliotheken](#bibliotheken) · [Von Fusion 360](#von-fusion-360)
 
 ## Bedienung
 
@@ -361,6 +361,29 @@ linear_extrude(height = 15, scale = 0)
 ```
 
 Ein vollständiges Modell nach den Regeln des Skills: [`examples/star.scad`](examples/star.scad)
+
+## Bibliotheken
+
+Fertige Module für Dinge, die man nicht selbst bauen will. Alle stehen auf der [offiziellen Liste](https://openscad.org/libraries.html).
+
+| Bibliothek | Wofür | Lizenz | Im Playground |
+| --- | --- | --- | --- |
+| [threads.scad](https://github.com/rcolyer/threads-scad) | Metrische Schrauben, Muttern, Gewinde | CC0 | ja |
+| [YAPP](https://github.com/mrWheel/YAPP_Box) | Gehäuse für Elektronik | MIT | ja |
+| [Catch'n'Hole](https://github.com/mmalecki/catchnhole) | Schraublöcher, Senkungen, Muttertaschen | MIT | nein |
+| [Pathbuilder](https://github.com/dinther/pathbuilder) | Freie Umrisse mit Rundungen und Fasen | MIT | ja |
+| [BOSL2](https://github.com/BelfrySCAD/BOSL2) | Großer Werkzeugkasten für fast alles | BSD-2 | ja |
+
+**Installieren:** Repo herunterladen, den Ordner nach dem Repo benennen (z. B. `threads-scad`) und in den Bibliotheksordner legen (File → Show Library Folder). Danach zum Beispiel:
+
+```scad
+use <threads-scad/threads.scad>
+
+ScrewHole(outer_diam = 8, height = 10)
+    cylinder(h = 10, d = 20);
+```
+
+**Kopieren** nur bei kleinen Modulen, mit Quelle und Lizenz im Kommentar. Lizenzen mit „NC“ erlauben keine kommerzielle Nutzung.
 
 ## Von Fusion 360
 

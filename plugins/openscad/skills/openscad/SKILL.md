@@ -76,7 +76,6 @@ coaster();
 - Kreise und Zylinder immer mit `d =`, nie mit einer Zahl ohne Namen: Die wäre der Radius.
 - 4 Leerzeichen. Jede Transformation bekommt eine eigene, eingerückte Zeile, außer die Kette ist sehr kurz.
 - Kommentare erklären das Warum. Kein auskommentierter Code, kein vergessenes `#`, `%`, `*` oder `!`.
-- Keine externen Bibliotheken (z. B. BOSL2) ohne Rückfrage.
 
 ## Konstruktion
 
@@ -97,6 +96,13 @@ coaster();
 - **Namen:** Bestandteile tragen ihr Bauteil als Präfix (`base_foot`, `base_pole`). Bei nur einem Bauteil kein Präfix.
 - **Dateien:** Standard bleibt eine Datei. Wird sie unübersichtlich, die Aufteilung in eine Datei pro Bauteil (zusammengesetzt mit `use <base.scad>`) als Option nennen, nicht ungefragt umsetzen.
 - **Farben:** Standardmäßig keine. `color()` nur bei mehreren getrennt gedruckten Bauteilen vorschlagen und erst nach Zustimmung einsetzen.
+
+## Bibliotheken
+
+- **Zuerst Grundfunktionen.** Eine Bibliothek nur vorschlagen, wenn sie deutlich Arbeit spart (Gewinde, Zahnräder, Gehäuse), und erst nach Zustimmung einsetzen.
+- **Einbinden** per `use` oder `include`, wie es ihre Anleitung vorgibt. Im Kopfkommentar Name, Link und Version nennen.
+- **Kopieren** nur einzelne kleine Module, wenn das Modell eine Datei bleiben soll. Quelle, Autor und Lizenz stehen im Kommentar darüber, bei MIT und BSD mit vollständigem Lizenztext.
+- **Lizenz vor dem Kopieren prüfen.** Ohne Lizenz oder mit NC-Klausel (nicht kommerziell) nicht kopieren. Sie muss zur Lizenz des Zielprojekts passen.
 
 ## Druckregeln
 
