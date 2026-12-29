@@ -42,6 +42,15 @@ test('rejects print settings that no slicer has', () => {
   }
 })
 
+test('ignores comments after a value, but keeps links complete', () => {
+  const source = publicModel
+    .replace('supports: bed', 'supports: bed // none, bed, everywhere')
+    .replace('---\n', '---\nother_links: https://example.com/a // shop\n')
+  const frontMatter = readModelFrontMatter(source)
+  assert.equal(frontMatter?.print.supports, 'bed')
+  assert.ok(frontMatter?.links.some(({ url }) => url === 'https://example.com/a'))
+})
+
 test('shows a print hint only in both languages', () => {
   const german = publicModel.replace('tags:', 'print_de: PETG\ntags:')
   assert.throws(() => readModelFrontMatter(german), /print_en is missing/)
