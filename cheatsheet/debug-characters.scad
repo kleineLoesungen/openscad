@@ -2,10 +2,10 @@
 category: debug
 title_de: #, %, *, !: Teile hervorheben
 title_en: #, %, *, !: highlight parts
-description_de: Vor ein Objekt setzen: `#` hebt hervor, `%` macht durchsichtig, `*` blendet aus, `!` zeigt nur dieses Objekt. Mit F5 ansehen.
-description_en: Put it in front of an object: `#` highlights, `%` makes transparent, `*` hides, `!` shows only this object. View with F5.
+description_de: Vor ein Objekt setzen: `#` hebt hervor, `%` macht durchsichtig, `*` blendet aus, `!` zeigt nur dieses Objekt. Mit F5 ansehen, danach wieder entfernen: Mit `%` und `*` fehlt das Teil auch im Export.
+description_en: Put it in front of an object: `#` highlights, `%` makes transparent, `*` hides, `!` shows only this object. View with F5, then remove it again: with `%` and `*` the part is missing in the export, too.
 keywords: hervorheben transparent ausblenden highlight hide
-related: color preview
+related: model-structure color preview
 docs: Modifier_Characters
 --- */
 

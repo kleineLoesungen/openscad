@@ -1,0 +1,90 @@
+group() {
+	group() {
+		multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 4], [0, 0, 0, 1]]) {
+			linear_extrude(height = 16, center = false, convexity = 1, scale = [1, 1], $fn = 48, $fa = 12, $fs = 2) {
+				group() {
+					square(size = [90, 30], center = true);
+				}
+			}
+		}
+	}
+	multmatrix([[1, 0, 0, -30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		group() {
+			group() {
+				multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+					cylinder($fn = 48, $fa = 12, $fs = 2, h = 46, r1 = 2, r2 = 2, center = true);
+				}
+			}
+			group() {
+				multmatrix([[1, 0, 0, 0], [0, 1, 0, -20], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+					group() {
+						multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+							linear_extrude(height = 6, center = true, convexity = 1, scale = [1, 1], $fn = 48, $fa = 12, $fs = 2) {
+								group() {
+									difference() {
+										circle($fn = 48, $fa = 12, $fs = 2, r = 12);
+										circle($fn = 48, $fa = 12, $fs = 2, r = 2);
+									}
+								}
+							}
+						}
+					}
+				}
+				multmatrix([[1, 0, 0, 0], [0, 1, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+					group() {
+						multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+							linear_extrude(height = 6, center = true, convexity = 1, scale = [1, 1], $fn = 48, $fa = 12, $fs = 2) {
+								group() {
+									difference() {
+										circle($fn = 48, $fa = 12, $fs = 2, r = 12);
+										circle($fn = 48, $fa = 12, $fs = 2, r = 2);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	multmatrix([[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		group() {
+			group() {
+				multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+					cylinder($fn = 48, $fa = 12, $fs = 2, h = 46, r1 = 2, r2 = 2, center = true);
+				}
+			}
+			group() {
+				multmatrix([[1, 0, 0, 0], [0, 1, 0, -20], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+					group() {
+						multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+							linear_extrude(height = 6, center = true, convexity = 1, scale = [1, 1], $fn = 48, $fa = 12, $fs = 2) {
+								group() {
+									difference() {
+										circle($fn = 48, $fa = 12, $fs = 2, r = 12);
+										circle($fn = 48, $fa = 12, $fs = 2, r = 2);
+									}
+								}
+							}
+						}
+					}
+				}
+				multmatrix([[1, 0, 0, 0], [0, 1, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+					group() {
+						multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+							linear_extrude(height = 6, center = true, convexity = 1, scale = [1, 1], $fn = 48, $fa = 12, $fs = 2) {
+								group() {
+									difference() {
+										circle($fn = 48, $fa = 12, $fs = 2, r = 12);
+										circle($fn = 48, $fa = 12, $fs = 2, r = 2);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+

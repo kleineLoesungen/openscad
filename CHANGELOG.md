@@ -2,16 +2,19 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
-## Unveröffentlicht
+## [0.7.0] - 2026-12-29
 
 ### Hinzugefügt
 
+- Skill: einheitlicher Aufbau mit Übersicht, einem Block pro Bauteil und der Endung `_sketch` für 2D-Module. Übersicht und Baugruppen platzieren nur.
+- Cheatsheet: Aufbau eines Modells.
 - Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
 - Website: Vorschaubilder auch für Vorlagen und Cheatsheet-Beispiele mit `text()`.
 - Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
 
 ### Geändert
 
+- `new_model` und beide Modelle folgen dem neuen Aufbau. Ihre Form ist unverändert.
 - Das Cheatsheet ist jetzt eine durchsuchbare Seite auf der Website, deutsch und englisch, mit Bild zu jedem Beispiel und Verweis auf das Original-Handbuch. Es ersetzt `CHEATSHEET.md`.
 - Website: Links zum Handbuch, zum Quelltext und zu anderen Websites öffnen sich in einem neuen Tab.
 

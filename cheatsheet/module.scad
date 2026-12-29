@@ -7,7 +7,7 @@ description_en: Groups geometry under a name. It is drawn only when you call it.
 fusion_de: Komponente
 fusion_en: Component
 keywords: komponente funktion aufrufen
-related: children function
+related: model-structure children function
 docs: User-Defined_Functions_and_Modules#Modules
 --- */
 

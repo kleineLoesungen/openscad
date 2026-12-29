@@ -32,11 +32,17 @@ MIN_WALL = 0.8; // two lines of a 0.4 mm nozzle
 
 assert(thickness >= MIN_WALL, "thickness is too thin to print");
 
+// --- Overview: one line per part, * hides it, % makes it transparent ---
 module model() {
-    linear_extrude(thickness) outline();
+    plate();
 }
 
-module outline() {
+// --- Plate ---
+module plate() {
+    linear_extrude(thickness) plate_sketch();
+}
+
+module plate_sketch() {
     circle(d = outer_diameter);
 }
 
