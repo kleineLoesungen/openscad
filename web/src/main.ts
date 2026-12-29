@@ -8,6 +8,7 @@ import { modelList } from './models/list.ts'
 import { skillPage } from './skill/page.ts'
 import { templatePage } from './templates/page.ts'
 import { currentTheme, onSystemThemeChange, toggleTheme } from './theme.ts'
+import { topButton } from './top-button.ts'
 
 /** Stops what the visible page keeps running, for example the 3D view. */
 let leavePage = () => {}
@@ -40,7 +41,8 @@ function showPage(catalog: Catalog) {
   document.title = pageTitle(catalog, section, id)
 
   const main = element('main')
-  document.body.replaceChildren(header(section, catalog), main, footer())
+  const pageHeader = header(section, catalog)
+  document.body.replaceChildren(pageHeader, main, footer(), topButton(pageHeader))
   if (section === 'templates') main.append(templatePage(catalog.templates, id))
   else if (section === 'cheatsheet') main.append(cheatsheetPage(catalog.cheatsheet, id))
   else if (section === 'skill') main.append(skillPage())

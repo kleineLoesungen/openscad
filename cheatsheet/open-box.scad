@@ -15,13 +15,13 @@ $fn = 64;
 size = [60, 40, 25];
 wall = 1.6;
 
-module outline() {
+module box_sketch() {
     offset(r = 4) offset(delta = -4) square([size.x, size.y], center = true);
 }
 
-linear_extrude(wall) outline();
+linear_extrude(wall) box_sketch();
 linear_extrude(size.z)
     difference() {
-        outline();
-        offset(delta = -wall) outline();
+        box_sketch();
+        offset(delta = -wall) box_sketch();
     }

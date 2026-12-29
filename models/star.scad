@@ -37,24 +37,35 @@ assert(inner_radius < outer_radius, "inner_radius must be smaller than outer_rad
 assert(hub_diameter / 2 < inner_radius, "hub_diameter must fit inside the inner corners");
 assert(bar_width >= MIN_WALL, "bar_width is too thin to print");
 
+// --- Overview ---
 module star() {
-    linear_extrude(thickness) rim();
-    linear_extrude(thickness) struts();
-    linear_extrude(thickness) circle(d = hub_diameter);
+    rim();
+    struts();
+    hub();
 }
 
+// --- Rim ---
 module rim() {
+    linear_extrude(thickness) rim_sketch();
+}
+
+module rim_sketch() {
     difference() {
-        outline();
-        offset(delta = -bar_width) outline();
+        star_sketch();
+        offset(delta = -bar_width) star_sketch();
     }
 }
 
-// All struts have full length; the outline trims them to fit.
-// union() is needed because the Playground would intersect every strut separately.
+// --- Struts ---
 module struts() {
+    linear_extrude(thickness) struts_sketch();
+}
+
+// All struts have full length; the star trims them to fit.
+// union() is needed because the Playground would intersect every strut separately.
+module struts_sketch() {
     intersection() {
-        outline();
+        star_sketch();
         union() {
             for (i = [0 : corner_count - 1])
                 rotate(i * corner_angle)
@@ -64,7 +75,13 @@ module struts() {
     }
 }
 
-module outline() {
+// --- Hub ---
+module hub() {
+    linear_extrude(thickness) circle(d = hub_diameter);
+}
+
+// --- Shared ---
+module star_sketch() {
     polygon([for (i = [0 : corner_count - 1]) corner_position(i)]);
 }
 

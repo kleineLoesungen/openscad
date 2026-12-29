@@ -13,9 +13,9 @@ $fn = 64;
 height = 6;
 chamfer = 1.5;
 
-module shape() { offset(r = 4) square([30, 20], center = true); }
+module plate_sketch() { offset(r = 4) square([30, 20], center = true); }
 
 hull() {
-    linear_extrude(height - chamfer) shape();
-    linear_extrude(height) offset(delta = -chamfer) shape();
+    linear_extrude(height - chamfer) plate_sketch();
+    linear_extrude(height) offset(delta = -chamfer) plate_sketch();
 }
