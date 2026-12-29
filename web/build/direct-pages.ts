@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Catalog } from '../src/catalog.ts'
-import { directLink, WEBSITE } from '../src/links.ts'
+import { directLink, type Section, WEBSITE } from '../src/links.ts'
 
 interface DirectPage {
-  section: 'models' | 'templates'
+  section: Section
   id: string
   title: string
   description: string
@@ -12,7 +12,7 @@ interface DirectPage {
 }
 
 /**
- * Creates a page per model and template, for example models/star/index.html.
+ * Creates a page per model, template and cheatsheet entry, for example models/star/index.html.
  * It is the normal website, but starts with this entry and has its own title and image, which
  * other platforms and messengers show as preview. The preview is English for all readers.
  */
@@ -32,6 +32,13 @@ export async function createDirectPages(catalog: Catalog, siteFolder: string): P
       title: id,
       description: description.en,
       ...(hasImage && { image: `images/template-${id}.png` }),
+    })),
+    ...catalog.cheatsheet.map(({ id, title, description, image }) => ({
+      section: 'cheatsheet' as const,
+      id,
+      title: title.en,
+      description: description.en.replaceAll('`', ''),
+      ...(image && { image }),
     })),
   ]
   for (const page of pages) {

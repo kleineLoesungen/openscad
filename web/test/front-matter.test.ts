@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { FileError, readModelFrontMatter, readTemplate } from '../build/front-matter.ts'
+import {
+  FileError,
+  readCheatsheetFrontMatter,
+  readModelFrontMatter,
+  readTemplate,
+} from '../build/front-matter.ts'
 
 const publicModel = `/* ---
 public_page: true
@@ -79,6 +84,37 @@ test('rejects links that do not belong to the platform', () => {
   for (const line of wrongLinks) {
     assert.throws(() => readModelFrontMatter(withLink(line)), /must be a link like/)
   }
+})
+
+const cheatsheetEntry = `/* ---
+category: combine
+title_de: Hülle
+title_en: Hull
+description_de: a
+description_en: b
+fusion_de: Erhebung
+fusion_en: Loft
+keywords: gummiband
+related: offset slot
+docs: Transformations#hull
+--- */
+
+circle(5);
+`
+
+test('reads a cheatsheet entry and makes Fusion terms searchable', () => {
+  const entry = readCheatsheetFrontMatter(cheatsheetEntry)
+  assert.equal(entry.keywords, 'gummiband Erhebung Loft')
+  assert.deepEqual(entry.related, ['offset', 'slot'])
+  assert.equal(entry.code, 'circle(5);\n')
+  assert.equal(entry.checkExample, true)
+})
+
+test('rejects cheatsheet entries without manual page or with unknown category', () => {
+  const withoutDocs = cheatsheetEntry.replace(/docs: .*\n/, '')
+  assert.throws(() => readCheatsheetFrontMatter(withoutDocs), /docs is missing/)
+  const wrongCategory = cheatsheetEntry.replace('category: combine', 'category: other')
+  assert.throws(() => readCheatsheetFrontMatter(wrongCategory), /category "other" is unknown/)
 })
 
 test('separates the entries of a template from its code', () => {

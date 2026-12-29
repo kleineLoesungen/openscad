@@ -1,4 +1,5 @@
-import type { Translated } from '../src/catalog.ts'
+import type { CheatsheetEntry, Translated } from '../src/catalog.ts'
+import { type Category, categoryKeys } from '../src/cheatsheet/categories.ts'
 import { type Platform, platformKeys, platforms } from './platforms.ts'
 
 /** What the website shows about models and templates. */
@@ -29,6 +30,22 @@ const MODEL_KEYS = [
   ...TEMPLATE_KEYS,
   ...platformKeys,
   'other_links',
+]
+
+const CHEATSHEET_KEYS = [
+  'category',
+  'title_de',
+  'title_en',
+  'description_de',
+  'description_en',
+  'fusion_de',
+  'fusion_en',
+  'keywords',
+  'template',
+  'related',
+  'link',
+  'check_example',
+  'docs',
 ]
 
 /** Lower case words joined by hyphens, for example `wall-mount`. */
@@ -70,7 +87,50 @@ export function readTemplate(source: string): TemplateFrontMatter & { code: stri
   return { ...readSharedEntries(entries), code: source.slice(match[0].length) }
 }
 
+export interface CheatsheetFrontMatter extends Omit<CheatsheetEntry, 'id' | 'code' | 'image'> {
+  code: string
+  /** False for examples that need other files or fonts, so the build cannot render them. */
+  checkExample: boolean
+}
+
+/**
+ * Reads an entry of the cheatsheet; the code below the block is its example.
+ * @throws FileError if entries are missing or unknown
+ */
+export function readCheatsheetFrontMatter(source: string): CheatsheetFrontMatter {
+  const match = source.match(FRONT_MATTER)
+  if (match?.[1] === undefined) throw new FileError('the block /* --- … --- */ is missing')
+  const entries = parseEntries(match[1], CHEATSHEET_KEYS)
+  const category = readCategory(entries)
+  const fusion = entries.has('fusion_de') ? requireTranslated(entries, 'fusion') : undefined
+  const template = entries.get('template')
+  const link = entries.get('link')
+  return {
+    category,
+    title: requireTranslated(entries, 'title'),
+    description: requireTranslated(entries, 'description'),
+    ...(fusion && { fusion }),
+    keywords: [entries.get('keywords'), fusion?.de, fusion?.en].filter(Boolean).join(' '),
+    tags: [category],
+    docs: requireEntry(entries, 'docs'),
+    ...(template && { template }),
+    related: (entries.get('related') ?? '').split(/\s+/).filter(Boolean),
+    ...(link && { link: readOtherLink(link).url }),
+    checkExample: entries.get('check_example') !== 'false',
+    code: source.slice(match[0].length),
+  }
+}
+
 type Entries = Map<string, string>
+
+function readCategory(entries: Entries): Category {
+  const text = requireEntry(entries, 'category')
+  const category = categoryKeys.find((key) => key === text)
+  if (!category) {
+    throw new FileError(`category "${text}" is unknown; allowed are ${categoryKeys.join(', ')}`)
+  }
+  return category
+}
 
 const readSharedEntries = (entries: Entries): TemplateFrontMatter => ({
   description: requireTranslated(entries, 'description'),
@@ -113,7 +173,7 @@ function readPlatformLink(platform: Platform, text: string): SharedLink {
 function readOtherLink(text: string): SharedLink {
   const url = URL.parse(text)
   if (url?.protocol !== 'https:') {
-    throw new FileError(`other_links must start with https://, found "${text}"`)
+    throw new FileError(`links must start with https://, found "${text}"`)
   }
   return { name: url.hostname.replace(/^www\./, ''), url: url.href }
 }
