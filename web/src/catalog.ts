@@ -89,4 +89,6 @@ export interface Catalog {
   models: Model[]
   templates: Template[]
   cheatsheet: CheatsheetEntry[]
+  /** The rules of the skill as Markdown, to paste into any AI chat. */
+  rules: string
 }

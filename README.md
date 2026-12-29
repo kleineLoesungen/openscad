@@ -31,6 +31,8 @@ claude plugin install openscad@openscad-skills
 
 Claude lädt den Skill automatisch, wenn eine `.scad`-Datei geschrieben oder geprüft wird. Manuell: `/openscad:openscad`.
 
+Für andere KI-Chats gibt es dieselben Regeln [zum Kopieren auf der Website](https://kleineloesungen.github.io/openscad/#/guide).
+
 ## Aufbau
 
 | Pfad | Inhalt |

@@ -4,7 +4,7 @@ type Attributes = Record<string, string | boolean | ((event: Event) => void)>
 
 /**
  * Creates an element. Children are added as text, never as HTML, so content cannot inject code.
- * Example: `element('a', { href: '#/skill' }, 'Skill')`
+ * Example: `element('a', { href: '#/guide' }, 'Build')`
  */
 export function element<Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,

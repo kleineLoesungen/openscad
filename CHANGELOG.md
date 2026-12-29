@@ -2,6 +2,13 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
+## Unveröffentlicht
+
+### Hinzugefügt
+
+- Website: Seite „Selbst bauen“ mit einem Einstieg in OpenSCAD in drei Schritten. Sie ersetzt die Seite „Skill“.
+- Website: Regeln des Skills kopieren oder herunterladen, für jeden KI-Chat.
+
 ## [0.8.0] - 2026-12-29
 
 ### Hinzugefügt
