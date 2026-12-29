@@ -110,6 +110,17 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+  border: 2px solid var(--ink);
+}
 .primary {
   background: var(--accent);
   border-color: var(--accent);

@@ -12,6 +12,7 @@ export const texts = {
   },
   toLight: { de: 'hell', en: 'light' },
   toDark: { de: 'dunkel', en: 'dark' },
+  toTop: { de: 'Nach oben', en: 'Back to top' },
   switchTheme: { de: 'Farbschema wechseln', en: 'Switch colour theme' },
   search: { de: 'Modelle suchen', en: 'Search models' },
   searchTemplates: { de: 'Vorlagen suchen', en: 'Search templates' },

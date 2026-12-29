@@ -8,6 +8,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 
 - Skill: einheitlicher Aufbau mit Übersicht, einem Block pro Bauteil und der Endung `_sketch` für 2D-Module. Übersicht und Baugruppen platzieren nur.
 - Cheatsheet: Aufbau eines Modells.
+- Website: schwebender Knopf „Nach oben“ auf langen Seiten.
 - Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
 - Website: Vorschaubilder auch für Vorlagen und Cheatsheet-Beispiele mit `text()`.
 - Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
