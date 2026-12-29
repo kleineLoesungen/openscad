@@ -37,7 +37,7 @@ Claude lädt den Skill automatisch, wenn eine `.scad`-Datei geschrieben oder gep
 | --- | --- |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | Funktionen, Kürzel, Einstellungen, Stolperfallen, Rezepte, Fusion-360-Übersetzung |
 | [`plugins/openscad/skills/openscad/SKILL.md`](plugins/openscad/skills/openscad/SKILL.md) | Regeln für Aufbau, Stil, Druckbarkeit und Prüfung |
-| [`plugins/…/templates/`](plugins/openscad/skills/openscad/templates/) | Codebausteine zum Einfügen per Klick im OpenSCAD-Editor, mit Anleitung. Der Skill nutzt sie ebenfalls |
+| [`templates/`](templates/) | Codebausteine zum Einfügen per Klick im OpenSCAD-Editor, mit Anleitung. Der Skill nutzt sie ebenfalls |
 | [`models/`](models/) | Modelle, freigegebene erscheinen auf der Website |
 | [`web/`](web/) | Quelltext der Website |
 

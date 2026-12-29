@@ -20,10 +20,7 @@ async function buildSite() {
 
   const catalog: Catalog = {
     models: await publishModels(join(repository, 'models'), site),
-    templates: await publishTemplates(
-      join(repository, 'plugins/openscad/skills/openscad/templates'),
-      site,
-    ),
+    templates: await publishTemplates(join(repository, 'templates'), site),
   }
   await writeFile(join(site, 'catalog.json'), JSON.stringify(catalog))
   await createDirectPages(catalog, site)

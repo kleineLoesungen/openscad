@@ -11,7 +11,7 @@ export const directLink = (section: 'models' | 'templates', id: string): string 
 export const links = {
   repository: REPOSITORY,
   skill: `${SKILL_FOLDER}/SKILL.md`,
-  templateGuide: `${SKILL_FOLDER}/templates/README.md`,
+  templateGuide: `${REPOSITORY}/blob/main/templates/README.md`,
   cheatsheet: `${REPOSITORY}/blob/main/CHEATSHEET.md`,
   model: (id: string) => `${REPOSITORY}/blob/main/models/${id}.scad`,
 }

@@ -11,6 +11,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Geändert
 
 - Website: Der Filter zeigt nur noch Tags, die zusammen mit der Auswahl zu einem Ergebnis führen.
+- Vorlagen liegen im Ordner `templates/` neben `models/` statt im Skill.
 
 ## [0.5.0] - 2026-12-28
 
