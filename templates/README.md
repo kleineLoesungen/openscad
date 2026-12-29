@@ -64,7 +64,6 @@ module slot(length, width) { … }
 - **Block am Anfang:** für Suche und Tags auf der Website. Er wird nicht mit eingefügt.
 - **Tags:** englisch, klein, mit Komma getrennt, ohne eckige Klammern. Vorhandene bevorzugen.
 - **Ein Name:** Dateiname, Anfang und Ende sowie das Modul oder die Funktion heißen gleich, und das Beispiel ruft genau diese auf. Hilfsmodule dürfen anders heißen.
-- **`// Example:`** in einer Zeile. Daraus entsteht das Vorschaubild. Nur Vorlagen, die selbst etwas zeichnen, brauchen es nicht.
-- **`check_example: false`** (freiwillig): nur für Vorlagen mit `text()`, die der Build nicht berechnen kann. Sie haben kein Bild. Prüfe sie selbst in OpenSCAD.
+- **`// Example:`** vor jeder Zeile des Beispiels, meist reicht eine. Daraus entsteht das Vorschaubild. Nur Vorlagen, die selbst etwas zeichnen, brauchen es nicht.
 
 Mehr ist nicht nötig. Website und Dateien für den Editor entstehen daraus. Der Build bricht ab, wenn eine Angabe fehlt, die Namen nicht zusammenpassen oder die Vorlage nichts zeichnet.

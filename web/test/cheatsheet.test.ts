@@ -38,7 +38,7 @@ test('takes code and picture from the template if the entry has no code', async 
 
 test('rejects broken examples unless they are marked as not checkable', async () => {
   await assert.rejects(publishEntry('', 'cube('), /entry\.scad/)
-  const { entry } = await publishEntry('check_example: false\n', 'text("Hi");')
+  const { entry } = await publishEntry('check_example: false\n', 'import("part.stl");')
   assert.equal(entry?.image, undefined)
 })
 

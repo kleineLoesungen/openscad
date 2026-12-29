@@ -7,12 +7,17 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Hinzugefügt
 
 - Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
+- Website: Vorschaubilder auch für Vorlagen und Cheatsheet-Beispiele mit `text()`.
 - Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
 
 ### Geändert
 
 - Das Cheatsheet ist jetzt eine durchsuchbare Seite auf der Website, deutsch und englisch, mit Bild zu jedem Beispiel und Verweis auf das Original-Handbuch. Es ersetzt `CHEATSHEET.md`.
 - Website: Links zum Handbuch, zum Quelltext und zu anderen Websites öffnen sich in einem neuen Tab.
+
+### Behoben
+
+- Website: Einzelne Vorlagen mit langem Code waren auf dem Handy breiter als der Bildschirm.
 
 ## [0.6.0] - 2026-12-29
 

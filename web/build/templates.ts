@@ -6,8 +6,8 @@ import { drawCode } from './draw-code.ts'
 import { FileError, readTemplate } from './front-matter.ts'
 import { publishFiles } from './publish-files.ts'
 
-/** Example: `// Example: slot(30, 8);` gives `slot(30, 8);` */
-const EXAMPLE = /^\/\/ Example: (.+)$/m
+/** Example: `// Example: slot(30, 8);` gives `slot(30, 8);`, several lines belong together */
+const EXAMPLE = /^\/\/ Example: (.+)$/gm
 
 /** Example: `// --- begin: slot ---` gives `slot` */
 const MARK = /^\/\/ --- (?:begin|end): (.*) ---$/gm
@@ -21,10 +21,10 @@ const isParameter = (id: string) => id.startsWith('parameter_')
 /** Checks all templates and writes preview images and the download for the OpenSCAD editor. */
 export async function publishTemplates(folder: string, siteFolder: string): Promise<Template[]> {
   const templates = await publishFiles(folder, async (id, source): Promise<Template> => {
-    const { code, description, tags, checkExample } = readTemplate(source)
-    const example = code.match(EXAMPLE)?.[1]
+    const { code, description, tags } = readTemplate(source)
+    const example = [...code.matchAll(EXAMPLE)].map(([, line]) => line).join('\n') || undefined
     checkName(id, code, example)
-    const hasImage = checkExample && !isParameter(id)
+    const hasImage = !isParameter(id)
     if (hasImage) {
       const image = await drawCode(`${code}\n${example ?? ''}`)
       await writeFile(join(siteFolder, 'images', `template-${id}.png`), image)

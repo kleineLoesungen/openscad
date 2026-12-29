@@ -8,11 +8,6 @@ export interface TemplateFrontMatter {
   tags: string[]
 }
 
-interface CheckedCode {
-  code: string
-  checkExample: boolean
-}
-
 export interface SharedLink {
   platform?: Platform
   name: string
@@ -37,9 +32,6 @@ const MODEL_KEYS = [
   'other_links',
 ]
 
-/** For examples that need other files or fonts, so the build cannot render them. */
-const CHECK_EXAMPLE = 'check_example'
-
 const CHEATSHEET_KEYS = [
   'category',
   'title_de',
@@ -52,7 +44,7 @@ const CHEATSHEET_KEYS = [
   'template',
   'related',
   'link',
-  CHECK_EXAMPLE,
+  'check_example',
   'docs',
 ]
 
@@ -88,18 +80,18 @@ export function readModelFrontMatter(source: string): ModelFrontMatter | undefin
  * Separates the block at the start of a template from the code below it.
  * @throws FileError if entries are missing or unknown
  */
-export function readTemplate(source: string): TemplateFrontMatter & CheckedCode {
+export function readTemplate(source: string): TemplateFrontMatter & { code: string } {
   const match = source.match(FRONT_MATTER)
   if (match?.[1] === undefined) throw new FileError('the block /* --- … --- */ is missing')
-  const entries = parseEntries(match[1], [...TEMPLATE_KEYS, CHECK_EXAMPLE])
-  return {
-    ...readSharedEntries(entries),
-    checkExample: readCheckExample(entries),
-    code: source.slice(match[0].length),
-  }
+  const entries = parseEntries(match[1], TEMPLATE_KEYS)
+  return { ...readSharedEntries(entries), code: source.slice(match[0].length) }
 }
 
-export type CheatsheetFrontMatter = Omit<CheatsheetEntry, 'id' | 'code' | 'image'> & CheckedCode
+export interface CheatsheetFrontMatter extends Omit<CheatsheetEntry, 'id' | 'code' | 'image'> {
+  code: string
+  /** False for examples that need other files, so the build cannot render them. */
+  checkExample: boolean
+}
 
 /**
  * Reads an entry of the cheatsheet; the code below the block is its example.
@@ -124,14 +116,12 @@ export function readCheatsheetFrontMatter(source: string): CheatsheetFrontMatter
     ...(template && { template }),
     related: (entries.get('related') ?? '').split(/\s+/).filter(Boolean),
     ...(link && { link: readOtherLink(link).url }),
-    checkExample: readCheckExample(entries),
+    checkExample: entries.get('check_example') !== 'false',
     code: source.slice(match[0].length),
   }
 }
 
 type Entries = Map<string, string>
-
-const readCheckExample = (entries: Entries): boolean => entries.get(CHECK_EXAMPLE) !== 'false'
 
 function readCategory(entries: Entries): Category {
   const text = requireEntry(entries, 'category')

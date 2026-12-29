@@ -470,6 +470,8 @@ legend {
 }
 .block-text {
   display: grid;
+  /* Long code scrolls inside its box instead of widening the page */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   justify-items: start;
   font-size: 0.9rem;
@@ -584,6 +586,11 @@ summary {
 }
 .docs {
   font-weight: 700;
+}
+.usage {
+  display: inline-block;
+  vertical-align: top;
+  white-space: pre-wrap;
 }
 .example {
   display: grid;

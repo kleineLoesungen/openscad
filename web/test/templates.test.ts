@@ -9,10 +9,10 @@ import { publishTemplates } from '../build/templates.ts'
 
 const FRONT_MATTER = '/* ---\ndescription_de: a\ndescription_en: b\ntags: 3d\n--- */\n\n'
 
-async function publishCode(code: string, frontMatter = FRONT_MATTER) {
+async function publishCode(code: string) {
   const folder = await mkdtemp(join(tmpdir(), 'templates-'))
   await mkdir(join(folder, 'images'))
-  await writeFile(join(folder, 'block.scad'), frontMatter + code)
+  await writeFile(join(folder, 'block.scad'), FRONT_MATTER + code)
   const templates = await publishTemplates(folder, folder)
   const editorFiles = unzipSync(await readFile(join(folder, 'openscad-templates.zip')))
   return { template: templates[0], editorFiles }
@@ -21,6 +21,12 @@ async function publishCode(code: string, frontMatter = FRONT_MATTER) {
 test('reads the example from the comment in the code', async () => {
   const { template } = await publishCode('// Example: block();\nmodule block() cube(5);\n')
   assert.equal(template?.example, 'block();')
+})
+
+test('joins an example of several lines', async () => {
+  const lines = '// Example: size = 5;\n// Example: block(size);\n'
+  const { template } = await publishCode(`${lines}module block(size) cube(size);\n`)
+  assert.equal(template?.example, 'size = 5;\nblock(size);')
 })
 
 test('writes templates for the OpenSCAD editor, indented with tabs', async () => {
@@ -35,11 +41,11 @@ test('rejects a template that shows nothing', async () => {
   await assert.rejects(publishCode('module block() cube(5);\n'), /block\.scad: shows nothing/)
 })
 
-test('leaves out the picture if the build cannot render the example', async () => {
-  const frontMatter = FRONT_MATTER.replace('tags', 'check_example: false\ntags')
-  const code = '// Example: block();\nmodule block() text("Hi");\n'
-  const { template } = await publishCode(code, frontMatter)
-  assert.equal(template?.hasImage, false)
+test('draws text and parts that OpenSCAD shows only in the preview', async () => {
+  const { template } = await publishCode(
+    '// Example: block();\nmodule block() {\n    %text("Hi");\n}\n',
+  )
+  assert.equal(template?.hasImage, true)
 })
 
 const wrongNames: [string, string, RegExp][] = [
