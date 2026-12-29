@@ -17,8 +17,9 @@ title_de: Stern
 title_en: Star
 description_de: Flacher Stern mit Rahmen, Speichen und Nabe.
 description_en: Flat star with rim, struts and hub.
-print_de: Flach auf dem Druckbett, ohne Stützen.
-print_en: Flat on the bed, no supports needed.
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: decoration, christmas
 makerworld: https://makerworld.com/…
 printables:
@@ -28,7 +29,10 @@ other_links: https://example.com/star https://example.org/star
 ```
 
 - **Entwurf:** ohne Block oder mit `public_page: false`. Entwürfe werden nicht geprüft und dürfen kaputt sein. Auf GitHub sind sie trotzdem für alle sichtbar, weil das Repo öffentlich ist.
-- **`print_…`:** Lage und Stützen. Das Modell liegt in der Datei schon so, wie es gedruckt wird, denn genau so wird es heruntergeladen.
+- **`print_supports`:** `none` (keine), `bed` (nur Druckplatte) oder `everywhere` (überall).
+- **`print_infill`** in Prozent und **`print_perimeters`** als Anzahl, beides ohne Einheit.
+- **`print_de`, `print_en`** (freiwillig): was sonst wichtig ist, zum Beispiel das Material.
+- **Lage:** Das Modell liegt in der Datei schon so, wie es gedruckt wird, denn genau so wird es heruntergeladen.
 - **Tags:** englisch, klein, mehrere Wörter mit Bindestrich (`wall-mount`), mit Komma getrennt. Keine eckigen Klammern, sonst zeigt OpenSCAD die Tags als Gruppe im Customizer. Vorhandene Tags bevorzugen.
 - **Plattformen:** freiwillig, der vollständige Link zum Modell dort. Leere Zeilen sind erlaubt. Die Seite zeigt nur ausgefüllte an.
 - **`other_links`:** alle weiteren Links, mit Leerzeichen getrennt. Die Seite zeigt die Domain als Namen, zum Beispiel `example.com`.
@@ -64,7 +68,7 @@ Die Pipeline prüft sie bei jedem Pull Request. Ist eine verletzt, wird nichts v
 | Bedingung | Grund |
 | --- | --- |
 | Dateiname wie `wall-mount.scad` | wird zur Adresse und zum Namen der Downloads |
-| `public_page`, Titel, Beschreibung, Druckhinweis und Tags ausgefüllt | die Seite ist zweisprachig |
+| `public_page`, Titel, Beschreibung, Druckwerte und Tags ausgefüllt | die Seite ist zweisprachig |
 | Links beginnen mit `https://`, die drei Plattformen passen zu ihrer Zeile | schützt vor vertauschten Zeilen |
 | Eine einzige Datei: kein `use`, `include`, `import`, `surface` | die Seite lädt nur diese Datei |
 | Kein `text()` | im Browser fehlen die Schriften |

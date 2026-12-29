@@ -13,8 +13,9 @@ title_de: Stern
 title_en: Star
 description_de: Flach: mit Nabe
 description_en: Flat
-print_de: Flach
-print_en: Flat
+print_supports: bed
+print_infill: 15
+print_perimeters: 3
 tags: decoration, wall-mount
 --- */
 cube(1);`
@@ -23,10 +24,29 @@ test('reads the entries of a public model', () => {
   assert.deepEqual(readModelFrontMatter(publicModel), {
     title: { de: 'Stern', en: 'Star' },
     description: { de: 'Flach: mit Nabe', en: 'Flat' },
-    print: { de: 'Flach', en: 'Flat' },
+    print: { supports: 'bed', infillPercent: 15, perimeters: 3 },
     tags: ['decoration', 'wall-mount'],
     links: [],
   })
+})
+
+test('rejects print settings that no slicer has', () => {
+  const wrong: [string, string, RegExp][] = [
+    ['supports: bed', 'supports: maybe', /print_supports must be none, bed, everywhere/],
+    ['infill: 15', 'infill: 15 %', /print_infill must be a whole number from 0 to 100/],
+    ['perimeters: 3', 'perimeters: 0', /print_perimeters must be a whole number from 1/],
+  ]
+  for (const [setting, wrongSetting, message] of wrong) {
+    const source = publicModel.replace(setting, wrongSetting)
+    assert.throws(() => readModelFrontMatter(source), message)
+  }
+})
+
+test('shows a print hint only in both languages', () => {
+  const german = publicModel.replace('tags:', 'print_de: PETG\ntags:')
+  assert.throws(() => readModelFrontMatter(german), /print_en is missing/)
+  const both = german.replace('tags:', 'print_en: PETG\ntags:')
+  assert.deepEqual(readModelFrontMatter(both)?.print.hint, { de: 'PETG', en: 'PETG' })
 })
 
 test('treats a model without front matter as draft', () => {

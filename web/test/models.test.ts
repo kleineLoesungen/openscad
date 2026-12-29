@@ -11,8 +11,9 @@ title_de: Würfel
 title_en: Cube
 description_de: Ein Würfel
 description_en: A cube
-print_de: Flach
-print_en: Flat
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: test
 --- */
 `

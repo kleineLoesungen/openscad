@@ -24,6 +24,18 @@ export interface Parameter {
   options?: { name: string; value: number | string }[]
 }
 
+/** `bed`: supports that stand on the print bed only, never on the model itself. */
+export type Supports = 'none' | 'bed' | 'everywhere'
+
+/** Recommended slicer settings. */
+export interface PrintSettings {
+  supports: Supports
+  infillPercent: number
+  perimeters: number
+  /** Anything else that matters, for example the material. */
+  hint?: Translated
+}
+
 export interface ModelLink {
   name: string
   url: string
@@ -35,8 +47,7 @@ export interface Model {
   id: string
   title: Translated
   description: Translated
-  /** How to print it: position and supports. */
-  print: Translated
+  print: PrintSettings
   tags: string[]
   /** The same model on other websites. */
   links: ModelLink[]

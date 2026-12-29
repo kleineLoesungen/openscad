@@ -23,7 +23,7 @@ const model = (id: string, title: string, tags: string[]): Model => ({
   id,
   title: { de: title, en: id },
   description: { de: '', en: '' },
-  print: { de: '', en: '' },
+  print: { supports: 'none', infillPercent: 15, perimeters: 3 },
   tags,
   links: [],
   size: [1, 1, 1],

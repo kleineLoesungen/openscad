@@ -123,9 +123,10 @@ coaster();
 
 Gilt, wenn das Projekt einen Ordner `models/` mit einer `README.md` hat, die Bedingungen für freigegebene Modelle nennt. Diese Datei vor dem Schreiben lesen, sie geht im Zweifel vor.
 
-- **Ort:** Neue Modelle kommen nach `models/`. Der Block `/* --- … --- */` mit Titel, Beschreibung, Druckhinweis und Tags steht vor dem Kopfkommentar.
+- **Ort:** Neue Modelle kommen nach `models/`. Der Block `/* --- … --- */` mit Titel, Beschreibung, Druckwerten und Tags steht vor dem Kopfkommentar.
 - **Freigabe:** Neue Modelle sind Entwürfe (`public_page: false`). Ist das Modell fertig, einmal fragen, ob es auf die Website soll. `public_page: true` nur nach ausdrücklicher Zustimmung setzen.
 - **Texte und Tags** in beiden Sprachen selbst vorschlagen und mit der Frage zeigen. Vorhandene Tags aus den anderen Modellen bevorzugen.
+- **Druckwerte:** Stützen (`none`, `bed`, `everywhere`), Füllung in Prozent und Anzahl der Perimeter passend zum Modell vorschlagen und begründen. Der Nutzer bestätigt sie.
 - **Regler zweisprachig:** Eine Zeile über dem englischen Kommentar steht die deutsche Beschriftung, `// de: Dicke (mm)`. Für Gruppen steht sie über `/* [Group] */`.
 - **Plattformen:** `makerworld`, `printables` und `thingiverse` sind Links zum selben Modell dort, `other_links` ist für alle weiteren. Nur eintragen, was der Nutzer nennt, nie raten. Leer lassen ist in Ordnung.
 - **Bedingungen früh beachten:** Soll das Modell auf die Website, von Anfang an ohne `text()`, `use`, `include` und `import` planen und lange Berechnungen vermeiden. Braucht es etwas davon, den Konflikt nennen und fragen, was wichtiger ist.

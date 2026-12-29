@@ -4,8 +4,9 @@ title_de: Stern
 title_en: Star
 description_de: Flacher Stern mit Rahmen, Speichen und Nabe. Zacken, Größe und Breiten sind einstellbar.
 description_en: Flat star with rim, struts and hub. Points, size and widths are adjustable.
-print_de: Flach auf dem Druckbett, ohne Stützen.
-print_en: Flat on the bed, no supports needed.
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: decoration, christmas
 --- */
 

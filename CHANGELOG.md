@@ -6,15 +6,15 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 
 ### Hinzugefügt
 
-- Website: Druckhinweise auf jeder Modellseite.
+- Website: Stützen, Füllung und Perimeter auf jeder Modellseite, dazu ein freiwilliger Hinweis.
 - Website: Regler und Gruppen auf Deutsch.
 - Website: „Link kopieren“ nimmt die eingestellten Werte mit, und Downloads tragen sie im Dateinamen.
 - Website: OpenSCAD-Datei direkt herunterladen.
-- Skill: Druckhinweis und zweisprachige Regler für Modelle auf einer Website.
+- Skill: Druckwerte und zweisprachige Regler für Modelle auf einer Website.
 
 ### Geändert
 
-- **Breaking:** Freigegebene Modelle brauchen `print_de` und `print_en` sowie eine Zeile `// de: …` über jedem Regler und jeder Gruppe. Wie das geht, steht in `models/README.md`.
+- **Breaking:** Freigegebene Modelle brauchen `print_supports`, `print_infill` und `print_perimeters` sowie eine Zeile `// de: …` über jedem Regler und jeder Gruppe. Wie das geht, steht in `models/README.md`.
 - Das Spielzeugauto liegt jetzt auf der Seite, so wie es gedruckt wird.
 
 ## [0.7.0] - 2026-12-29

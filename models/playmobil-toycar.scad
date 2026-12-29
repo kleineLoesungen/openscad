@@ -4,8 +4,9 @@ title_de: Spielzeugauto, passend für Playmobil-Figuren
 title_en: Toy car, fits Playmobil figures
 description_de: Kleines Spielzeugauto für Playmobil-Figuren.
 description_en: Small toy car for Playmobil figures.
-print_de: Liegt auf der Seite, ohne Stützen.
-print_en: Lying on its side, no supports needed.
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: playmobil, car
 makerworld:
 printables:

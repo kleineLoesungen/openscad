@@ -10,6 +10,9 @@ title_de:
 title_en:
 description_de:
 description_en:
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 print_de:
 print_en:
 tags:

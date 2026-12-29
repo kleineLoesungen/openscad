@@ -47,7 +47,7 @@ export function showModel(
     back,
     element('h1', {}, translate(model.title)),
     element('p', { class: 'lead' }, translate(model.description)),
-    printingHint(model),
+    printSettings(model),
     sharing(model, values),
     element(
       'div',
@@ -64,8 +64,29 @@ export function showModel(
   }
 }
 
-const printingHint = ({ print }: Model): HTMLElement =>
-  element('p', { class: 'printing' }, element('strong', {}, `${t('printing')}: `), translate(print))
+const supportTexts = {
+  none: 'noSupports',
+  bed: 'supportsOnBed',
+  everywhere: 'supportsEverywhere',
+} as const
+
+/** Named like the settings in the slicer. */
+function printSettings({ print }: Model): HTMLElement {
+  const setting = (name: string, value: string) =>
+    element('div', {}, element('dt', {}, name), element('dd', {}, value))
+  return element(
+    'div',
+    { class: 'printing' },
+    element(
+      'dl',
+      {},
+      setting(t('supports'), t(supportTexts[print.supports])),
+      setting(t('infill'), `${print.infillPercent} %`),
+      setting(t('perimeters'), `${print.perimeters}`),
+    ),
+    ...(print.hint ? [element('p', {}, translate(print.hint))] : []),
+  )
+}
 
 /** Links to the model on other websites and a link with the current values. */
 function sharing({ id, links: sharedLinks, parameters }: Model, values: ParameterValues) {
