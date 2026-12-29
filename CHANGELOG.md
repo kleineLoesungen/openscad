@@ -2,6 +2,12 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
+## Unveröffentlicht
+
+### Geändert
+
+- Das Cheatsheet ist jetzt eine durchsuchbare Seite auf der Website, deutsch und englisch, mit Bild zu jedem Beispiel und Verweis auf das Original-Handbuch. Es ersetzt `CHEATSHEET.md`.
+
 ## [0.6.0] - 2026-12-29
 
 ### Hinzugefügt

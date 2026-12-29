@@ -23,5 +23,5 @@ export const skillPage = (): HTMLElement =>
     element('h2', {}, t('skillUse')),
     codeBlock(`/openscad:openscad ${t('skillPrompt')}`),
     element('p', {}, element('a', { href: links.skill }, t('skillRules'))),
-    element('p', {}, element('a', { href: links.cheatsheet }, t('cheatsheet'))),
+    element('p', {}, element('a', { href: '#/cheatsheet' }, t('cheatsheet'))),
   )

@@ -10,7 +10,7 @@ OpenSCAD ist das Hauptprojekt: ein freies CAD-Programm, in dem Modelle als Code 
 
 1. OpenSCAD installieren, am besten den aktuellen [Release Candidate](https://openscad.org/downloads.html#rc). Er rendert deutlich schneller als Version 2021.01.
 2. [`models/star.scad`](models/star.scad) öffnen, **F6** drücken und die Regler im Customizer ausprobieren.
-3. Das [Cheatsheet](CHEATSHEET.md) daneben legen.
+3. Das [Cheatsheet](https://kleineloesungen.github.io/openscad/#/cheatsheet) daneben öffnen und durchsuchen.
 
 ## Ohne Installation ausprobieren
 
@@ -35,7 +35,7 @@ Claude lädt den Skill automatisch, wenn eine `.scad`-Datei geschrieben oder gep
 
 | Pfad | Inhalt |
 | --- | --- |
-| [`CHEATSHEET.md`](CHEATSHEET.md) | Funktionen, Kürzel, Einstellungen, Stolperfallen, Rezepte, Fusion-360-Übersetzung |
+| [`cheatsheet/`](cheatsheet/) | Nachschlagewerk: Funktionen, Kürzel, Stolperfallen, Rezepte, Fusion-360-Übersetzung |
 | [`plugins/openscad/skills/openscad/SKILL.md`](plugins/openscad/skills/openscad/SKILL.md) | Regeln für Aufbau, Stil, Druckbarkeit und Prüfung |
 | [`templates/`](templates/) | Codebausteine zum Einfügen per Klick im OpenSCAD-Editor, mit Anleitung |
 | [`models/`](models/) | Modelle, freigegebene erscheinen auf der Website |

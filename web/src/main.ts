@@ -1,4 +1,5 @@
 import type { Catalog } from './catalog.ts'
+import { cheatsheetPage } from './cheatsheet/page.ts'
 import { element } from './dom.ts'
 import { currentLanguage, t, toggleLanguage, translate } from './i18n.ts'
 import { links } from './links.ts'
@@ -26,7 +27,7 @@ async function start() {
 }
 
 /**
- * Addresses: #/models, #/models/star, #/templates, #/templates/slot, #/skill
+ * Addresses: #/models, #/models/star, #/templates/slot, #/cheatsheet/hull, #/skill
  * Pages like models/star/ have no hash and name their entry in <meta name="route">.
  */
 function showPage(catalog: Catalog) {
@@ -41,6 +42,7 @@ function showPage(catalog: Catalog) {
   const main = element('main')
   document.body.replaceChildren(header(section, catalog), main, footer())
   if (section === 'templates') main.append(templatePage(catalog.templates, id))
+  else if (section === 'cheatsheet') main.append(cheatsheetPage(catalog.cheatsheet, id))
   else if (section === 'skill') main.append(skillPage())
   else if (id) leavePage = showModel(main, catalog.models, id)
   else main.append(modelList(catalog.models))
@@ -49,11 +51,13 @@ function showPage(catalog: Catalog) {
 function pageTitle(catalog: Catalog, section: string, id: string | undefined): string {
   const model = catalog.models.find((candidate) => candidate.id === id)
   if (section === 'models' && model) return translate(model.title)
+  const entry = catalog.cheatsheet.find((candidate) => candidate.id === id)
+  if (section === 'cheatsheet') return entry ? translate(entry.title) : t('cheatsheetTitle')
   return section === 'templates' && id ? id : t('pageTitle')
 }
 
 function header(section: string, catalog: Catalog): HTMLElement {
-  const link = (name: 'models' | 'templates' | 'skill') => {
+  const link = (name: 'models' | 'templates' | 'cheatsheet' | 'skill') => {
     const isCurrent = section === name
     return element(
       'a',
@@ -80,7 +84,7 @@ function header(section: string, catalog: Catalog): HTMLElement {
     'header',
     {},
     element('a', { href: '#/models', class: 'brand' }, 'kleineLoesungen/openscad'),
-    element('nav', {}, link('models'), link('templates'), link('skill')),
+    element('nav', {}, link('models'), link('templates'), link('cheatsheet'), link('skill')),
     element('div', { class: 'switches' }, languageButton, themeButton),
   )
 }

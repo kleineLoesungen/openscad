@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import { createPage } from '../build/direct-pages.ts'
-import type { Model, Parameter } from '../src/catalog.ts'
+import type { CheatsheetEntry, Model, Parameter } from '../src/catalog.ts'
+import { groupByCategory, searchEntries } from '../src/cheatsheet/search.ts'
 import { collectTags, filterItems, findUsefulTags } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
 import { create3mf } from '../src/models/export-3mf.ts'
@@ -48,6 +49,51 @@ test('offers only tags that lead to a result, and always the selected ones', () 
   assert.deepEqual(tagsFor({ text: '', tags: ['christmas'] }), ['christmas', 'decoration'])
   assert.deepEqual(tagsFor({ text: 'haken', tags: [] }), ['wall'])
   assert.deepEqual(tagsFor({ text: 'nothing', tags: ['wall'] }), ['wall'])
+})
+
+const entry = (
+  id: string,
+  category: CheatsheetEntry['category'],
+  title: string,
+  keywords = '',
+): CheatsheetEntry => ({
+  id,
+  category,
+  title: { de: title, en: id },
+  description: { de: 'Siehe `hull()`.', en: '' },
+  keywords,
+  tags: [category],
+  docs: 'Transformations',
+  related: [],
+})
+const entries = [
+  entry('text-only', 'recipes', 'Knopf'),
+  entry('synonym', 'recipes', 'Ring', 'hull'),
+  entry('hull', 'combine', 'hull()'),
+]
+
+test('shows cheatsheet entries with the word in the title first, then synonyms', () => {
+  const ids = searchEntries(entries, 'HULL').map(({ id }) => id)
+  assert.deepEqual(ids, ['hull', 'synonym', 'text-only'])
+})
+
+test('shows titles with a word that starts with the search first', () => {
+  const titles = [
+    entry('playground', 'pitfalls', 'Playground'),
+    entry('round', 'recipes', 'Round all edges'),
+  ]
+  assert.equal(searchEntries(titles, 'round')[0]?.id, 'round')
+})
+
+test('groups the cheatsheet by category and leaves out empty ones', () => {
+  const groups = groupByCategory(entries, 'de').map(([category, members]) => [
+    category,
+    members.map(({ title }) => title.de),
+  ])
+  assert.deepEqual(groups, [
+    ['combine', ['hull()']],
+    ['recipes', ['Knopf', 'Ring']],
+  ])
 })
 
 test('uses English for every system language except German', () => {

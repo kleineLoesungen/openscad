@@ -1,5 +1,7 @@
 /** Data that the build writes to catalog.json and the website reads. */
 
+import type { Category } from './cheatsheet/categories.ts'
+
 export type Language = 'de' | 'en'
 export type Translated = Record<Language, string>
 
@@ -50,7 +52,28 @@ export interface Template {
   hasImage: boolean
 }
 
+export interface CheatsheetEntry {
+  id: string
+  category: Category
+  title: Translated
+  /** Code is marked with backticks, for example `offset()`. */
+  description: Translated
+  /** What the entry is called in Fusion 360. */
+  fusion?: Translated
+  /** Command names, synonyms and Fusion 360 terms that only the search uses. */
+  keywords: string
+  tags: string[]
+  /** Page of the OpenSCAD manual, for example `Transformations#hull`. */
+  docs: string
+  code?: string
+  image?: string
+  template?: string
+  related: string[]
+  link?: string
+}
+
 export interface Catalog {
   models: Model[]
   templates: Template[]
+  cheatsheet: CheatsheetEntry[]
 }

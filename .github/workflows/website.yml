@@ -9,6 +9,7 @@ on:
       - "models/**"
       - "web/**"
       - "templates/**"
+      - "cheatsheet/**"
       - ".github/workflows/website.yml"
   push:
     branches: [main]

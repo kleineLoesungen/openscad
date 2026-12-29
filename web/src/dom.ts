@@ -21,6 +21,13 @@ export function element<Tag extends keyof HTMLElementTagNameMap>(
   return node
 }
 
+/** Turns `code` in backticks into code elements. */
+export const richText = (text: string): (Node | string)[] =>
+  text.split('`').map((part, index) => {
+    const isCode = index % 2 === 1
+    return isCode ? element('code', {}, part) : part
+  })
+
 const COPIED_MESSAGE_MS = 1500
 
 export function copyButton(text: string, label = t('copy')): HTMLButtonElement {
