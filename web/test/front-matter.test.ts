@@ -122,6 +122,7 @@ test('separates the entries of a template from its code', () => {
   assert.deepEqual(readTemplate(source), {
     description: { de: 'a', en: 'b' },
     tags: ['2d'],
+    checkExample: true,
     code: 'circle(5);\n',
   })
 })
