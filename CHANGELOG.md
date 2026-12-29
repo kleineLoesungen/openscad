@@ -4,6 +4,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 
 ## Unveröffentlicht
 
+### Hinzugefügt
+
+- Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
+- Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
+
 ### Geändert
 
 - Das Cheatsheet ist jetzt eine durchsuchbare Seite auf der Website, deutsch und englisch, mit Bild zu jedem Beispiel und Verweis auf das Original-Handbuch. Es ersetzt `CHEATSHEET.md`.

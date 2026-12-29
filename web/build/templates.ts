@@ -21,10 +21,10 @@ const isParameter = (id: string) => id.startsWith('parameter_')
 /** Checks all templates and writes preview images and the download for the OpenSCAD editor. */
 export async function publishTemplates(folder: string, siteFolder: string): Promise<Template[]> {
   const templates = await publishFiles(folder, async (id, source): Promise<Template> => {
-    const { code, description, tags } = readTemplate(source)
+    const { code, description, tags, checkExample } = readTemplate(source)
     const example = code.match(EXAMPLE)?.[1]
     checkName(id, code, example)
-    const hasImage = !isParameter(id)
+    const hasImage = checkExample && !isParameter(id)
     if (hasImage) {
       const image = await drawCode(`${code}\n${example ?? ''}`)
       await writeFile(join(siteFolder, 'images', `template-${id}.png`), image)
