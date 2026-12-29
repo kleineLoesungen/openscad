@@ -16,15 +16,15 @@ other_links:
 
 /* [Car] */
 // Length of the car (mm)
-car_length = 20; // [20:1:150]
+car_length = 26; // [22:1:150]
 // Width of the car (mm)
 car_width = 10; // [5:0.5:60]
 
 /* [Hidden] */
 $fn = 96;
 
-// The car was designed 100 mm long; this factor fits all other sizes to car_length.
-factor = car_length / 100;
+// The car was designed 130 mm long; this factor fits all other sizes to car_length.
+factor = car_length / 130;
 
 body_height = 50 * factor;
 body_offset = 40 * factor;
