@@ -10,7 +10,7 @@ title_de:
 title_en:
 description_de:
 description_en:
-print_supports: none // [none, bed, everywhere]
+print_supports: none // none, bed, everywhere
 print_infill: 15
 print_perimeters: 3
 print_de:

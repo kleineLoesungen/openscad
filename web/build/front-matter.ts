@@ -214,6 +214,9 @@ function readOtherLink(text: string): SharedLink {
   return { name: url.hostname.replace(/^www\./, ''), url: url.href }
 }
 
+/** Example: ` // none, bed, everywhere` after a value; links like https://… stay complete. */
+const COMMENT = /\s\/\/ .*$/
+
 function parseEntries(block: string, allowedKeys: string[]): Entries {
   const entries: Entries = new Map()
   for (const line of block.split(/\r?\n/).filter((text) => text.trim() !== '')) {
@@ -222,7 +225,13 @@ function parseEntries(block: string, allowedKeys: string[]): Entries {
     if (!allowedKeys.includes(key)) {
       throw new FileError(`unknown entry "${line}"; allowed are ${allowedKeys.join(', ')}`)
     }
-    entries.set(key, line.slice(separator + 1).trim())
+    entries.set(
+      key,
+      line
+        .slice(separator + 1)
+        .replace(COMMENT, '')
+        .trim(),
+    )
   }
   return entries
 }

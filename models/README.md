@@ -29,6 +29,7 @@ other_links: https://example.com/star https://example.org/star
 ```
 
 - **Entwurf:** ohne Block oder mit `public_page: false`. Entwürfe werden nicht geprüft und dürfen kaputt sein. Auf GitHub sind sie trotzdem für alle sichtbar, weil das Repo öffentlich ist.
+- **Kommentare** sind hinter einem Wert erlaubt, ohne eckige Klammern: `print_supports: none // none, bed, everywhere`.
 - **`print_supports`:** `none` (keine), `bed` (nur Druckplatte) oder `everywhere` (überall).
 - **`print_infill`** in Prozent und **`print_perimeters`** als Anzahl, beides ohne Einheit.
 - **`print_de`, `print_en`** (freiwillig): was sonst wichtig ist, zum Beispiel das Material.
