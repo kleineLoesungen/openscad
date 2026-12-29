@@ -10,6 +10,11 @@ title_de:
 title_en:
 description_de:
 description_en:
+print_supports: none
+print_infill: 15
+print_perimeters: 3
+print_de:
+print_en:
 tags:
 makerworld:
 printables:
@@ -20,9 +25,12 @@ other_links:
 // Short description of the model.
 // Print flat on the bed, no supports needed.
 
+// de: Modell
 /* [Model] */
+// de: Außendurchmesser (mm)
 // Outer diameter (mm)
 outer_diameter = 40; // [10:1:200]
+// de: Dicke (mm)
 // Total thickness (mm)
 thickness = 3; // [1:0.2:20]
 

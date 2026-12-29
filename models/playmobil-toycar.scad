@@ -4,6 +4,9 @@ title_de: Spielzeugauto, passend für Playmobil-Figuren
 title_en: Toy car, fits Playmobil figures
 description_de: Kleines Spielzeugauto für Playmobil-Figuren.
 description_en: Small toy car for Playmobil figures.
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: playmobil, car
 makerworld:
 printables:
@@ -14,9 +17,12 @@ other_links:
 // Small toy car with rounded edges and open windows.
 // Print lying on its side, no supports needed.
 
+// de: Auto
 /* [Car] */
+// de: Länge des Autos (mm)
 // Length of the car (mm)
 car_length = 20; // [20:1:150]
+// de: Breite des Autos (mm)
 // Width of the car (mm)
 car_width = 10; // [5:0.5:60]
 
@@ -51,11 +57,9 @@ assert(car_width > 2 * edge_radius, "car_width is too small for the rounded edge
 
 // --- Overview ---
 module car() {
-    rotate([90, 0, 0]) {
-        translate([0, body_elevation, 0]) body();
-        for (x = [-tyre_offset, tyre_offset])
-            translate([x, tyre_radius, 0]) tyre();
-    }
+    translate([0, body_elevation, 0]) body();
+    for (x = [-tyre_offset, tyre_offset])
+        translate([x, tyre_radius, 0]) tyre();
 }
 
 // --- Body ---

@@ -10,11 +10,11 @@ export type Size = [number, number, number]
 
 export type ParameterValue = number | string | boolean | number[]
 
-/** One Customizer entry in the format that OpenSCAD exports. */
+/** One Customizer entry in the format that OpenSCAD exports, with texts in both languages. */
 export interface Parameter {
   name: string
-  caption?: string
-  group: string
+  caption: Translated
+  group: Translated
   type: 'number' | 'string' | 'boolean'
   initial: ParameterValue
   min?: number
@@ -22,6 +22,18 @@ export interface Parameter {
   step?: number
   maxLength?: number
   options?: { name: string; value: number | string }[]
+}
+
+/** `bed`: supports that stand on the print bed only, never on the model itself. */
+export type Supports = 'none' | 'bed' | 'everywhere'
+
+/** Recommended slicer settings. */
+export interface PrintSettings {
+  supports: Supports
+  infillPercent: number
+  perimeters: number
+  /** Anything else that matters, for example the material. */
+  hint?: Translated
 }
 
 export interface ModelLink {
@@ -35,6 +47,7 @@ export interface Model {
   id: string
   title: Translated
   description: Translated
+  print: PrintSettings
   tags: string[]
   /** The same model on other websites. */
   links: ModelLink[]

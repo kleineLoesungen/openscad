@@ -1,4 +1,4 @@
-import type { CheatsheetEntry, Translated } from '../src/catalog.ts'
+import type { CheatsheetEntry, PrintSettings, Supports, Translated } from '../src/catalog.ts'
 import { type Category, categoryKeys } from '../src/cheatsheet/categories.ts'
 import { type Platform, platformKeys, platforms } from './platforms.ts'
 
@@ -16,6 +16,7 @@ export interface SharedLink {
 
 export interface ModelFrontMatter extends TemplateFrontMatter {
   title: Translated
+  print: PrintSettings
   links: SharedLink[]
 }
 
@@ -28,6 +29,11 @@ const MODEL_KEYS = [
   'title_de',
   'title_en',
   ...TEMPLATE_KEYS,
+  'print_supports',
+  'print_infill',
+  'print_perimeters',
+  'print_de',
+  'print_en',
   ...platformKeys,
   'other_links',
 ]
@@ -72,6 +78,7 @@ export function readModelFrontMatter(source: string): ModelFrontMatter | undefin
   return {
     title: requireTranslated(entries, 'title'),
     ...readSharedEntries(entries),
+    print: readPrintSettings(entries),
     links: readLinks(entries),
   }
 }
@@ -130,6 +137,35 @@ function readCategory(entries: Entries): Category {
     throw new FileError(`category "${text}" is unknown; allowed are ${categoryKeys.join(', ')}`)
   }
   return category
+}
+
+const SUPPORTS: Supports[] = ['none', 'bed', 'everywhere']
+const MAX_INFILL_PERCENT = 100
+const MAX_PERIMETERS = 20
+
+function readPrintSettings(entries: Entries): PrintSettings {
+  const text = requireEntry(entries, 'print_supports')
+  const supports = SUPPORTS.find((value) => value === text)
+  if (!supports) {
+    throw new FileError(`print_supports must be ${SUPPORTS.join(', ')}, found "${text}"`)
+  }
+  const hasHint = Boolean(entries.get('print_de') || entries.get('print_en'))
+  return {
+    supports,
+    infillPercent: requireNumber(entries, 'print_infill', 0, MAX_INFILL_PERCENT),
+    perimeters: requireNumber(entries, 'print_perimeters', 1, MAX_PERIMETERS),
+    ...(hasHint && { hint: requireTranslated(entries, 'print') }),
+  }
+}
+
+/** Whole numbers without unit, for example `15`. */
+function requireNumber(entries: Entries, key: string, min: number, max: number): number {
+  const text = requireEntry(entries, key)
+  const value = Number(text)
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new FileError(`${key} must be a whole number from ${min} to ${max}, found "${text}"`)
+  }
+  return value
 }
 
 const readSharedEntries = (entries: Entries): TemplateFrontMatter => ({

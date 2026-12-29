@@ -11,10 +11,15 @@ title_de: Würfel
 title_en: Cube
 description_de: Ein Würfel
 description_en: A cube
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: test
 --- */
 `
-const CUBE = `${FRONT_MATTER}/* [Cube] */
+const CUBE = `${FRONT_MATTER}// de: Würfel
+/* [Cube] */
+// de: Kantenlänge (mm)
 // Edge length (mm)
 edge = 20; // [5:1:40]
 cube([edge, edge, 10]);`
@@ -37,8 +42,8 @@ test('publishes a public model with size, parameters and files', async () => {
   assert.equal(model?.id, 'cube')
   assert.deepEqual(model?.size, [20, 20, 10])
   assert.deepEqual(
-    model?.parameters.map(({ name, group }) => [name, group]),
-    [['edge', 'Cube']],
+    model?.parameters.map(({ name, caption, group }) => [name, caption.de, caption.en, group.de]),
+    [['edge', 'Kantenlänge (mm)', 'Edge length (mm)', 'Würfel']],
   )
   assert.deepEqual(await readdir(join(siteFolder, 'images')), ['cube.png'])
 })
@@ -54,6 +59,8 @@ const rejected: [string, string, RegExp][] = [
   ['a syntax error', `${FRONT_MATTER}cube(`, /cube\.scad/],
   ['a failed check', `${FRONT_MATTER}assert(false, "too thin"); cube(1);`, /too thin/],
   ['a parameter without description', `${FRONT_MATTER}edge = 5;\ncube(edge);`, /edge/],
+  ['a parameter without German text', CUBE.replace(/\/\/ de: K.*\n/, ''), /de: ….*edge/],
+  ['a group without German text', CUBE.replace(/\/\/ de: W.*\n/, ''), /de: ….*\[Cube\]/],
   ['a second file', `${FRONT_MATTER}use <lib.scad>\ncube(1);`, /single file/],
   ['text, which has no font in the browser', `${FRONT_MATTER}text("Hi");`, /fonts/],
 ]

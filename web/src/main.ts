@@ -46,7 +46,7 @@ function showPage(catalog: Catalog) {
   if (section === 'templates') main.append(templatePage(catalog.templates, id))
   else if (section === 'cheatsheet') main.append(cheatsheetPage(catalog.cheatsheet, id))
   else if (section === 'skill') main.append(skillPage())
-  else if (id) leavePage = showModel(main, catalog.models, id)
+  else if (id) leavePage = showModel(main, catalog.models, id, location.hash ? '' : location.search)
   else main.append(modelList(catalog.models))
 }
 

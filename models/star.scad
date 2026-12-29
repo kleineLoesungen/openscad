@@ -4,25 +4,36 @@ title_de: Stern
 title_en: Star
 description_de: Flacher Stern mit Rahmen, Speichen und Nabe. Zacken, Größe und Breiten sind einstellbar.
 description_en: Flat star with rim, struts and hub. Points, size and widths are adjustable.
+print_supports: none
+print_infill: 15
+print_perimeters: 3
 tags: decoration, christmas
 --- */
 
 // Flat star ornament with rim, struts and a center hub.
 // Print flat on the bed, no supports needed.
 
+// de: Stern
 /* [Star] */
+// de: Anzahl der Zacken
 // Number of points
 point_count = 6; // [3:1:24]
+// de: Mitte bis zur Spitze (mm)
 // Center to outer tip (mm)
 outer_radius = 50; // [15:1:120]
+// de: Mitte bis zur inneren Ecke (mm)
 // Center to inner corner (mm)
 inner_radius = 30; // [5:1:110]
+// de: Dicke (mm)
 // Total thickness (mm)
 thickness = 3; // [1:0.2:10]
 
+// de: Details
 /* [Details] */
+// de: Breite von Rahmen und Speichen (mm)
 // Width of rim and struts (mm)
 bar_width = 2.5; // [0.8:0.1:8]
+// de: Durchmesser der Nabe (mm)
 // Diameter of the center disc (mm)
 hub_diameter = 30; // [0:1:100]
 
