@@ -10,6 +10,7 @@ on:
       - "web/**"
       - "templates/**"
       - "cheatsheet/**"
+      - "plugins/openscad/skills/**"
       - ".github/workflows/website.yml"
   push:
     branches: [main]

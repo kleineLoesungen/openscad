@@ -536,7 +536,8 @@ summary {
   max-width: 46rem;
 }
 .prose h2 {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
 }
 .prose ul {
   padding-left: 1.25rem;
@@ -544,6 +545,22 @@ summary {
 }
 .prose > p {
   margin-top: 0.75rem;
+}
+.prose h3 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding-left: 1.75rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
 }
 
 /* Cheatsheet: the search stays visible while scrolling */

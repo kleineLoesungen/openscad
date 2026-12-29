@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { build } from 'esbuild'
 import type { Catalog } from '../src/catalog.ts'
@@ -6,11 +6,13 @@ import { publishCheatsheet } from './cheatsheet.ts'
 import { createDirectPages } from './direct-pages.ts'
 import { FileError } from './front-matter.ts'
 import { publishModels } from './models.ts'
+import { createRules } from './rules.ts'
 import { publishTemplates } from './templates.ts'
 
 const web = join(import.meta.dirname, '..')
 const repository = join(web, '..')
 const site = join(repository, 'site')
+const skillFile = join(repository, 'plugins/openscad/skills/openscad/SKILL.md')
 
 /** Creates the complete website in site/. */
 async function buildSite() {
@@ -24,7 +26,9 @@ async function buildSite() {
     models: await publishModels(join(repository, 'models'), site),
     templates,
     cheatsheet: await publishCheatsheet(join(repository, 'cheatsheet'), templates, site),
+    rules: createRules(await readFile(skillFile, 'utf8')),
   }
+  await writeFile(join(site, 'openscad-rules.md'), catalog.rules)
   await writeFile(join(site, 'catalog.json'), JSON.stringify(catalog))
   await createDirectPages(catalog, site)
   await bundleScripts()

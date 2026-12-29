@@ -5,7 +5,7 @@ export const texts = {
   pageTitle: { de: '3D-Druck-Modelle in OpenSCAD', en: '3D printing models in OpenSCAD' },
   models: { de: 'Modelle', en: 'Models' },
   templates: { de: 'Vorlagen', en: 'Templates' },
-  skill: { de: 'Skill', en: 'Skill' },
+  guide: { de: 'Bauen', en: 'Build' },
   intro: {
     de: 'Modelle für den 3D-Druck. Maße anpassen, herunterladen, drucken.',
     en: 'Models for 3D printing. Adjust the dimensions, download, print.',
@@ -76,9 +76,50 @@ export const texts = {
   templatesInstall: { de: 'Anleitung', en: 'Guide (German)' },
   usage: { de: 'Beispiel', en: 'Example' },
   showCode: { de: 'Code anzeigen', en: 'Show code' },
-  skillIntro: {
-    de: 'Der Skill bringt Claude Code bei, OpenSCAD-Modelle nach festen Regeln zu schreiben und zu prüfen.',
-    en: 'The skill teaches Claude Code to write and review OpenSCAD models by fixed rules.',
+  guideTitle: { de: 'Selbst bauen', en: 'Build your own' },
+  byHand: { de: 'Von Hand', en: 'By hand' },
+  stepInstall: { de: 'OpenSCAD installieren', en: 'Install OpenSCAD' },
+  stepInstallText: {
+    de: 'Am besten den Release Candidate. Er rechnet deutlich schneller als Version 2021.01.',
+    en: 'Preferably the release candidate. It renders much faster than version 2021.01.',
+  },
+  downloadOpenScad: { de: 'Zum Download', en: 'Go to the download' },
+  stepTry: { de: 'Ein fertiges Modell ausprobieren', en: 'Try a finished model' },
+  stepTryText: {
+    de: 'Den Stern öffnen und `F5` drücken. Im Customizer die Regler verändern und zusehen, was passiert.',
+    en: 'Open the star and press `F5`. Move the sliders in the Customizer and watch what happens.',
+  },
+  downloadStar: { de: 'Stern herunterladen', en: 'Download the star' },
+  stepStart: { de: 'Das eigene Modell anfangen', en: 'Start your own model' },
+  stepStartText: {
+    de: 'Die Vorlage `new_model` kopieren und umbauen. Zum Drucken `F6` drücken, dann `F7` für die STL-Datei.',
+    en: 'Copy the template `new_model` and change it. To print, press `F6`, then `F7` for the STL file.',
+  },
+  openNewModel: { de: 'Vorlage öffnen', en: 'Open the template' },
+  withoutInstall: {
+    de: 'Ohne Installation, auch am Smartphone:',
+    en: 'Without installation, even on a phone:',
+  },
+  openPlayground: { de: 'Stern im OpenSCAD Playground', en: 'Star in the OpenSCAD Playground' },
+  withAi: { de: 'Mit KI', en: 'With AI' },
+  rulesIntro: {
+    de: 'Mit diesen Regeln schreibt eine KI Modelle, die du verstehst, anpassen und drucken kannst:',
+    en: 'With these rules an AI writes models that you can understand, adjust and print:',
+  },
+  anyChat: { de: 'In jedem KI-Chat', en: 'In any AI chat' },
+  anyChatText: {
+    de: 'Regeln kopieren, in den Chat einfügen und darunter das gewünschte Modell mit Maßen beschreiben.',
+    en: 'Copy the rules, paste them into the chat and describe your model with its dimensions below. The rules are in German, the AI still answers in your language.',
+  },
+  rulesPrompt: {
+    de: 'Halte dich bei jedem OpenSCAD-Modell in diesem Chat an die folgenden Regeln. Mein Modell beschreibe ich am Ende oder in der nächsten Nachricht.',
+    en: 'Follow the rules below for every OpenSCAD model in this chat. They are in German, but answer in English. I describe my model at the end or in the next message.',
+  },
+  copyRules: { de: 'Regeln kopieren', en: 'Copy rules' },
+  downloadRules: { de: 'Als Datei', en: 'As a file' },
+  checkAiCode: {
+    de: 'Den fertigen Code in OpenSCAD einfügen und vor dem Drucken ansehen. Ein Chat ohne OpenSCAD kann ihn nicht testen.',
+    en: 'Paste the finished code into OpenSCAD and look at it before printing. A chat without OpenSCAD cannot test it.',
   },
   skillWrites: {
     de: 'Schreibt neue Modelle mit Reglern, geprüften Eingaben und einem Modul pro Bauteil.',
@@ -92,8 +133,8 @@ export const texts = {
     de: 'Achtet auf Wandstärken, Spiel, Überhänge und die Lage auf dem Druckbett.',
     en: 'Watches wall thickness, clearance, overhangs and the position on the print bed.',
   },
-  skillInstall: { de: 'Installieren', en: 'Install' },
-  skillUse: { de: 'Benutzen', en: 'Use' },
+  skillInstall: { de: 'Einmal als Skill installieren:', en: 'Install once as a skill:' },
+  skillUse: { de: 'Danach zum Beispiel:', en: 'Then for example:' },
   skillPrompt: {
     de: 'Ein Modell anlegen: runder Untersetzer mit Rand, 90 mm',
     en: 'Create a model: round coaster with a rim, 90 mm',

@@ -1,11 +1,11 @@
 import type { Catalog } from './catalog.ts'
 import { cheatsheetPage } from './cheatsheet/page.ts'
 import { element, externalLink } from './dom.ts'
+import { guidePage } from './guide/page.ts'
 import { currentLanguage, t, toggleLanguage, translate } from './i18n.ts'
 import { links } from './links.ts'
 import { showModel } from './models/detail.ts'
 import { modelList } from './models/list.ts'
-import { skillPage } from './skill/page.ts'
 import { templatePage } from './templates/page.ts'
 import { currentTheme, onSystemThemeChange, toggleTheme } from './theme.ts'
 import { topButton } from './top-button.ts'
@@ -28,7 +28,7 @@ async function start() {
 }
 
 /**
- * Addresses: #/models, #/models/star, #/templates/slot, #/cheatsheet/hull, #/skill
+ * Addresses: #/models, #/models/star, #/templates/slot, #/cheatsheet/hull, #/guide
  * Pages like models/star/ have no hash and name their entry in <meta name="route">.
  */
 function showPage(catalog: Catalog) {
@@ -36,7 +36,8 @@ function showPage(catalog: Catalog) {
   leavePage = () => {}
   const pageRoute = document.querySelector<HTMLMetaElement>('meta[name="route"]')?.content ?? ''
   const route = location.hash.replace(/^#\//, '') || pageRoute
-  const [section = 'models', id] = route.split('/').filter(Boolean)
+  const [name = 'models', id] = route.split('/').filter(Boolean)
+  const section = name === 'skill' ? 'guide' : name // old links to the page about the skill
   document.documentElement.lang = currentLanguage()
   document.title = pageTitle(catalog, section, id)
 
@@ -45,7 +46,7 @@ function showPage(catalog: Catalog) {
   document.body.replaceChildren(pageHeader, main, footer(), topButton(pageHeader))
   if (section === 'templates') main.append(templatePage(catalog.templates, id))
   else if (section === 'cheatsheet') main.append(cheatsheetPage(catalog.cheatsheet, id))
-  else if (section === 'skill') main.append(skillPage())
+  else if (section === 'guide') main.append(guidePage(catalog.rules))
   else if (id) leavePage = showModel(main, catalog.models, id, location.hash ? '' : location.search)
   else main.append(modelList(catalog.models))
 }
@@ -55,11 +56,12 @@ function pageTitle(catalog: Catalog, section: string, id: string | undefined): s
   if (section === 'models' && model) return translate(model.title)
   const entry = catalog.cheatsheet.find((candidate) => candidate.id === id)
   if (section === 'cheatsheet') return entry ? translate(entry.title) : t('cheatsheetTitle')
+  if (section === 'guide') return t('guideTitle')
   return section === 'templates' && id ? id : t('pageTitle')
 }
 
 function header(section: string, catalog: Catalog): HTMLElement {
-  const link = (name: 'models' | 'templates' | 'cheatsheet' | 'skill') => {
+  const link = (name: 'models' | 'templates' | 'cheatsheet' | 'guide') => {
     const isCurrent = section === name
     return element(
       'a',
@@ -86,7 +88,7 @@ function header(section: string, catalog: Catalog): HTMLElement {
     'header',
     {},
     element('a', { href: '#/models', class: 'brand' }, 'kleineLoesungen/openscad'),
-    element('nav', {}, link('models'), link('templates'), link('cheatsheet'), link('skill')),
+    element('nav', {}, link('models'), link('templates'), link('cheatsheet'), link('guide')),
     element('div', { class: 'switches' }, languageButton, themeButton),
   )
 }
