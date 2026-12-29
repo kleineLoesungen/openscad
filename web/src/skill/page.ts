@@ -1,4 +1,4 @@
-import { codeBlock, element } from '../dom.ts'
+import { codeBlock, element, externalLink } from '../dom.ts'
 import { t } from '../i18n.ts'
 import { links } from '../links.ts'
 
@@ -22,6 +22,6 @@ export const skillPage = (): HTMLElement =>
     codeBlock(INSTALL_COMMANDS),
     element('h2', {}, t('skillUse')),
     codeBlock(`/openscad:openscad ${t('skillPrompt')}`),
-    element('p', {}, element('a', { href: links.skill }, t('skillRules'))),
+    element('p', {}, externalLink({ href: links.skill }, t('skillRules'))),
     element('p', {}, element('a', { href: '#/cheatsheet' }, t('cheatsheet'))),
   )

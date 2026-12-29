@@ -21,6 +21,13 @@ export function element<Tag extends keyof HTMLElementTagNameMap>(
   return node
 }
 
+/** Opens in a new tab, so that the search and the model stay as they are. */
+export const externalLink = (
+  attributes: { href: string; class?: string },
+  ...children: (Node | string)[]
+): HTMLAnchorElement =>
+  element('a', { ...attributes, target: '_blank', rel: 'noopener' }, ...children)
+
 /** Turns `code` in backticks into code elements. */
 export const richText = (text: string): (Node | string)[] =>
   text.split('`').map((part, index) => {

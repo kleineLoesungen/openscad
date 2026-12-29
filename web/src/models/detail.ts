@@ -1,5 +1,5 @@
 import type { Model } from '../catalog.ts'
-import { copyButton, element } from '../dom.ts'
+import { copyButton, element, externalLink } from '../dom.ts'
 import { t, translate } from '../i18n.ts'
 import { directLink, links } from '../links.ts'
 import { customizer } from './customizer.ts'
@@ -48,8 +48,7 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
 /** Links to the model on other websites and the address to use there. */
 function sharing({ id, links: sharedLinks }: Model): HTMLElement {
   const anchors = sharedLinks.map(({ name, url, logo }) =>
-    element(
-      'a',
+    externalLink(
       { href: url, class: 'shared-link' },
       ...(logo ? [element('img', { src: logo, alt: '' })] : []),
       name,
@@ -118,7 +117,7 @@ function createDownloads(id: string) {
     button(t('download3mf'), '3mf', (file) => create3mf(parseStl(file))),
     button(t('downloadStl'), 'stl', (file) => file),
   ]
-  const source = element('a', { href: links.model(id) }, t('sourceCode'))
+  const source = externalLink({ href: links.model(id) }, t('sourceCode'))
   return {
     node: element('div', { class: 'downloads' }, ...buttons, source),
     /** Without a file the buttons are disabled, so nobody prints an outdated shape. */

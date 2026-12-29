@@ -1,5 +1,5 @@
 import type { CheatsheetEntry } from '../catalog.ts'
-import { copyButton, element, richText } from '../dom.ts'
+import { copyButton, element, externalLink, richText } from '../dom.ts'
 import { currentLanguage, t, translate } from '../i18n.ts'
 import { directLink, docsLink, links } from '../links.ts'
 import { type Category, categories } from './categories.ts'
@@ -126,9 +126,9 @@ function entryLinks(entry: CheatsheetEntry, all: CheatsheetEntry[]): (HTMLElemen
         ),
       ]
     : []
-  const website = entry.link ? [element('a', { href: entry.link }, new URL(entry.link).host)] : []
+  const website = entry.link ? [externalLink({ href: entry.link }, new URL(entry.link).host)] : []
   return [
-    element('a', { href: docsLink(entry.docs), class: 'docs' }, t('manual')),
+    externalLink({ href: docsLink(entry.docs), class: 'docs' }, t('manual')),
     ...website,
     ...template,
     ...related,
@@ -173,9 +173,9 @@ const documentation = (): HTMLElement =>
     'aside',
     { class: 'documentation' },
     element('strong', {}, t('officialDocs')),
-    element('a', { href: links.manual }, t('manual')),
-    element('a', { href: links.languageReference }, t('languageReference')),
-    element('a', { href: links.officialCheatsheet }, t('officialCheatsheet')),
-    element('a', { href: links.tutorial }, 'Tutorial'),
-    element('a', { href: links.faq }, 'FAQ'),
+    externalLink({ href: links.manual }, t('manual')),
+    externalLink({ href: links.languageReference }, t('languageReference')),
+    externalLink({ href: links.officialCheatsheet }, t('officialCheatsheet')),
+    externalLink({ href: links.tutorial }, 'Tutorial'),
+    externalLink({ href: links.faq }, 'FAQ'),
   )
