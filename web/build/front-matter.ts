@@ -16,6 +16,7 @@ export interface SharedLink {
 
 export interface ModelFrontMatter extends TemplateFrontMatter {
   title: Translated
+  print: Translated
   links: SharedLink[]
 }
 
@@ -28,6 +29,8 @@ const MODEL_KEYS = [
   'title_de',
   'title_en',
   ...TEMPLATE_KEYS,
+  'print_de',
+  'print_en',
   ...platformKeys,
   'other_links',
 ]
@@ -72,6 +75,7 @@ export function readModelFrontMatter(source: string): ModelFrontMatter | undefin
   return {
     title: requireTranslated(entries, 'title'),
     ...readSharedEntries(entries),
+    print: requireTranslated(entries, 'print'),
     links: readLinks(entries),
   }
 }

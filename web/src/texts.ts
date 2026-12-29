@@ -42,6 +42,8 @@ export const texts = {
   bottomView: { de: 'Unten', en: 'Bottom' },
   download3mf: { de: '3MF herunterladen', en: 'Download 3MF' },
   downloadStl: { de: 'STL herunterladen', en: 'Download STL' },
+  downloadScad: { de: 'OpenSCAD-Datei', en: 'OpenSCAD file' },
+  printing: { de: 'Drucken', en: 'Printing' },
   sourceCode: { de: 'Quellcode', en: 'Source code' },
   loading: { de: 'OpenSCAD wird geladen …', en: 'Loading OpenSCAD …' },
   rendering: { de: 'Wird berechnet …', en: 'Rendering …' },

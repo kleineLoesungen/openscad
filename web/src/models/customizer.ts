@@ -1,5 +1,6 @@
 import type { Parameter, ParameterValue } from '../catalog.ts'
 import { element } from '../dom.ts'
+import { translate } from '../i18n.ts'
 import { groupParameters, limitNumber, type ParameterValues } from './parameters.ts'
 
 type OnChange = (value: ParameterValue) => void
@@ -10,11 +11,11 @@ export function customizer(
   values: ParameterValues,
   onChange: () => void,
 ): HTMLElement[] {
-  return [...groupParameters(parameters)].map(([group, members]) =>
+  return [...groupParameters(parameters).values()].map((members) =>
     element(
       'fieldset',
       {},
-      element('legend', {}, group),
+      element('legend', {}, members[0] ? translate(members[0].group) : ''),
       ...members.map((parameter) =>
         field(parameter, values[parameter.name] ?? parameter.initial, (value) => {
           values[parameter.name] = value
@@ -26,11 +27,10 @@ export function customizer(
 }
 
 function field(parameter: Parameter, value: ParameterValue, onChange: OnChange): HTMLElement {
-  const label = parameter.caption || parameter.name
   return element(
     'label',
     { class: 'field' },
-    element('span', { class: 'caption' }, label),
+    element('span', { class: 'caption' }, translate(parameter.caption)),
     control(parameter, value, onChange),
     element('code', {}, parameter.name),
   )
@@ -69,7 +69,7 @@ function textField({ maxLength }: Parameter, value: string, onChange: OnChange) 
 
 /** A slider if the range is known, always with an input for exact values. */
 function numberField(parameter: Parameter, value: number, onChange: OnChange) {
-  const { min, max, step, caption, name } = parameter
+  const { min, max, step, caption } = parameter
   const range = {
     ...(min !== undefined && { min: `${min}` }),
     ...(max !== undefined && { max: `${max}` }),
@@ -82,7 +82,7 @@ function numberField(parameter: Parameter, value: number, onChange: OnChange) {
     return input
   }
 
-  const slider = element('input', { type: 'range', 'aria-label': caption || name, ...range })
+  const slider = element('input', { type: 'range', 'aria-label': translate(caption), ...range })
   slider.value = `${value}`
   slider.addEventListener('input', () => {
     input.value = slider.value

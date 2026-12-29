@@ -37,11 +37,12 @@ export const richText = (text: string): (Node | string)[] =>
 
 const COPIED_MESSAGE_MS = 1500
 
-export function copyButton(text: string, label = t('copy')): HTMLButtonElement {
+/** @param text can be a function if the text changes while the button is visible */
+export function copyButton(text: string | (() => string), label = t('copy')): HTMLButtonElement {
   const button = element('button', { type: 'button', 'aria-live': 'polite' }, label)
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(typeof text === 'function' ? text() : text)
       button.textContent = t('copied')
     } catch {
       button.textContent = t('copyFailed')

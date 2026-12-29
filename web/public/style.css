@@ -287,8 +287,9 @@ footer {
   padding: 0.15rem;
   background: #000000;
 }
-.lead + .sharing {
-  margin-top: 0.9rem;
+.printing {
+  max-width: 65ch;
+  margin: 0.5rem 0 0.9rem;
 }
 
 /* Model page */

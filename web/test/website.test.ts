@@ -2,13 +2,20 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import { createPage } from '../build/direct-pages.ts'
-import type { CheatsheetEntry, Model, Parameter } from '../src/catalog.ts'
+import type { CheatsheetEntry, Model, Parameter, ParameterValue } from '../src/catalog.ts'
 import { groupByCategory, searchEntries } from '../src/cheatsheet/search.ts'
 import { collectTags, filterItems, findUsefulTags } from '../src/filter/search.ts'
 import { languageOfSystem } from '../src/i18n.ts'
 import { create3mf } from '../src/models/export-3mf.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
-import { limitNumber, toDefinitions } from '../src/models/parameters.ts'
+import {
+  createFileName,
+  initialValues,
+  limitNumber,
+  readQuery,
+  toDefinitions,
+  toQuery,
+} from '../src/models/parameters.ts'
 import { toCssRotation } from '../src/models/view-cube.ts'
 import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
@@ -16,6 +23,7 @@ const model = (id: string, title: string, tags: string[]): Model => ({
   id,
   title: { de: title, en: id },
   description: { de: '', en: '' },
+  print: { de: '', en: '' },
   tags,
   links: [],
   size: [1, 1, 1],
@@ -108,8 +116,52 @@ test('OpenSCAD understands every kind of value', async () => {
   assert.deepEqual(measureSize(parseStl(await renderStl(source, definitions))), [10, 20, 1])
 })
 
+function createParameter(
+  name: string,
+  initial: ParameterValue,
+  limits: Partial<Parameter> = {},
+): Parameter {
+  const text = { de: name, en: name }
+  return { name, caption: text, group: text, type: 'number', initial, ...limits }
+}
+const parameters = [
+  createParameter('count', 6, { min: 3, max: 24 }),
+  createParameter('size', [10, 20]),
+  createParameter('is_flat', false),
+  createParameter('shape', 'round', { options: [{ name: 'Round', value: 'round' }] }),
+  createParameter('label', 'Hi', { maxLength: 5 }),
+]
+
+test('a shared link brings back every kind of value', () => {
+  const values = { count: 8, size: [1.5, 2], is_flat: true, shape: 'round', label: 'ä & b' }
+  assert.deepEqual(readQuery(parameters, toQuery(parameters, values)), values)
+})
+
+test('a shared link contains only changed values', () => {
+  const values = initialValues(parameters)
+  assert.equal(toQuery(parameters, values), '')
+  assert.equal(toQuery(parameters, { ...values, count: 8 }), 'count=8')
+})
+
+test('replaces wrong values in a shared link', () => {
+  const query = 'count=999&size=1,x&shape=other&label=much too long&unknown=1'
+  assert.deepEqual(readQuery(parameters, query), {
+    ...initialValues(parameters),
+    count: 24,
+    label: 'much ',
+  })
+  assert.equal(readQuery(parameters, 'count=x').count, 6)
+})
+
+test('names downloads after the changed values', () => {
+  const values = initialValues(parameters)
+  assert.equal(createFileName('star', parameters, values), 'star')
+  const changed = { ...values, count: 8, size: [1, 2], label: '../a' }
+  assert.equal(createFileName('star', parameters, changed), 'star-count-8-size-1-2-label-..-a')
+})
+
 test('keeps numbers in their range and replaces empty input', () => {
-  const parameter: Parameter = { name: 'a', group: '', type: 'number', initial: 5, min: 1, max: 9 }
+  const parameter = createParameter('a', 5, { min: 1, max: 9 })
   assert.equal(limitNumber(20, parameter), 9)
   assert.equal(limitNumber(Number.NaN, parameter), 5)
 })

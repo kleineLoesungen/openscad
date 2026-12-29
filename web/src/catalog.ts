@@ -10,11 +10,11 @@ export type Size = [number, number, number]
 
 export type ParameterValue = number | string | boolean | number[]
 
-/** One Customizer entry in the format that OpenSCAD exports. */
+/** One Customizer entry in the format that OpenSCAD exports, with texts in both languages. */
 export interface Parameter {
   name: string
-  caption?: string
-  group: string
+  caption: Translated
+  group: Translated
   type: 'number' | 'string' | 'boolean'
   initial: ParameterValue
   min?: number
@@ -35,6 +35,8 @@ export interface Model {
   id: string
   title: Translated
   description: Translated
+  /** How to print it: position and supports. */
+  print: Translated
   tags: string[]
   /** The same model on other websites. */
   links: ModelLink[]

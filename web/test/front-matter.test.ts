@@ -13,6 +13,8 @@ title_de: Stern
 title_en: Star
 description_de: Flach: mit Nabe
 description_en: Flat
+print_de: Flach
+print_en: Flat
 tags: decoration, wall-mount
 --- */
 cube(1);`
@@ -21,6 +23,7 @@ test('reads the entries of a public model', () => {
   assert.deepEqual(readModelFrontMatter(publicModel), {
     title: { de: 'Stern', en: 'Star' },
     description: { de: 'Flach: mit Nabe', en: 'Flat' },
+    print: { de: 'Flach', en: 'Flat' },
     tags: ['decoration', 'wall-mount'],
     links: [],
   })
