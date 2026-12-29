@@ -47,7 +47,7 @@ for (const [reason, code, message] of wrongNames) {
 }
 
 test('new_model starts as a draft with every entry for the website', async () => {
-  const file = '../../plugins/openscad/skills/openscad/templates/new_model.scad'
+  const file = '../../templates/new_model.scad'
   const { code } = readTemplate(await readFile(join(import.meta.dirname, file), 'utf8'))
   assert.equal(readModelFrontMatter(code), undefined)
 

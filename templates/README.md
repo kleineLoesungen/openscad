@@ -66,4 +66,4 @@ module slot(length, width) { … }
 - **Ein Name:** Dateiname, Anfang und Ende sowie das Modul oder die Funktion heißen gleich, und das Beispiel ruft genau diese auf. Hilfsmodule dürfen anders heißen.
 - **`// Example:`** in einer Zeile. Daraus entsteht das Vorschaubild. Nur Vorlagen, die selbst etwas zeichnen, brauchen es nicht.
 
-Mehr ist nicht nötig. Website, Skill und die Dateien für den Editor entstehen daraus. Der Build bricht ab, wenn eine Angabe fehlt, die Namen nicht zusammenpassen oder die Vorlage nichts zeichnet.
+Mehr ist nicht nötig. Website und Dateien für den Editor entstehen daraus. Der Build bricht ab, wenn eine Angabe fehlt, die Namen nicht zusammenpassen oder die Vorlage nichts zeichnet.
