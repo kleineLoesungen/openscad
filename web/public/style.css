@@ -585,6 +585,11 @@ summary {
 .docs {
   font-weight: 700;
 }
+.usage {
+  display: inline-block;
+  vertical-align: top;
+  white-space: pre-wrap;
+}
 .example {
   display: grid;
   grid-template-columns: 9rem minmax(0, 1fr);

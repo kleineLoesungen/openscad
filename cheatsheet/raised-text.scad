@@ -8,7 +8,6 @@ fusion_de: Prägen
 fusion_en: Emboss
 keywords: schild name gravur beschriftung engrave
 related: text
-check_example: false
 docs: Text
 --- */
 

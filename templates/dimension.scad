@@ -2,14 +2,15 @@
 description_de: Maßlinie mit Zahl. Sie erscheint nur in der Vorschau (F5) und wird nicht gedruckt.
 description_en: Dimension line with its number. It only appears in the preview (F5) and is not printed.
 tags: annotation
-check_example: false
 --- */
 
 // --- begin: dimension ---
 // Dimension line along x, only visible in the preview (F5)
-// Along y: rotate([0, 0, 90]) dimension(25);
-// Along z: rotate([90, -90, 0]) dimension(10);
-// Example: dimension(40);
+// Example: box = [40, 25, 10];
+// Example: cube(box);
+// Example: translate([0, -8, 0]) dimension(box.x);
+// Example: translate([box.x + 8, 0, 0]) rotate([0, 0, 90]) dimension(box.y);
+// Example: translate([-8, 0, 0]) rotate([90, -90, 0]) dimension(box.z);
 module dimension(length, size = 4) {
     line = 0.4;
     %color("black") linear_extrude(0.2) {

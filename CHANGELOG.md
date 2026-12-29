@@ -7,6 +7,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Hinzugefügt
 
 - Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
+- Website: Vorschaubilder auch für Vorlagen und Cheatsheet-Beispiele mit `text()`.
 - Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
 
 ### Geändert

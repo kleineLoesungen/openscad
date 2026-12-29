@@ -45,7 +45,7 @@ function templateRow(template: Template, { isOpen = false } = {}): HTMLElement {
     ? [element('img', { src: `images/template-${template.id}.png`, alt: '', loading: 'lazy' })]
     : []
   const usage = template.example
-    ? [element('p', {}, `${t('usage')}: `, element('code', {}, template.example))]
+    ? [element('p', {}, `${t('usage')}: `, element('code', { class: 'usage' }, template.example))]
     : []
   return element(
     'section',

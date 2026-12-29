@@ -38,6 +38,6 @@ hull() {
 | `template` | freiwillig: passende Vorlage. Ohne eigenen Code zeigt der Eintrag deren Code |
 | `related` | freiwillig: Dateinamen verwandter Einträge, mit Leerzeichen getrennt |
 | `link` | freiwillig: weitere Seite |
-| `check_example: false` | nur für Beispiele mit `text()` oder anderen Dateien, die der Build nicht berechnen kann |
+| `check_example: false` | nur für Beispiele, die andere Dateien oder Bibliotheken brauchen und die der Build deshalb nicht berechnen kann |
 
 Der Code ist das Beispiel, daraus entsteht das Bild. Er ist freiwillig. Der Build bricht ab, wenn ein Beispiel nicht funktioniert, eine Pflichtzeile fehlt oder ein Verweis ins Leere geht. Der Dateiname ist Teil des Direktlinks (`…/openscad/cheatsheet/hull/`).
