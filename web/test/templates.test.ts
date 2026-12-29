@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, realpath, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -45,12 +45,6 @@ for (const [reason, code, message] of wrongNames) {
     await assert.rejects(publishCode(code), message)
   })
 }
-
-test('the skill delivers the same templates', async () => {
-  const repository = join(import.meta.dirname, '../..')
-  const skillFolder = join(repository, 'plugins/openscad/skills/openscad/templates')
-  assert.equal(await realpath(skillFolder), await realpath(join(repository, 'templates')))
-})
 
 test('new_model starts as a draft with every entry for the website', async () => {
   const file = '../../templates/new_model.scad'

@@ -104,17 +104,6 @@ coaster();
 - **Kopieren** nur einzelne kleine Module, wenn das Modell eine Datei bleiben soll. Quelle, Autor und Lizenz stehen im Kommentar darüber, bei MIT und BSD mit vollständigem Lizenztext.
 - **Lizenz vor dem Kopieren prüfen.** Ohne Lizenz oder mit NC-Klausel (nicht kommerziell) nicht kopieren. Sie muss zur Lizenz des Zielprojekts passen.
 
-## Vorlagen
-
-Für wiederkehrende Bausteine liegen geprüfte Vorlagen neben diesem Skill in `templates/*.scad`: Dateigerüst, Muster, Langloch, abgerundetes Rechteck, weicher Übergang, Kurve, Rundung, Fase, Senkloch.
-
-- Passende Vorlage lesen und übernehmen, statt den Baustein neu zu schreiben.
-- Die Kommentare `// --- begin: … ---` und `// --- end: … ---` mit übernehmen, sie zeigen, was zusammengehört.
-- Den ersten Block `/* --- … --- */` nicht übernehmen, er beschreibt die Vorlage.
-- `// Example: …` zeigt den Aufruf. Der Kommentar bleibt stehen, der eigene Aufruf kommt ins passende Modul.
-- Neue Dateien mit `new_model` beginnen. Dessen eigener zweiter Block ist für die Website des Projekts. Ihn nur behalten, wenn das Projekt eine Website für Modelle hat.
-- Nur einfügen, was das Modell braucht, und Namen und Maße anpassen.
-
 ## Modelle für eine Website
 
 Gilt, wenn das Projekt einen Ordner `models/` mit einer `README.md` hat, die Bedingungen für freigegebene Modelle nennt. Diese Datei vor dem Schreiben lesen, sie geht im Zweifel vor.

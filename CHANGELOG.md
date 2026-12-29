@@ -2,7 +2,7 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
-## Unveröffentlicht
+## [0.6.0] - 2026-12-29
 
 ### Hinzugefügt
 
@@ -11,7 +11,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Geändert
 
 - Website: Der Filter zeigt nur noch Tags, die zusammen mit der Auswahl zu einem Ergebnis führen.
-- Vorlagen liegen im Ordner `templates/` neben `models/` statt im Skill.
+- Vorlagen liegen im Ordner `templates/` neben `models/`. Der Skill liefert sie nicht mehr mit und kommt ohne sie aus.
 
 ## [0.5.0] - 2026-12-28
 
