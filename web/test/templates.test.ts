@@ -23,6 +23,12 @@ test('reads the example from the comment in the code', async () => {
   assert.equal(template?.example, 'block();')
 })
 
+test('joins an example of several lines', async () => {
+  const lines = '// Example: size = 5;\n// Example: block(size);\n'
+  const { template } = await publishCode(`${lines}module block(size) cube(size);\n`)
+  assert.equal(template?.example, 'size = 5;\nblock(size);')
+})
+
 test('writes templates for the OpenSCAD editor, indented with tabs', async () => {
   const { editorFiles } = await publishCode('translate([1, 0, 0])\n    cube(5);\n')
   assert.deepEqual(JSON.parse(strFromU8(editorFiles['block.json'] ?? new Uint8Array())), {
@@ -33,6 +39,13 @@ test('writes templates for the OpenSCAD editor, indented with tabs', async () =>
 
 test('rejects a template that shows nothing', async () => {
   await assert.rejects(publishCode('module block() cube(5);\n'), /block\.scad: shows nothing/)
+})
+
+test('draws text and parts that OpenSCAD shows only in the preview', async () => {
+  const { template } = await publishCode(
+    '// Example: block();\nmodule block() {\n    %text("Hi");\n}\n',
+  )
+  assert.equal(template?.hasImage, true)
 })
 
 const wrongNames: [string, string, RegExp][] = [
@@ -47,12 +60,12 @@ for (const [reason, code, message] of wrongNames) {
 }
 
 test('new_model starts as a draft with every entry for the website', async () => {
-  const file = '../../plugins/openscad/skills/openscad/templates/new_model.scad'
+  const file = '../../templates/new_model.scad'
   const { code } = readTemplate(await readFile(join(import.meta.dirname, file), 'utf8'))
   assert.equal(readModelFrontMatter(code), undefined)
 
   const filled = code
     .replace('public_page: false', 'public_page: true')
-    .replace(/^((title|description)_..|tags):$/gm, '$1: x')
+    .replace(/^((title|description|print)_..|tags):$/gm, '$1: x')
   assert.deepEqual(readModelFrontMatter(filled)?.tags, ['x'])
 })

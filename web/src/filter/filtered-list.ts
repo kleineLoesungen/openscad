@@ -1,6 +1,6 @@
 import { element } from '../dom.ts'
 import { t } from '../i18n.ts'
-import { collectTags, type Filter, filterItems, type Searchable } from './search.ts'
+import { collectTags, type Filter, filterItems, findUsefulTags, type Searchable } from './search.ts'
 
 /** Search field and tags above a list; `filter` is changed, so the caller can keep it. */
 export function filteredList<Item extends Searchable>(
@@ -9,21 +9,33 @@ export function filteredList<Item extends Searchable>(
   options: { searchLabel: string; listClass: string; showItem: (item: Item) => HTMLElement },
 ): HTMLElement {
   const results = element('div', { class: options.listClass })
-  const showResults = () => {
+  const tagButtons = new Map(collectTags(items).map((tag) => [tag, tagButton(tag)]))
+  const update = () => {
     const matches = filterItems(items, filter)
     results.replaceChildren(
       ...(matches.length > 0 ? matches.map(options.showItem) : [element('p', {}, t('noResults'))]),
     )
+    const usefulTags = findUsefulTags(matches, filter)
+    for (const [tag, button] of tagButtons) {
+      button.hidden = !usefulTags.includes(tag)
+      button.setAttribute('aria-pressed', String(filter.tags.includes(tag)))
+    }
   }
-  showResults()
+  for (const [tag, button] of tagButtons) {
+    button.addEventListener('click', () => {
+      toggleTag(filter, tag)
+      update()
+    })
+  }
+  update()
   return element(
     'div',
     {},
     element(
       'div',
       { class: 'filter' },
-      searchField(options.searchLabel, filter, showResults),
-      ...collectTags(items).map((tag) => tagButton(tag, filter, showResults)),
+      searchField(options.searchLabel, filter, update),
+      ...tagButtons.values(),
     ),
     results,
   )
@@ -39,16 +51,10 @@ function searchField(label: string, filter: Filter, onChange: () => void): HTMLI
   return input
 }
 
-function tagButton(tag: string, filter: Filter, onChange: () => void): HTMLButtonElement {
-  const isSelected = () => filter.tags.includes(tag)
-  const button = element('button', { type: 'button', class: 'tag' }, `#${tag}`)
-  button.setAttribute('aria-pressed', String(isSelected()))
-  button.addEventListener('click', () => {
-    filter.tags = isSelected()
-      ? filter.tags.filter((other) => other !== tag)
-      : [...filter.tags, tag]
-    button.setAttribute('aria-pressed', String(isSelected()))
-    onChange()
-  })
-  return button
+const tagButton = (tag: string): HTMLButtonElement =>
+  element('button', { type: 'button', class: 'tag' }, `#${tag}`)
+
+function toggleTag(filter: Filter, tag: string): void {
+  const isSelected = filter.tags.includes(tag)
+  filter.tags = isSelected ? filter.tags.filter((other) => other !== tag) : [...filter.tags, tag]
 }

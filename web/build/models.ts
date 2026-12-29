@@ -5,6 +5,7 @@ import type { Model, ModelLink, Parameter } from '../src/catalog.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { renderStl, runOpenScad } from '../src/openscad.ts'
 import { FileError, KEBAB_CASE, readModelFrontMatter, type SharedLink } from './front-matter.ts'
+import { type ExportedParameter, translateParameters } from './parameter-texts.ts'
 import { drawPreview } from './preview-image.ts'
 import { publishFiles } from './publish-files.ts'
 
@@ -64,11 +65,6 @@ async function renderInTime(source: string): Promise<Uint8Array> {
 
 async function readParameters(source: string): Promise<Parameter[]> {
   const json = await runOpenScad(source, ['--export-format=param'])
-  const { parameters }: { parameters: Parameter[] } = JSON.parse(new TextDecoder().decode(json))
-  const undocumented = parameters.filter((parameter) => !parameter.caption)
-  if (undocumented.length > 0) {
-    const names = undocumented.map((parameter) => parameter.name).join(', ')
-    throw new FileError(`add a comment above these parameters or move them to [Hidden]: ${names}`)
-  }
-  return parameters
+  const exported: { parameters: ExportedParameter[] } = JSON.parse(new TextDecoder().decode(json))
+  return translateParameters(source, exported.parameters)
 }

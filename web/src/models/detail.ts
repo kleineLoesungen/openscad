@@ -1,19 +1,35 @@
 import type { Model } from '../catalog.ts'
-import { copyButton, element } from '../dom.ts'
+import { copyButton, element, externalLink } from '../dom.ts'
 import { t, translate } from '../i18n.ts'
 import { directLink, links } from '../links.ts'
 import { customizer } from './customizer.ts'
 import { RenderEngine, type RenderResult } from './engine.ts'
 import { create3mf } from './export-3mf.ts'
 import { measureSize, parseStl } from './mesh.ts'
-import { initialValues, type ParameterValues, toDefinitions } from './parameters.ts'
-import { createViewer, type Viewer } from './viewer.ts'
+import {
+  createFileName,
+  initialValues,
+  type ParameterValues,
+  readQuery,
+  toDefinitions,
+  toQuery,
+} from './parameters.ts'
+import { createViewIcon } from './view-icon.ts'
+import { createViewer, type View, type Viewer, views } from './viewer.ts'
 
 /** Kept while the page is open, so switching language or theme does not lose the values. */
 const valuesByModel = new Map<string, ParameterValues>()
 
-/** Shows one model and returns a function that stops it. */
-export function showModel(main: HTMLElement, models: Model[], id: string): () => void {
+/**
+ * Shows one model and returns a function that stops it.
+ * @param query values from a shared link, for example `point_count=8`
+ */
+export function showModel(
+  main: HTMLElement,
+  models: Model[],
+  id: string,
+  query: string,
+): () => void {
   const back = element('a', { href: '#/models', class: 'back' }, t('back'))
   const model = models.find((candidate) => candidate.id === id)
   if (!model) {
@@ -21,14 +37,18 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
     return () => {}
   }
 
+  const values = valuesByModel.get(id) ?? readQuery(model.parameters, query)
+  valuesByModel.set(id, values)
+
   const stage = createStage()
   const form = element('form', { submit: (event) => event.preventDefault() })
-  const downloads = createDownloads(model.id)
+  const downloads = createDownloads(id, () => createFileName(id, model.parameters, values))
   main.append(
     back,
     element('h1', {}, translate(model.title)),
     element('p', { class: 'lead' }, translate(model.description)),
-    sharing(model),
+    printSettings(model),
+    sharing(model, values),
     element(
       'div',
       { class: 'workbench' },
@@ -37,18 +57,41 @@ export function showModel(main: HTMLElement, models: Model[], id: string): () =>
     ),
   )
   const viewer = tryCreateViewer(stage)
-  const stopRendering = connect(model, form, stage, downloads, viewer)
+  const stopRendering = connect(model, values, form, stage, downloads, viewer)
   return () => {
     stopRendering()
     viewer?.dispose()
   }
 }
 
-/** Links to the model on other websites and the address to use there. */
-function sharing({ id, links: sharedLinks }: Model): HTMLElement {
-  const anchors = sharedLinks.map(({ name, url, logo }) =>
+const supportTexts = {
+  none: 'noSupports',
+  bed: 'supportsOnBed',
+  everywhere: 'supportsEverywhere',
+} as const
+
+/** Named like the settings in the slicer. */
+function printSettings({ print }: Model): HTMLElement {
+  const setting = (name: string, value: string) =>
+    element('div', {}, element('dt', {}, name), element('dd', {}, value))
+  return element(
+    'div',
+    { class: 'printing' },
     element(
-      'a',
+      'dl',
+      {},
+      setting(t('supports'), t(supportTexts[print.supports])),
+      setting(t('infill'), `${print.infillPercent} %`),
+      setting(t('perimeters'), `${print.perimeters}`),
+    ),
+    ...(print.hint ? [element('p', {}, translate(print.hint))] : []),
+  )
+}
+
+/** Links to the model on other websites and a link with the current values. */
+function sharing({ id, links: sharedLinks, parameters }: Model, values: ParameterValues) {
+  const anchors = sharedLinks.map(({ name, url, logo }) =>
+    externalLink(
       { href: url, class: 'shared-link' },
       ...(logo ? [element('img', { src: logo, alt: '' })] : []),
       name,
@@ -58,7 +101,10 @@ function sharing({ id, links: sharedLinks }: Model): HTMLElement {
     'p',
     { class: 'sharing' },
     ...(anchors.length > 0 ? [t('alsoOn'), ...anchors] : []),
-    copyButton(directLink('models', id), t('copyLink')),
+    copyButton(() => {
+      const query = toQuery(parameters, values)
+      return directLink('models', id) + (query && `?${query}`)
+    }, t('copyLink')),
   )
 }
 
@@ -68,26 +114,39 @@ type Downloads = ReturnType<typeof createDownloads>
 function createStage() {
   const status = element('p', { class: 'status', role: 'status' }, t('loading'))
   const dimension = element('span', { class: 'dimension' })
-  const view = element('div', { class: 'view', role: 'img', 'aria-label': t('view3d') })
-  const centerButton = element('button', { type: 'button' }, t('resetView'))
-  const node = element('div', { class: 'stage' }, view, status, dimension, centerButton)
-  return { node, view, status, dimension, centerButton }
+  const view = element('div', { class: 'view', role: 'group', 'aria-label': t('view3d') })
+  const viewButtons = element('div', { class: 'views', role: 'group', 'aria-label': t('views') })
+  const picture = element('div', { class: 'picture' }, view, status, dimension)
+  const node = element('div', { class: 'stage' }, picture, viewButtons)
+  return { node, view, status, dimension, viewButtons }
 }
 
 function tryCreateViewer(stage: Stage): Viewer | undefined {
   try {
     const viewer = createViewer(stage.view)
-    stage.centerButton.addEventListener('click', viewer.center)
+    stage.viewButtons.append(...views.map((view) => viewButton(view, viewer)))
     return viewer
   } catch (error) {
     console.error(error)
     stage.view.append(element('p', {}, t('noWebGl')))
-    stage.centerButton.hidden = true
+    stage.viewButtons.hidden = true
     return undefined
   }
 }
 
-function createDownloads(id: string) {
+const viewButton = (view: View, viewer: Viewer): HTMLButtonElement =>
+  element(
+    'button',
+    {
+      type: 'button',
+      title: t(`${view}View`),
+      'aria-label': t(`${view}View`),
+      click: () => viewer.lookFrom(view),
+    },
+    createViewIcon(view),
+  )
+
+function createDownloads(id: string, createName: () => string) {
   let stl: Uint8Array | undefined
   const button = (label: string, extension: string, convert: (stl: Uint8Array) => Uint8Array) =>
     element(
@@ -96,7 +155,7 @@ function createDownloads(id: string) {
         type: 'button',
         class: 'primary',
         disabled: true,
-        click: () => stl && saveFile(`${id}.${extension}`, convert(stl)),
+        click: () => stl && saveFile(`${createName()}.${extension}`, convert(stl)),
       },
       label,
     )
@@ -104,9 +163,11 @@ function createDownloads(id: string) {
     button(t('download3mf'), '3mf', (file) => create3mf(parseStl(file))),
     button(t('downloadStl'), 'stl', (file) => file),
   ]
-  const source = element('a', { href: links.model(id) }, t('sourceCode'))
+  const scadFile = `models/${id}.scad`
+  const scad = element('a', { href: scadFile, download: '' }, t('downloadScad'))
+  const source = externalLink({ href: links.model(id) }, t('sourceCode'))
   return {
-    node: element('div', { class: 'downloads' }, ...buttons, source),
+    node: element('div', { class: 'downloads' }, ...buttons, scad, source),
     /** Without a file the buttons are disabled, so nobody prints an outdated shape. */
     offer(file: Uint8Array | undefined) {
       stl = file
@@ -124,6 +185,7 @@ function saveFile(name: string, content: Uint8Array): void {
 /** Connects form, OpenSCAD, 3D view and downloads. */
 function connect(
   model: Model,
+  values: ParameterValues,
   form: HTMLFormElement,
   stage: Stage,
   downloads: Downloads,
@@ -144,8 +206,6 @@ function connect(
   }
   const engine = new RenderEngine(showResult)
 
-  const values = valuesByModel.get(model.id) ?? initialValues(model.parameters)
-  valuesByModel.set(model.id, values)
   const render = () => {
     if (source === undefined) return
     stage.status.textContent = t('rendering')

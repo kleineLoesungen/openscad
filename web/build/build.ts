@@ -1,15 +1,18 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { build } from 'esbuild'
 import type { Catalog } from '../src/catalog.ts'
+import { publishCheatsheet } from './cheatsheet.ts'
 import { createDirectPages } from './direct-pages.ts'
 import { FileError } from './front-matter.ts'
 import { publishModels } from './models.ts'
+import { createRules } from './rules.ts'
 import { publishTemplates } from './templates.ts'
 
 const web = join(import.meta.dirname, '..')
 const repository = join(web, '..')
 const site = join(repository, 'site')
+const skillFile = join(repository, 'plugins/openscad/skills/openscad/SKILL.md')
 
 /** Creates the complete website in site/. */
 async function buildSite() {
@@ -18,13 +21,14 @@ async function buildSite() {
   await rm(join(site, 'logos/README.md'))
   await mkdir(join(site, 'images'))
 
+  const templates = await publishTemplates(join(repository, 'templates'), site)
   const catalog: Catalog = {
     models: await publishModels(join(repository, 'models'), site),
-    templates: await publishTemplates(
-      join(repository, 'plugins/openscad/skills/openscad/templates'),
-      site,
-    ),
+    templates,
+    cheatsheet: await publishCheatsheet(join(repository, 'cheatsheet'), templates, site),
+    rules: createRules(await readFile(skillFile, 'utf8')),
   }
+  await writeFile(join(site, 'openscad-rules.md'), catalog.rules)
   await writeFile(join(site, 'catalog.json'), JSON.stringify(catalog))
   await createDirectPages(catalog, site)
   await bundleScripts()
@@ -49,8 +53,6 @@ try {
   await buildSite()
 } catch (error) {
   if (!(error instanceof FileError)) throw error
-  console.error(
-    `\n${error.message}\n\nThe rules are in models/README.md and in the README.md of the templates`,
-  )
+  console.error(`\n${error.message}\n\nThe rules are in the README.md of the folder`)
   process.exitCode = 1
 }

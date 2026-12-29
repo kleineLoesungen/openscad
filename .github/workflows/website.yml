@@ -8,7 +8,9 @@ on:
     paths: &website-files
       - "models/**"
       - "web/**"
-      - "plugins/openscad/skills/openscad/templates/**"
+      - "templates/**"
+      - "cheatsheet/**"
+      - "plugins/openscad/skills/**"
       - ".github/workflows/website.yml"
   push:
     branches: [main]

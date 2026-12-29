@@ -1,5 +1,5 @@
 import type { Template } from '../catalog.ts'
-import { codeBlock, copyButton, element } from '../dom.ts'
+import { codeBlock, copyButton, element, externalLink } from '../dom.ts'
 import { filteredList } from '../filter/filtered-list.ts'
 import type { Filter } from '../filter/search.ts'
 import { t, translate } from '../i18n.ts'
@@ -31,7 +31,7 @@ const templateList = (templates: Template[]): HTMLElement =>
       {},
       element('a', { href: 'openscad-templates.zip', download: '' }, t('templatesDownload')),
       ' ',
-      element('a', { href: links.templateGuide }, t('templatesInstall')),
+      externalLink({ href: links.templateGuide }, t('templatesInstall')),
     ),
     filteredList(templates, filter, {
       searchLabel: t('searchTemplates'),
@@ -45,7 +45,7 @@ function templateRow(template: Template, { isOpen = false } = {}): HTMLElement {
     ? [element('img', { src: `images/template-${template.id}.png`, alt: '', loading: 'lazy' })]
     : []
   const usage = template.example
-    ? [element('p', {}, `${t('usage')}: `, element('code', {}, template.example))]
+    ? [element('p', {}, `${t('usage')}: `, element('code', { class: 'usage' }, template.example))]
     : []
   return element(
     'section',

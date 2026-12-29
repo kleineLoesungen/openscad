@@ -2,6 +2,60 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
+## Unveröffentlicht
+
+### Hinzugefügt
+
+- Website: Seite „Selbst bauen“ mit einem Einstieg in OpenSCAD in drei Schritten. Sie ersetzt die Seite „Skill“.
+- Website: Regeln des Skills kopieren oder herunterladen, für jeden KI-Chat.
+
+## [0.8.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Website: Stützen, Füllung und Perimeter auf jeder Modellseite, dazu ein freiwilliger Hinweis.
+- Website: Regler und Gruppen auf Deutsch.
+- Website: „Link kopieren“ nimmt die eingestellten Werte mit, und Downloads tragen sie im Dateinamen.
+- Website: OpenSCAD-Datei direkt herunterladen.
+- Skill: Druckwerte und zweisprachige Regler für Modelle auf einer Website.
+
+### Geändert
+
+- **Breaking:** Freigegebene Modelle brauchen `print_supports`, `print_infill` und `print_perimeters` sowie eine Zeile `// de: …` über jedem Regler und jeder Gruppe. Wie das geht, steht in `models/README.md`.
+- Das Spielzeugauto liegt jetzt auf der Seite, so wie es gedruckt wird.
+
+## [0.7.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Skill: einheitlicher Aufbau mit Übersicht, einem Block pro Bauteil und der Endung `_sketch` für 2D-Module. Übersicht und Baugruppen platzieren nur.
+- Cheatsheet: Aufbau eines Modells.
+- Website: schwebender Knopf „Nach oben“ auf langen Seiten.
+- Vorlage `dimension`: Maßlinie mit Zahl, nur in der Vorschau sichtbar.
+- Website: Vorschaubilder auch für Vorlagen und Cheatsheet-Beispiele mit `text()`.
+- Cheatsheet: Bemaßung anzeigen und Nachmessen mit dem Messwerkzeug im Release Candidate.
+
+### Geändert
+
+- `new_model` und beide Modelle folgen dem neuen Aufbau. Ihre Form ist unverändert.
+- Das Cheatsheet ist jetzt eine durchsuchbare Seite auf der Website, deutsch und englisch, mit Bild zu jedem Beispiel und Verweis auf das Original-Handbuch. Es ersetzt `CHEATSHEET.md`.
+- Website: Links zum Handbuch, zum Quelltext und zu anderen Websites öffnen sich in einem neuen Tab.
+
+### Behoben
+
+- Website: Einzelne Vorlagen mit langem Code waren auf dem Handy breiter als der Bildschirm.
+
+## [0.6.0] - 2026-12-29
+
+### Hinzugefügt
+
+- Website: Ansicht von vorne, hinten, links, rechts, oben und unten per Klick, auf Knöpfe oder einen Würfel.
+
+### Geändert
+
+- Website: Der Filter zeigt nur noch Tags, die zusammen mit der Auswahl zu einem Ergebnis führen.
+- Vorlagen liegen im Ordner `templates/` neben `models/`. Der Skill liefert sie nicht mehr mit und kommt ohne sie aus.
+
 ## [0.5.0] - 2026-12-28
 
 ### Hinzugefügt

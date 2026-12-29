@@ -20,6 +20,6 @@ Verworfen:
 
 - Dieselbe Datei funktioniert in OpenSCAD und auf der Website, und nichts wird an einen Server geschickt.
 - Beim ersten Modell werden rund 3,7 MB geladen (komprimiert).
-- Das Paket hat keine Schriften, und sein 3MF-Export stürzt ab. Deshalb ist `text()` gesperrt und die 3MF-Datei entsteht in `web/src/models/export-3mf.ts`.
+- Das Paket hat keine Schriften, und sein 3MF-Export stürzt ab. Deshalb ist `text()` in Modellen gesperrt und die 3MF-Datei entsteht in `web/src/models/export-3mf.ts`.
 - Das Paket stammt von Januar 2025. Braucht ein Modell neuere Funktionen, muss es ersetzt werden; betroffen ist nur `web/src/openscad.ts`.
 - Die Seite besteht aus mehreren Dateien und hat einen Build-Schritt. Das weicht von der Produktseite in coding-standards ab, weil sie selbst die Anwendung ist.
