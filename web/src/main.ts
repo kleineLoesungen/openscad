@@ -1,6 +1,6 @@
 import type { Catalog } from './catalog.ts'
 import { cheatsheetPage } from './cheatsheet/page.ts'
-import { element } from './dom.ts'
+import { element, externalLink } from './dom.ts'
 import { currentLanguage, t, toggleLanguage, translate } from './i18n.ts'
 import { links } from './links.ts'
 import { showModel } from './models/detail.ts'
@@ -97,9 +97,9 @@ const footer = () =>
     element(
       'p',
       {},
-      element('a', { href: links.repository }, 'GitHub'),
+      externalLink({ href: links.repository }, 'GitHub'),
       ' ',
-      element('a', { href: 'https://github.com/openscad/openscad' }, 'OpenSCAD'),
+      externalLink({ href: 'https://github.com/openscad/openscad' }, 'OpenSCAD'),
     ),
   )
 
