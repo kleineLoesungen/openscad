@@ -2,6 +2,12 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
+## Unveröffentlicht
+
+### Hinzugefügt
+
+- Modell `photo-frame`: Schalter für den Text. Voreingestellt ist jetzt „MAMA“.
+
 ## [0.9.0] - 2026-12-30
 
 ### Hinzugefügt
