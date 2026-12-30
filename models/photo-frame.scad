@@ -30,6 +30,12 @@ photo_width = 88; // [50:1:200]
 // Height of the photo (mm)
 photo_height = 107; // [50:1:200]
 
+// de: Rahmen
+/* [Frame] */
+// de: Rahmenbreite, von vorne gesehen (mm)
+// Width of the border, seen from the front (mm)
+border_width = 12.5; // [11:0.5:30]
+
 // de: Text
 /* [Text] */
 // de: Mit Text
@@ -46,7 +52,6 @@ font_style = "Sans"; // [Sans, Serif, Mono]
 $fn = 64;
 
 HALF_THICKNESS = 5;
-RIM = 9;               // material around the photo
 CORNER_RADIUS = 14;
 WINDOW_RADIUS = 5;     // with text only at the top, the letters need the corners at the bottom
 PHOTO_OVERLAP = 3;     // how far the frame covers the photo
@@ -75,9 +80,9 @@ PIN_PRESS_FIT = 0.2;   // corners of the hexagonal pin get squeezed into the rou
 PART_DISTANCE = 3;     // on the print bed
 
 window = [photo_width - 2 * PHOTO_OVERLAP, photo_height - 2 * PHOTO_OVERLAP];
-window_bottom = RIM + PHOTO_CLEARANCE + PHOTO_OVERLAP;
-frame_width = photo_width + 2 * (PHOTO_CLEARANCE + RIM);
-frame_height = photo_height + 2 * (PHOTO_CLEARANCE + RIM);
+frame_width = window.x + 2 * border_width;
+frame_height = window.y + 2 * border_width;
+rim = border_width - PHOTO_OVERLAP - PHOTO_CLEARANCE; // material around the photo, holds the pins
 foot_length = max(35, frame_height * 0.35);
 
 // Width of each letter as part of the font size, taken from the font files.
@@ -111,10 +116,11 @@ letter_gap = min(
 );
 label_start = -(label_width(len(word)) * font_size + (len(word) - 1) * letter_gap) / 2;
 
+assert(rim >= PIN_HOLE_DIAMETER + 3, "border_width is too small for the pins");
 assert(letter_height >= MIN_LETTER_HEIGHT, "label is too long for this photo_width");
 
 // --- Overview: everything on the print bed, small parts inside the windows ---
-// Photos of 100 x 150 mm fit on a bed of 256 mm both ways
+// With the default border, photos of 100 x 150 mm fit on a bed of 256 mm both ways
 module photo_frame() {
     is_portrait = frame_height > frame_width;
     translate([0, 0, HALF_THICKNESS])
@@ -131,7 +137,7 @@ module photo_frame_assembled() {
     rotate([90 - LEAN_ANGLE, 0, 0])
         translate([0, 0, -HALF_THICKNESS]) {
             color("white") front_half();
-            translate([0, window_bottom, 0]) color("crimson") letters();
+            translate([0, border_width, 0]) color("crimson") letters();
             rotate([0, 180, 0]) color("gainsboro") back_half();
         }
 }
@@ -150,7 +156,7 @@ module front_half() {
 
 // The back half closes the pockets, so the letters cannot fall out
 module front_half_letter_pockets() {
-    translate([0, window_bottom, -1])
+    translate([0, border_width, -1])
         linear_extrude(LETTER_THICKNESS + TAB_CLEARANCE + 1)
             offset(delta = TAB_CLEARANCE)
                 letter_places() letter_sketch(word[$letter]);
@@ -172,7 +178,7 @@ module back_half_photo_pocket() {
     size = [photo_width + 2 * PHOTO_CLEARANCE, 2 * frame_height];
     slope = PHOTO_OVERLAP + PHOTO_CLEARANCE;
     opening = size - 2 * [slope, slope];
-    translate([0, RIM + size.y / 2, 0]) {
+    translate([0, rim + size.y / 2, 0]) {
         translate([0, 0, -1]) linear_extrude(PHOTO_GAP + 1.01) square(size, center = true);
         translate([0, 0, PHOTO_GAP]) tapered_block(size, opening, slope);
         translate([0, 0, PHOTO_GAP + slope - 0.01]) linear_extrude(HALF_THICKNESS) square(opening, center = true);
@@ -272,7 +278,7 @@ module frame_sketch() {
 }
 
 module window_sketch() {
-    translate([0, window_bottom])
+    translate([0, border_width])
         hull() {
             if (show_label) translate([-window.x / 2, 0]) square([window.x, 1]);
             for (side = [-1, 1], y = [WINDOW_RADIUS, window.y - WINDOW_RADIUS])
@@ -295,7 +301,7 @@ module table() {
 // Same positions in both halves, on the straight part of the sides
 module pin_holes() {
     for (side = [-1, 1], y = [CORNER_RADIUS + 4, frame_height - CORNER_RADIUS - 4])
-        translate([side * (frame_width - RIM) / 2, y, 0]) pin_hole();
+        translate([side * (frame_width - rim) / 2, y, 0]) pin_hole();
 }
 
 // Slightly wider at the opening, where the first layer gets squeezed

@@ -1,10 +1,10 @@
 import type { Model } from '../catalog.ts'
 import { copyButton, element, externalLink } from '../dom.ts'
 import { t, translate } from '../i18n.ts'
-import { directLink, links } from '../links.ts'
+import { directLink } from '../links.ts'
 import { customizer } from './customizer.ts'
+import { createDownloads, type Downloads } from './downloads.ts'
 import { RenderEngine, type RenderResult } from './engine.ts'
-import { create3mf } from './export-3mf.ts'
 import { measureSize, parseStl } from './mesh.ts'
 import {
   createFileName,
@@ -113,7 +113,6 @@ function sharing({ id, links: sharedLinks, parameters }: Model, values: Paramete
 }
 
 type Stage = ReturnType<typeof createStage>
-type Downloads = ReturnType<typeof createDownloads>
 
 function createStage() {
   const status = element('p', { class: 'status', role: 'status' }, t('loading'))
@@ -149,42 +148,6 @@ const viewButton = (view: View, viewer: Viewer): HTMLButtonElement =>
     },
     createViewIcon(view),
   )
-
-function createDownloads(id: string, createName: () => string) {
-  let stl: Uint8Array | undefined
-  const button = (label: string, extension: string, convert: (stl: Uint8Array) => Uint8Array) =>
-    element(
-      'button',
-      {
-        type: 'button',
-        class: 'primary',
-        disabled: true,
-        click: () => stl && saveFile(`${createName()}.${extension}`, convert(stl)),
-      },
-      label,
-    )
-  const buttons = [
-    button(t('download3mf'), '3mf', (file) => create3mf(parseStl(file))),
-    button(t('downloadStl'), 'stl', (file) => file),
-  ]
-  const scadFile = `models/${id}.scad`
-  const scad = element('a', { href: scadFile, download: '' }, t('downloadScad'))
-  const source = externalLink({ href: links.model(id) }, t('sourceCode'))
-  return {
-    node: element('div', { class: 'downloads' }, ...buttons, scad, source),
-    /** Without a file the buttons are disabled, so nobody prints an outdated shape. */
-    offer(file: Uint8Array | undefined) {
-      stl = file
-      for (const each of buttons) each.disabled = !file
-    },
-  }
-}
-
-function saveFile(name: string, content: Uint8Array): void {
-  const url = URL.createObjectURL(new Blob([content as Uint8Array<ArrayBuffer>]))
-  element('a', { href: url, download: name }).click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 
 /** Connects form, OpenSCAD, 3D view and downloads. */
 function connect(
