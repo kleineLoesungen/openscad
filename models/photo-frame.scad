@@ -1,5 +1,5 @@
 /* ---
-public_page: private
+public_page: draft
 title_de: Bilderrahmen mit eigenem Text
 title_en: Photo frame with your own text
 description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben eingeschoben. Der Text füllt die Breite und hält ohne Kleber.
