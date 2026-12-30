@@ -9,6 +9,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 - Website: Seite „Selbst bauen“ mit einem Einstieg in OpenSCAD in drei Schritten. Sie ersetzt die Seite „Skill“.
 - Website: Regeln des Skills kopieren oder herunterladen, für jeden KI-Chat.
 - Cheatsheet: Runden und ganzzahlig teilen.
+- Website: Modelle lassen sich in jede Richtung frei drehen. Würfel und Ansichten führen zurück in eine gerade Lage.
 
 ## [0.8.0] - 2026-12-29
 

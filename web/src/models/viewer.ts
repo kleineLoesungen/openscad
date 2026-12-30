@@ -12,7 +12,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { TrackballControls } from 'three/addons/controls/TrackballControls.js'
 import { measureBounds, type Triangles } from './mesh.ts'
 import { createViewCube } from './view-cube.ts'
 
@@ -20,6 +20,10 @@ const GRID_CELL_MM = 10
 const DIAGONAL_FIELD_OF_VIEW_DEGREES = 35
 /** Looks from far away with a small angle, so parallel edges stay parallel as on a drawing. */
 const STRAIGHT_FIELD_OF_VIEW_DEGREES = 2
+/** Turn in radians when dragging across half of the picture: a bit less than half a turn. */
+const ROTATE_SPEED = 3
+
+const HEIGHT_AXIS = new Vector3(0, 0, 1) // OpenSCAD and printers use z as height
 
 /**
  * Where the camera stands, seen from the part; front is where y is smallest, as in OpenSCAD.
@@ -60,7 +64,6 @@ export function createViewer(container: HTMLElement): Viewer {
 
   const scene = new Scene()
   const camera = new PerspectiveCamera(DIAGONAL_FIELD_OF_VIEW_DEGREES)
-  camera.up.set(0, 0, 1) // OpenSCAD and printers use z as height
   const lamp = new DirectionalLight(0xffffff, 2)
   camera.add(lamp)
   scene.add(camera, new HemisphereLight(0xffffff, 0x8899bb, 1.6))
@@ -74,7 +77,7 @@ export function createViewer(container: HTMLElement): Viewer {
   scene.add(part)
   let bed: GridHelper | undefined
 
-  const controls = new OrbitControls(camera, renderer.domElement)
+  const controls = createFreeRotation(camera, renderer.domElement)
   const draw = () => {
     renderer.render(scene, camera)
     cube.turn(camera.matrixWorldInverse.elements)
@@ -95,6 +98,11 @@ export function createViewer(container: HTMLElement): Viewer {
     camera.near = distance / 100
     camera.far = distance * 10
     camera.updateProjectionMatrix()
+    camera.up.copy(HEIGHT_AXIS)
+    camera.lookAt(controls.target)
+    // Free rotation turns around the edges of the picture, so "up" has to be exactly upwards there
+    camera.up.set(0, 1, 0).applyQuaternion(camera.quaternion)
+    controls.panSpeed = 2 * Math.tan(halfAngle) // the part follows the pointer at every angle
     controls.update()
     draw()
   }
@@ -118,6 +126,7 @@ export function createViewer(container: HTMLElement): Viewer {
     camera.aspect = clientWidth / clientHeight
     camera.updateProjectionMatrix()
     renderer.setSize(clientWidth, clientHeight)
+    controls.handleResize()
     draw()
   })
   observer.observe(container)
@@ -144,4 +153,21 @@ export function createViewer(container: HTMLElement): Viewer {
       renderer.dispose()
     },
   }
+}
+
+/** Turns in every direction, also upside down; the view cube leads back to a straight view. */
+function createFreeRotation(camera: PerspectiveCamera, canvas: HTMLElement): TrackballControls {
+  const controls = new TrackballControls(camera, canvas)
+  controls.staticMoving = true // stops together with the pointer
+  controls.rotateSpeed = ROTATE_SPEED
+  controls.keys = ['', '', ''] // letters on the keyboard belong to the input fields
+  // The controls only collect movements; one update per frame is enough to show them
+  let frame = 0
+  const update = () => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(() => controls.update())
+  }
+  canvas.addEventListener('pointermove', update)
+  canvas.addEventListener('wheel', update, { passive: true })
+  return controls
 }
