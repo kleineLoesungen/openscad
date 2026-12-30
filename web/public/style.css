@@ -442,6 +442,23 @@ footer {
   gap: 0.6rem;
   margin-bottom: 1.25rem;
 }
+.share-message {
+  width: 100%;
+  margin: 0;
+}
+.share-message:empty {
+  display: none;
+}
+.phone-help dl {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+.phone-help dt {
+  font-weight: 600;
+}
+.phone-help dd {
+  margin: 0 0 0.5rem;
+}
 fieldset {
   border: 0;
   border-top: 1px solid var(--ink-soft);

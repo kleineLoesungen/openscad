@@ -7,6 +7,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 ### Hinzugefügt
 
 - Modell `photo-frame`: Schalter für den Text. Voreingestellt ist jetzt „MAMA“.
+- Website: STL-Datei direkt an eine andere App teilen, wenn der Browser das kann. Dazu Hinweise zum Drucken am Handy.
 
 ## [0.9.0] - 2026-12-30
 

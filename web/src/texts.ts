@@ -47,6 +47,24 @@ export const texts = {
   bottomView: { de: 'Unten', en: 'Bottom' },
   download3mf: { de: '3MF herunterladen', en: 'Download 3MF' },
   downloadStl: { de: 'STL herunterladen', en: 'Download STL' },
+  shareStl: { de: 'STL teilen', en: 'Share STL' },
+  shareRefused: {
+    de: 'Dieser Browser kann STL-Dateien nicht teilen. Die Datei wurde stattdessen heruntergeladen.',
+    en: 'This browser cannot share STL files. The file was downloaded instead.',
+  },
+  printFromPhone: { de: 'Am Handy drucken', en: 'Print from a phone' },
+  phonePrusa: {
+    de: 'In der App EasyPrint öffnen und die Datei über „Models“, „Add…“, „Upload model“ hochladen.',
+    en: 'Open EasyPrint in the app and upload the file with “Models”, “Add…”, “Upload model”.',
+  },
+  phoneCreality: {
+    de: 'Die STL-Datei in der App hochladen und dort slicen. Ob das geht, hängt von der Version der App ab.',
+    en: 'Upload the STL file in the app and slice it there. Whether this works depends on the version of the app.',
+  },
+  phoneBambu: {
+    de: 'Öffnet keine eigenen Dateien. Das geht nur am Computer mit Bambu Studio oder über MakerWorld, falls das Modell dort verlinkt ist.',
+    en: 'Does not open your own files. Use Bambu Studio on a computer, or MakerWorld if the model is linked there.',
+  },
   downloadScad: { de: 'OpenSCAD-Datei', en: 'OpenSCAD file' },
   supports: { de: 'Stützen', en: 'Supports' },
   noSupports: { de: 'keine', en: 'none' },

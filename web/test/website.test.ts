@@ -16,6 +16,7 @@ import {
   toDefinitions,
   toQuery,
 } from '../src/models/parameters.ts'
+import { canShareStl, createStlFile, shareFile } from '../src/models/share.ts'
 import { toCssRotation } from '../src/models/view-cube.ts'
 import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
@@ -199,4 +200,26 @@ test('leaves out triangles without area', () => {
   const triangles = new Float32Array([0, 0, 0, 0, 0, 0, 1, 1, 1])
   const file = unzipSync(create3mf(triangles))
   assert.doesNotMatch(strFromU8(file['3D/3dmodel.model'] ?? new Uint8Array()), /<triangle /)
+})
+
+const failingShare = (name: string) => ({
+  canShare: () => true,
+  share: () => Promise.reject(new DOMException('', name)),
+})
+
+test('offers sharing only if the browser accepts STL files', () => {
+  const share = async () => {}
+  assert.equal(canShareStl({}), false)
+  assert.equal(canShareStl({ share, canShare: () => false }), false)
+  assert.equal(
+    canShareStl({ share, canShare: (data) => data?.files?.[0]?.name.endsWith('.stl') ?? false }),
+    true,
+  )
+})
+
+test('tells a closed share menu from a refused file', async () => {
+  const file = createStlFile('star', new Uint8Array(1))
+  assert.equal(await shareFile(file, { canShare: () => true, share: async () => {} }), true)
+  assert.equal(await shareFile(file, failingShare('AbortError')), true)
+  assert.equal(await shareFile(file, failingShare('NotAllowedError')), false)
 })
