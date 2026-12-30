@@ -1,5 +1,5 @@
 /* ---
-public_page: true
+public_page: draft
 title_de: Halterung für ein Schwebebrett in einer Wandnische
 title_en: Mount for a floating shelf in a wall niche
 description_de: Leiste für die Wand. Das Brett hat eine Nut und wird auf die Leiste geschoben.
@@ -7,8 +7,8 @@ description_en: Bar for the wall. The shelf board has a groove and slides onto t
 print_supports: none
 print_infill: 30
 print_perimeters: 5
-print_de: PETG, weil PLA unter Dauerlast langsam nachgibt. Zwei Leisten drucken. NOCH NICHT GEDRUCKT
-print_en: PETG, because PLA slowly gives way under constant load. Print two bars. NOT PRINTED YET
+print_de: PETG, weil PLA unter Dauerlast langsam nachgibt. Zwei Leisten drucken.
+print_en: PETG, because PLA slowly gives way under constant load. Print two bars.
 tags: mount, wall, board
 makerworld:
 printables:

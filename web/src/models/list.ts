@@ -12,12 +12,17 @@ export const modelList = (models: Model[]): HTMLElement =>
     'div',
     {},
     element('h1', {}, t('intro')),
-    filteredList(models, filter, {
+    filteredList(sortDraftsLast(models), filter, {
       searchLabel: t('search'),
       listClass: 'sheets',
       showItem: modelCard,
     }),
   )
+
+const sortDraftsLast = (models: Model[]): Model[] => [
+  ...models.filter(({ status }) => status === 'public'),
+  ...models.filter(({ status }) => status === 'draft'),
+]
 
 /** A drawing sheet: the part with its dimensions, below it the title block. */
 function modelCard(model: Model): HTMLElement {
@@ -30,6 +35,7 @@ function modelCard(model: Model): HTMLElement {
       { class: 'drawing' },
       element('img', { src: `images/${model.id}.png`, alt: '', loading: 'lazy' }),
       element('span', { class: 'dimension' }, `${width} × ${depth} × ${height} mm`),
+      ...(model.status === 'draft' ? [element('span', { class: 'draft-stamp' }, t('draft'))] : []),
     ),
     element(
       'div',

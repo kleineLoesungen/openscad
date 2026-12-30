@@ -2,14 +2,27 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten für das Plugin.
 
-## Unveröffentlicht
+## [0.9.0] - 2026-12-30
 
 ### Hinzugefügt
 
+- Modell `photo-frame`: Bilderrahmen mit eigenem Text, ohne Kleber.
+- Website: Modelle können als Entwurf gekennzeichnet erscheinen (`public_page: draft`).
+- Website: Modelle dürfen `text()` benutzen, mit Liberation Sans, Serif oder Mono in Fett. Die Schriften lädt der Browser nur bei Modellen mit Text.
 - Website: Seite „Selbst bauen“ mit einem Einstieg in OpenSCAD in drei Schritten. Sie ersetzt die Seite „Skill“.
 - Website: Regeln des Skills kopieren oder herunterladen, für jeden KI-Chat.
 - Cheatsheet: Runden und ganzzahlig teilen.
 - Website: Modelle lassen sich in jede Richtung frei drehen. Würfel und Ansichten führen zurück in eine gerade Lage.
+
+### Geändert
+
+- **Breaking:** `public_page` kennt jetzt `private`, `draft` und `public`. Ersetze `false` durch `private` und `true` durch `public`.
+- Skill: `text()` ist für Website-Modelle mit den Liberation-Schriften erlaubt.
+- Vorschaubilder zeigen Text in Liberation statt DejaVu.
+
+### Behoben
+
+- Website: Modelle ohne Regler brachen den Build ab.
 
 ## [0.8.0] - 2026-12-29
 

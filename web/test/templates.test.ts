@@ -59,13 +59,13 @@ for (const [reason, code, message] of wrongNames) {
   })
 }
 
-test('new_model starts as a draft with every entry for the website', async () => {
+test('new_model starts private with every entry for the website', async () => {
   const file = '../../templates/new_model.scad'
   const { code } = readTemplate(await readFile(join(import.meta.dirname, file), 'utf8'))
   assert.equal(readModelFrontMatter(code), undefined)
 
   const filled = code
-    .replace('public_page: false', 'public_page: true')
+    .replace('public_page: private', 'public_page: public')
     .replace(/^((title|description|print)_..|tags):$/gm, '$1: x')
   assert.deepEqual(readModelFrontMatter(filled)?.tags, ['x'])
 })

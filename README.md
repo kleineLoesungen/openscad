@@ -45,7 +45,7 @@ Für andere KI-Chats gibt es dieselben Regeln [zum Kopieren auf der Website](htt
 
 ## Website
 
-Ein Modell kommt auf die Website, sobald `public_page: true` in der Datei steht und die Prüfung grün ist. Wie das geht, steht in [`models/README.md`](models/README.md).
+Ein Modell kommt auf die Website, sobald `public_page: public` in der Datei steht und die Prüfung grün ist. Mit `draft` erscheint es dort als Entwurf gekennzeichnet. Wie das geht, steht in [`models/README.md`](models/README.md).
 
 Beim Merge nach `main` veröffentlicht GitHub Actions die Seite. Einmalig nötig: Settings → Pages → Source „GitHub Actions“.
 

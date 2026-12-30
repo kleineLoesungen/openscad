@@ -6,7 +6,7 @@ import { beforeEach, test } from 'node:test'
 import { publishModels } from '../build/models.ts'
 
 const FRONT_MATTER = `/* ---
-public_page: true
+public_page: public
 title_de: Würfel
 title_en: Cube
 description_de: Ein Würfel
@@ -48,11 +48,17 @@ test('publishes a public model with size, parameters and files', async () => {
   assert.deepEqual(await readdir(join(siteFolder, 'images')), ['cube.png'])
 })
 
-test('keeps drafts away from the website, even broken ones', async () => {
-  await saveModel('draft.scad', CUBE.replace('true', 'false'))
+test('keeps private models away from the website, even broken ones', async () => {
+  await saveModel('hidden.scad', CUBE.replace('public_page: public', 'public_page: private'))
   await saveModel('sketch.scad', 'cube(')
   assert.deepEqual(await publish(), [])
   assert.deepEqual(await readdir(join(siteFolder, 'models')), [])
+})
+
+test('publishes drafts, but marks them', async () => {
+  await saveModel('cube.scad', CUBE.replace('public_page: public', 'public_page: draft'))
+  const [model] = await publish()
+  assert.equal(model?.status, 'draft')
 })
 
 const rejected: [string, string, RegExp][] = [
@@ -62,7 +68,9 @@ const rejected: [string, string, RegExp][] = [
   ['a parameter without German text', CUBE.replace(/\/\/ de: K.*\n/, ''), /de: ….*edge/],
   ['a group without German text', CUBE.replace(/\/\/ de: W.*\n/, ''), /de: ….*\[Cube\]/],
   ['a second file', `${FRONT_MATTER}use <lib.scad>\ncube(1);`, /single file/],
-  ['text, which has no font in the browser', `${FRONT_MATTER}text("Hi");`, /fonts/],
+  ['text without a font', `${FRONT_MATTER}text("Hi");`, /Liberation/],
+  ['text with another font', `${FRONT_MATTER}text("Hi", font = "Arial:style=Bold");`, /Liberation/],
+  ['text that is not bold', `${FRONT_MATTER}text("Hi", font = "Liberation Sans");`, /Liberation/],
 ]
 for (const [reason, source, message] of rejected) {
   test(`rejects a public model with ${reason}`, async () => {
@@ -75,4 +83,12 @@ test('reports the problems of all models at once', async () => {
   await saveModel('first.scad', `${FRONT_MATTER}cube(`)
   await saveModel('Second.scad', CUBE)
   await assert.rejects(publish(), /Second\.scad[\s\S]*first\.scad/)
+})
+
+test('renders text with a font that the website brings along', async () => {
+  const text =
+    '// text() without a font only in this comment\nlinear_extrude(1) text("Hi", font = str("Liberation ", "Serif", ":style=Bold"));'
+  await saveModel('text.scad', `${FRONT_MATTER}${text}`)
+  const [model] = await publish()
+  assert.ok(model?.size.every((length) => length > 0))
 })

@@ -12,6 +12,11 @@ export const texts = {
   },
   toLight: { de: 'hell', en: 'light' },
   toDark: { de: 'dunkel', en: 'dark' },
+  draft: { de: 'Entwurf', en: 'Draft' },
+  draftText: {
+    de: 'Dieses Modell ist noch im Entstehen. Form und Regler können sich ändern, und es ist vielleicht noch nicht gedruckt worden.',
+    en: 'This model is still in progress. Its shape and sliders may change, and it may not have been printed yet.',
+  },
   toTop: { de: 'Nach oben', en: 'Back to top' },
   switchTheme: { de: 'Farbschema wechseln', en: 'Switch colour theme' },
   search: { de: 'Modelle suchen', en: 'Search models' },

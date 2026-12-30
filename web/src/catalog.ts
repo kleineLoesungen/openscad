@@ -43,8 +43,12 @@ export interface ModelLink {
   logo?: string
 }
 
+/** `draft` is on the website, but marked as unfinished. */
+export type ModelStatus = 'draft' | 'public'
+
 export interface Model {
   id: string
+  status: ModelStatus
   title: Translated
   description: Translated
   print: PrintSettings

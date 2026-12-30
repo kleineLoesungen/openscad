@@ -1,4 +1,5 @@
 import { createOpenSCAD } from 'openscad-wasm-prebuilt'
+import type { Fonts } from './fonts.ts'
 
 /** OpenSCAD stopped; the message is meant for the person using the model. */
 export class OpenScadError extends Error {}
@@ -15,23 +16,23 @@ const FONT_SETTINGS = `<?xml version="1.0"?>
 /**
  * Runs OpenSCAD once and returns the exported file.
  * Every run needs a fresh instance, because OpenSCAD keeps state between runs.
- * @param font TTF file for text(), which draws nothing without it
+ * @param fonts for text(), which draws nothing without them
  * @throws OpenScadError if the model has errors or is empty
  */
 export async function runOpenScad(
   source: string,
   args: string[],
-  font?: Uint8Array,
+  fonts?: Fonts,
 ): Promise<Uint8Array> {
   const log: string[] = []
   const write = (line: string) => log.push(line)
   const openScad = await createOpenSCAD({ print: write, printErr: write })
   const instance = openScad.getInstance()
   instance.FS.writeFile(INPUT_FILE, source)
-  if (font) {
+  if (fonts) {
     instance.FS.mkdir(FONT_FOLDER)
     instance.FS.writeFile(`${FONT_FOLDER}/fonts.conf`, FONT_SETTINGS)
-    instance.FS.writeFile(`${FONT_FOLDER}/font.ttf`, font)
+    for (const [name, font] of fonts) instance.FS.writeFile(`${FONT_FOLDER}/${name}`, font)
   }
 
   let exitCode: number
@@ -46,7 +47,7 @@ export async function runOpenScad(
   return instance.FS.readFile(OUTPUT_FILE, { encoding: 'binary' })
 }
 
-export const renderStl = (source: string, definitions: string[] = [], font?: Uint8Array) =>
+export const renderStl = (source: string, definitions: string[] = [], fonts?: Fonts) =>
   runOpenScad(
     source,
     [
@@ -54,7 +55,7 @@ export const renderStl = (source: string, definitions: string[] = [], font?: Uin
       '--backend=manifold',
       ...definitions.flatMap((definition) => ['-D', definition]),
     ],
-    font,
+    fonts,
   )
 
 /**

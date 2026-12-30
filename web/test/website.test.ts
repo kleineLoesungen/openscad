@@ -21,6 +21,7 @@ import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
 const model = (id: string, title: string, tags: string[]): Model => ({
   id,
+  status: 'public',
   title: { de: title, en: id },
   description: { de: '', en: '' },
   print: { supports: 'none', infillPercent: 15, perimeters: 3 },
@@ -156,8 +157,8 @@ test('replaces wrong values in a shared link', () => {
 test('names downloads after the changed values', () => {
   const values = initialValues(parameters)
   assert.equal(createFileName('star', parameters, values), 'star')
-  const changed = { ...values, count: 8, size: [1, 2], label: '../a' }
-  assert.equal(createFileName('star', parameters, changed), 'star-count-8-size-1-2-label-..-a')
+  const changed = { ...values, count: 8, size: [1, 2], label: '../Ü' }
+  assert.equal(createFileName('star', parameters, changed), 'star-count-8-size-1-2-label-..-Ü')
 })
 
 test('keeps numbers in their range and replaces empty input', () => {

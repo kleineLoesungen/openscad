@@ -233,6 +233,24 @@ footer {
   color: var(--ink-soft);
 }
 
+/* Like a stamp on a drawing that is not released yet */
+.draft-stamp {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid var(--accent);
+  background: var(--sheet);
+  color: var(--accent);
+  font-weight: 700;
+}
+.draft-notice {
+  max-width: 65ch;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed var(--accent);
+}
+
 /* Measurement with arrow line, as on a drawing */
 .dimension {
   position: absolute;

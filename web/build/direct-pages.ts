@@ -19,10 +19,10 @@ interface DirectPage {
 export async function createDirectPages(catalog: Catalog, siteFolder: string): Promise<void> {
   const html = await readFile(join(siteFolder, 'index.html'), 'utf8')
   const pages: DirectPage[] = [
-    ...catalog.models.map(({ id, title, description }) => ({
+    ...catalog.models.map(({ id, status, title, description }) => ({
       section: 'models' as const,
       id,
-      title: title.en,
+      title: status === 'draft' ? `${title.en} (draft)` : title.en,
       description: description.en,
       image: `images/${id}.png`,
     })),
