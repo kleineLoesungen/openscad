@@ -1,9 +1,9 @@
 /* ---
 public_page: draft
-title_de: Bilderrahmen mit eigenem Text
-title_en: Photo frame with your own text
-description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben eingeschoben. Der Text füllt die Breite und hält ohne Kleber.
-description_en: Frame with a foot at the back, the photo slides in from the top. The text fills the width and holds without glue.
+title_de: Bilderrahmen mit oder ohne Text
+title_en: Photo frame with or without text
+description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben eingeschoben. Ein eigener Text füllt auf Wunsch die Breite und hält ohne Kleber.
+description_en: Frame with a foot at the back, the photo slides in from the top. If you like, your own text fills the width and holds without glue.
 print_supports: none
 print_infill: 15
 print_perimeters: 3
@@ -32,9 +32,12 @@ photo_height = 107; // [50:1:200]
 
 // de: Text
 /* [Text] */
+// de: Mit Text
+// With text
+show_label = true;
 // de: Text unter dem Foto, am besten in Großbuchstaben
 // Text below the photo, capital letters look best
-label = "LOVE"; // 12
+label = "MAMA"; // 12
 // de: Schriftart
 // Font
 font_style = "Sans"; // [Sans, Serif, Mono]
@@ -45,7 +48,7 @@ $fn = 64;
 HALF_THICKNESS = 5;
 RIM = 9;               // material around the photo
 CORNER_RADIUS = 14;
-WINDOW_RADIUS = 5;     // only at the top, the letters need the corners at the bottom
+WINDOW_RADIUS = 5;     // with text only at the top, the letters need the corners at the bottom
 PHOTO_OVERLAP = 3;     // how far the frame covers the photo
 PHOTO_CLEARANCE = 0.5; // per side
 PHOTO_GAP = 1;         // room for the photo, instant photos are about 0.5 mm thick
@@ -97,15 +100,16 @@ DEFAULT_LETTER_WIDTH = 0.6; // all letters of the font Mono
 CAPITAL_HEIGHT = 0.72;      // text() measures capital letters, the widths belong to the font size
 
 // The text fills the window, but covers at most a quarter of its height
+word = show_label ? label : "";
 label_space = window.x - 1;
-letter_height = min(window.y / 4, label_space * CAPITAL_HEIGHT / max(1, label_width(len(label))));
+letter_height = min(window.y / 4, label_space * CAPITAL_HEIGHT / max(1, label_width(len(word))));
 font_size = letter_height / CAPITAL_HEIGHT;
 // Short words get more space between their letters
 letter_gap = min(
     letter_height * 0.6,
-    (label_space - label_width(len(label)) * font_size) / max(1, len(label) - 1)
+    (label_space - label_width(len(word)) * font_size) / max(1, len(word) - 1)
 );
-label_start = -(label_width(len(label)) * font_size + (len(label) - 1) * letter_gap) / 2;
+label_start = -(label_width(len(word)) * font_size + (len(word) - 1) * letter_gap) / 2;
 
 assert(letter_height >= MIN_LETTER_HEIGHT, "label is too long for this photo_width");
 
@@ -149,7 +153,7 @@ module front_half_letter_pockets() {
     translate([0, window_bottom, -1])
         linear_extrude(LETTER_THICKNESS + TAB_CLEARANCE + 1)
             offset(delta = TAB_CLEARANCE)
-                letter_places() letter_sketch(label[$letter]);
+                letter_places() letter_sketch(word[$letter]);
 }
 
 // --- Back half: z = 0 is the side that touches the front half ---
@@ -196,19 +200,19 @@ module foot_sketch() {
 // --- Letters ---
 module letters() {
     letter_places() {
-        linear_extrude(LETTER_THICKNESS) letter_sketch(label[$letter]);
-        if (is_one_of(label[$letter], DOTTED_LETTERS))
-            linear_extrude(LETTER_BACK) letter_back_sketch(label[$letter]);
+        linear_extrude(LETTER_THICKNESS) letter_sketch(word[$letter]);
+        if (is_one_of(word[$letter], DOTTED_LETTERS))
+            linear_extrude(LETTER_BACK) letter_back_sketch(word[$letter]);
     }
 }
 
 // Places its children at every letter and tells them its number in $letter
 module letter_places() {
-    if (len(label) > 0)
-        for ($letter = [0 : len(label) - 1])
-            if (label[$letter] != " ") {
+    if (len(word) > 0)
+        for ($letter = [0 : len(word) - 1])
+            if (word[$letter] != " ") {
                 before = label_width($letter) * font_size + $letter * letter_gap;
-                translate([label_start + before + letter_width(label[$letter]) * font_size / 2, 0, 0])
+                translate([label_start + before + letter_width(word[$letter]) * font_size / 2, 0, 0])
                     children();
             }
 }
@@ -247,8 +251,8 @@ function letter_width(character) =
     let (widths = [for (group = LETTER_WIDTHS) if (is_one_of(character, group[1])) group[0]])
     (len(widths) > 0 ? widths[0] : DEFAULT_LETTER_WIDTH) + LETTER_DISTANCE;
 
-// Width of the first letters of the label
-function label_width(count) = count <= 0 ? 0 : label_width(count - 1) + letter_width(label[count - 1]);
+// Width of the first letters of the word
+function label_width(count) = count <= 0 ? 0 : label_width(count - 1) + letter_width(word[count - 1]);
 
 // --- Pins: lie on a flat side ---
 module pins() {
@@ -270,9 +274,9 @@ module frame_sketch() {
 module window_sketch() {
     translate([0, window_bottom])
         hull() {
-            translate([-window.x / 2, 0]) square([window.x, 1]);
-            for (side = [-1, 1])
-                translate([side * (window.x / 2 - WINDOW_RADIUS), window.y - WINDOW_RADIUS])
+            if (show_label) translate([-window.x / 2, 0]) square([window.x, 1]);
+            for (side = [-1, 1], y = [WINDOW_RADIUS, window.y - WINDOW_RADIUS])
+                translate([side * (window.x / 2 - WINDOW_RADIUS), y])
                     circle(r = WINDOW_RADIUS);
         }
 }
