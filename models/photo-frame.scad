@@ -1,5 +1,5 @@
 /* ---
-public_page: draft
+public_page: public
 title_de: Bilderrahmen mit oder ohne Text
 title_en: Photo frame with or without text
 description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben eingeschoben. Ein eigener Text füllt auf Wunsch die Breite und hält ohne Kleber.
