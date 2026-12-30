@@ -70,7 +70,7 @@ export const createFileName = (
 ): string =>
   [id, ...changedValues(parameters, values).flat()]
     .join('-')
-    .replace(/[^\w.-]+/g, '-')
+    .replace(/[^\p{L}\p{N}_.-]+/gu, '-')
     .slice(0, MAX_FILE_NAME_LENGTH)
 
 const changedValues = (parameters: Parameter[], values: ParameterValues): [string, string][] =>

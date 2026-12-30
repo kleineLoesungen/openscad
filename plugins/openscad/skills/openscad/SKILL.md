@@ -129,7 +129,7 @@ Gilt, wenn das Projekt einen Ordner `models/` mit einer `README.md` hat, die Bed
 - **Druckwerte:** Stützen (`none`, `bed`, `everywhere`), Füllung in Prozent und Anzahl der Perimeter passend zum Modell vorschlagen und begründen. Der Nutzer bestätigt sie.
 - **Regler zweisprachig:** Eine Zeile über dem englischen Kommentar steht die deutsche Beschriftung, `// de: Dicke (mm)`. Für Gruppen steht sie über `/* [Group] */`.
 - **Plattformen:** `makerworld`, `printables` und `thingiverse` sind Links zum selben Modell dort, `other_links` ist für alle weiteren. Nur eintragen, was der Nutzer nennt, nie raten. Leer lassen ist in Ordnung.
-- **Bedingungen früh beachten:** Soll das Modell auf die Website, von Anfang an ohne `text()`, `use`, `include` und `import` planen und lange Berechnungen vermeiden. Braucht es etwas davon, den Konflikt nennen und fragen, was wichtiger ist.
+- **Bedingungen früh beachten:** Soll das Modell auf die Website, von Anfang an ohne `use`, `include` und `import` planen und lange Berechnungen vermeiden. `text()` nur mit `font = "Liberation Sans:style=Bold"` (auch `Serif` oder `Mono`), denn diese Schriften gibt es überall. Braucht es etwas davon, den Konflikt nennen und fragen, was wichtiger ist.
 - **Prüfen:** Vor dem Abschluss den Build der Website ausführen, wenn das Projekt einen hat, und gemeldete Probleme beheben.
 
 ## Druckregeln

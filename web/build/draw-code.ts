@@ -1,13 +1,8 @@
-import { readFile } from 'node:fs/promises'
-import { fileURLToPath } from 'node:url'
 import { parseStl } from '../src/models/mesh.ts'
 import { OpenScadError, renderStl } from '../src/openscad.ts'
+import { FONTS } from './fonts.ts'
 import { FileError } from './front-matter.ts'
 import { drawPreview } from './preview-image.ts'
-
-const FONT = await readFile(
-  fileURLToPath(import.meta.resolve('dejavu-fonts-ttf/ttf/DejaVuSans.ttf')),
-)
 
 /** `%` at the start of a line: parts for the preview only, which the picture should show, too. */
 const PREVIEW_ONLY = /^(\s*)%/gm
@@ -19,7 +14,7 @@ const PREVIEW_ONLY = /^(\s*)%/gm
 export async function drawCode(code: string): Promise<Buffer> {
   const source = `$fn = 64;\n${code.replace(PREVIEW_ONLY, '$1')}`
   try {
-    return drawPreview(parseStl(await renderStl(source, [], FONT)))
+    return drawPreview(parseStl(await renderStl(source, [], FONTS)))
   } catch (error) {
     if (!(error instanceof OpenScadError)) throw error
     return drawFlatCode(source)
@@ -30,7 +25,7 @@ export async function drawCode(code: string): Promise<Buffer> {
 async function drawFlatCode(source: string): Promise<Buffer> {
   try {
     const extruded = `linear_extrude(2) shape();\nmodule shape() {\n${source}\n}`
-    return drawPreview(parseStl(await renderStl(extruded, [], FONT)))
+    return drawPreview(parseStl(await renderStl(extruded, [], FONTS)))
   } catch (error) {
     if (!(error instanceof OpenScadError)) throw error
     throw new FileError(`shows nothing; modules need a line "// Example: …" (${error.message})`)

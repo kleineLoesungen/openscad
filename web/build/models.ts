@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import type { Model, ModelLink, Parameter } from '../src/catalog.ts'
 import { measureSize, parseStl } from '../src/models/mesh.ts'
 import { renderStl, runOpenScad } from '../src/openscad.ts'
+import { checkFonts, FONTS } from './fonts.ts'
 import { FileError, KEBAB_CASE, readModelFrontMatter, type SharedLink } from './front-matter.ts'
 import { type ExportedParameter, translateParameters } from './parameter-texts.ts'
 import { drawPreview } from './preview-image.ts'
@@ -45,15 +46,13 @@ function addLogo({ platform, name, url }: SharedLink, siteFolder: string): Model
 function checkFile(id: string, source: string): void {
   if (!KEBAB_CASE.test(id)) throw new FileError('file name must be like wall-mount.scad')
   const otherFile = source.match(/^\s*(use|include)\s*<.*?>|\b(import|surface)\s*\(/m)?.[0]
-  if (/\btext\s*\(/.test(source)) {
-    throw new FileError('text() has no fonts in the browser, so public models cannot use it')
-  }
   if (otherFile) throw new FileError(`public models must be a single file, found "${otherFile}"`)
+  checkFonts(source)
 }
 
 async function renderInTime(source: string): Promise<Uint8Array> {
   const start = performance.now()
-  const stl = await renderStl(source)
+  const stl = await renderStl(source, [], FONTS)
   const seconds = (performance.now() - start) / 1000
   if (seconds > MAX_RENDER_SECONDS) {
     throw new FileError(
@@ -65,6 +64,7 @@ async function renderInTime(source: string): Promise<Uint8Array> {
 
 async function readParameters(source: string): Promise<Parameter[]> {
   const json = await runOpenScad(source, ['--export-format=param'])
-  const exported: { parameters: ExportedParameter[] } = JSON.parse(new TextDecoder().decode(json))
-  return translateParameters(source, exported.parameters)
+  // OpenSCAD leaves the list out if a model has no parameters
+  const exported: { parameters?: ExportedParameter[] } = JSON.parse(new TextDecoder().decode(json))
+  return translateParameters(source, exported.parameters ?? [])
 }

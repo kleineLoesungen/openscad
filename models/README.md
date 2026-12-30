@@ -72,7 +72,7 @@ Die Pipeline prüft sie bei jedem Pull Request. Ist eine verletzt, wird nichts v
 | `public_page`, Titel, Beschreibung, Druckwerte und Tags ausgefüllt | die Seite ist zweisprachig |
 | Links beginnen mit `https://`, die drei Plattformen passen zu ihrer Zeile | schützt vor vertauschten Zeilen |
 | Eine einzige Datei: kein `use`, `include`, `import`, `surface` | die Seite lädt nur diese Datei |
-| Kein `text()` | im Browser fehlen die Schriften |
+| `text()` nur mit `font = "Liberation Sans:style=Bold"`, auch `Serif` oder `Mono` | diese Schriften bringen OpenSCAD und die Website mit, andere würden unbemerkt ersetzt |
 | Jeder Regler hat einen englischen Kommentar und darüber `// de: …`, oder er steht unter `[Hidden]` | die Kommentare sind die Beschriftung |
 | Lässt sich mit den Startwerten berechnen, in höchstens 15 Sekunden | Smartphones sind deutlich langsamer |
 

@@ -62,7 +62,9 @@ const rejected: [string, string, RegExp][] = [
   ['a parameter without German text', CUBE.replace(/\/\/ de: K.*\n/, ''), /de: ….*edge/],
   ['a group without German text', CUBE.replace(/\/\/ de: W.*\n/, ''), /de: ….*\[Cube\]/],
   ['a second file', `${FRONT_MATTER}use <lib.scad>\ncube(1);`, /single file/],
-  ['text, which has no font in the browser', `${FRONT_MATTER}text("Hi");`, /fonts/],
+  ['text without a font', `${FRONT_MATTER}text("Hi");`, /Liberation/],
+  ['text with another font', `${FRONT_MATTER}text("Hi", font = "Arial:style=Bold");`, /Liberation/],
+  ['text that is not bold', `${FRONT_MATTER}text("Hi", font = "Liberation Sans");`, /Liberation/],
 ]
 for (const [reason, source, message] of rejected) {
   test(`rejects a public model with ${reason}`, async () => {
@@ -75,4 +77,11 @@ test('reports the problems of all models at once', async () => {
   await saveModel('first.scad', `${FRONT_MATTER}cube(`)
   await saveModel('Second.scad', CUBE)
   await assert.rejects(publish(), /Second\.scad[\s\S]*first\.scad/)
+})
+
+test('renders text with a font that the website brings along', async () => {
+  const text = 'linear_extrude(1) text("Hi", font = str("Liberation ", "Serif", ":style=Bold"));'
+  await saveModel('text.scad', `${FRONT_MATTER}${text}`)
+  const [model] = await publish()
+  assert.ok(model?.size.every((length) => length > 0))
 })
