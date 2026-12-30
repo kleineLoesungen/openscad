@@ -13,12 +13,12 @@ import { publishFiles } from './publish-files.ts'
 /** Phones are several times slower than the build, so slower models are not usable there. */
 const MAX_RENDER_SECONDS = 15
 
-/** Checks all models and writes the public ones with their preview images to the website. */
+/** Checks drafts and public models and writes them with their preview images to the website. */
 export async function publishModels(modelFolder: string, siteFolder: string): Promise<Model[]> {
   await mkdir(join(siteFolder, 'models'), { recursive: true })
   return publishFiles(modelFolder, async (id, source) => {
     const frontMatter = readModelFrontMatter(source)
-    console.log(`${frontMatter ? 'public' : 'draft '}  ${id}`)
+    console.log(`${(frontMatter?.status ?? 'private').padEnd(7)}  ${id}`)
     if (!frontMatter) return undefined
 
     checkFile(id, source)

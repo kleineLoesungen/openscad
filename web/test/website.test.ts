@@ -21,6 +21,7 @@ import { findErrorMessage, renderStl } from '../src/openscad.ts'
 
 const model = (id: string, title: string, tags: string[]): Model => ({
   id,
+  status: 'public',
   title: { de: title, en: id },
   description: { de: '', en: '' },
   print: { supports: 'none', infillPercent: 15, perimeters: 3 },

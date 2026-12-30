@@ -1,5 +1,5 @@
 /* ---
-public_page: true
+public_page: public
 title_de: Halterung für ein Schwebebrett in einer Wandnische
 title_en: Mount for a floating shelf in a wall niche
 description_de: Leiste für die Wand. Das Brett hat eine Nut und wird auf die Leiste geschoben.

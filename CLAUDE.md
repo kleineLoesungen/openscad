@@ -12,7 +12,7 @@ OpenSCAD-Skill, Editor-Vorlagen, Cheatsheet und eine Website mit eigenen 3D-Druc
 
 ## Besonderheiten
 
-- **Modelle:** Für Dateien in `models/` gilt zusätzlich `models/README.md`. Neue Modelle sind Entwürfe. `public_page: true` nur setzen, wenn der Nutzer es ausdrücklich möchte.
+- **Modelle:** Für Dateien in `models/` gilt zusätzlich `models/README.md`. Neue Modelle sind `public_page: private`. `draft` oder `public` nur setzen, wenn der Nutzer es ausdrücklich möchte.
 - **Vorlagen** in `templates/` sind die einzige Quelle für Website und OpenSCAD-Editor. Der Build erzeugt daraus die JSON-Dateien für den Editor. Regeln in `templates/README.md`. Beim Schreiben von Modellen in diesem Repo passende Vorlagen übernehmen statt neu erfinden.
 - **Cheatsheet:** Jede Datei in `cheatsheet/` ist ein Eintrag, Regeln in `cheatsheet/README.md`. Texte kurz halten, `docs` verweist immer auf das Original-Handbuch.
 - **Dateinamen** in `models/`, `templates/` und `cheatsheet/` sind Teil öffentlicher Direktlinks. Nicht umbenennen, ohne nachzufragen.

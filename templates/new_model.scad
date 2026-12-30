@@ -5,7 +5,7 @@ tags: file
 --- */
 
 /* ---
-public_page: false
+public_page: private // private, draft, public
 title_de:
 title_en:
 description_de:

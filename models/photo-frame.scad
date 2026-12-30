@@ -1,9 +1,9 @@
 /* ---
-public_page: false
+public_page: private
 title_de: Bilderrahmen mit eigenem Text
 title_en: Photo frame with your own text
-description_de: Zwei Hälften mit angedrucktem Fuß, das Foto wird von oben eingeschoben. Die Buchstaben halten ohne Kleber.
-description_en: Two halves with the foot printed on, the photo slides in from the top. The letters hold without glue.
+description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben eingeschoben. Der Text füllt die Breite und hält ohne Kleber.
+description_en: Frame with a foot at the back, the photo slides in from the top. The text fills the width and holds without glue.
 print_supports: none
 print_infill: 15
 print_perimeters: 3
@@ -16,8 +16,8 @@ thingiverse:
 other_links:
 --- */
 
-// Standing photo frame made of two halves, four pins and plug-in letters.
-// Print as arranged, all parts lie flat, no supports needed.
+// Leaning photo frame made of two halves, four pins and plug-in letters.
+// Print as arranged, no supports needed. The front half lies on its visible side.
 // Assembly: put the letters into the back of the front half, press the pins in, press both halves together.
 // For a look at the finished frame, replace the last line with: photo_frame_assembled();
 
@@ -43,23 +43,24 @@ font_style = "Sans"; // [Sans, Serif, Mono]
 $fn = 64;
 
 HALF_THICKNESS = 5;
-RIM = 7;               // material beside and above the photo
+RIM = 9;               // material around the photo
+CORNER_RADIUS = 14;
+WINDOW_RADIUS = 5;     // only at the top, the letters need the corners at the bottom
 PHOTO_OVERLAP = 3;     // how far the frame covers the photo
 PHOTO_CLEARANCE = 0.5; // per side
 PHOTO_GAP = 1;         // room for the photo, instant photos are about 0.5 mm thick
 
-FOOT_HEIGHT = 8;
-FOOT_OVERHANG = 10;    // beside the frame
-FOOT_ROUNDING = 3;
+LEAN_ANGLE = 12;
+FOOT_THICKNESS = 4;
 
 // These fonts come with OpenSCAD, so the text looks the same everywhere
 label_font = str("Liberation ", font_style, ":style=Bold");
 LETTER_THICKNESS = 3;
 LETTER_SINK = 0.4;     // connects round letters like O with their base
 LETTER_BACK = 1;       // layer that connects loose dots with their letter
+DOTTED_LETTERS = str("ÄÖÜäöüij!?:;", font_style == "Mono" ? "0" : ""); // Mono has a dot in the zero
 MIN_LETTER_HEIGHT = 6;
-MAX_LETTER_FILL = 0.7; // a wide W must not touch its neighbor
-DOTTED_LETTERS = "ÄÖÜäöüij!?:;";
+LETTER_DISTANCE = 0.04; // additional space, so that even W and W do not touch
 BASE_HEIGHT = 1.5;     // bar below each letter, hidden in the frame
 TAB_LENGTH = 5;        // holds the letter in the front half, measured from the window
 TAB_CLEARANCE = 0.2;   // per side
@@ -71,47 +72,67 @@ PIN_PRESS_FIT = 0.2;   // corners of the hexagonal pin get squeezed into the rou
 PART_DISTANCE = 3;     // on the print bed
 
 window = [photo_width - 2 * PHOTO_OVERLAP, photo_height - 2 * PHOTO_OVERLAP];
-window_bottom = FOOT_HEIGHT + PHOTO_OVERLAP;
+window_bottom = RIM + PHOTO_CLEARANCE + PHOTO_OVERLAP;
 frame_width = photo_width + 2 * (PHOTO_CLEARANCE + RIM);
-frame_height = FOOT_HEIGHT + photo_height + RIM;
-foot_width = frame_width + 2 * FOOT_OVERHANG;
-foot_depth = max(30, frame_height * 0.3);
+frame_height = photo_height + 2 * (PHOTO_CLEARANCE + RIM);
+foot_length = max(35, frame_height * 0.35);
 
-// Portrait frames lie side by side, the back half turned around so that the feet fit past each other.
-// Landscape frames lie one above the other. Photos of 100 x 150 mm fit on a bed of 256 mm both ways.
-is_portrait = frame_height > frame_width;
-back_half_position = is_portrait
-    ? [frame_width + PART_DISTANCE, frame_height + FOOT_HEIGHT + PART_DISTANCE]
-    : [0, frame_height + PART_DISTANCE];
+// Width of each letter as part of the font size, taken from the font files.
+// OpenSCAD can measure text only in newer versions.
+LETTER_WIDTHS =
+    font_style == "Sans" ? [
+        [0.28, "I., ijl"], [0.33, "!:;-ft"], [0.39, "r"], [0.5, "z"],
+        [0.56, "J0123456789aceksvxyä"], [0.61, "FLTZß?bdghnopquöü♥"],
+        [0.67, "EPSVXY"], [0.72, "ABCDHKNRUÄÜ&"], [0.78, "GOQÖw"], [0.83, "M"],
+        [0.89, "m"], [0.94, "W"]
+    ] :
+    font_style == "Serif" ? [
+        [0.28, "., il"], [0.33, "!:;-fjt"], [0.39, "Is"], [0.44, "cerz"],
+        [0.5, "J0123456789?agovxyäö"], [0.56, "Sßbdhknpquü"], [0.61, "FP♥"],
+        [0.67, "BELTZ"], [0.72, "ACDNRUVXYÄÜw"], [0.78, "GHKOQÖ"], [0.83, "&m"],
+        [0.94, "M"], [1, "W"]
+    ] :
+    [];
+DEFAULT_LETTER_WIDTH = 0.6; // all letters of the font Mono
+CAPITAL_HEIGHT = 0.72;      // text() measures capital letters, the widths belong to the font size
 
-// Letters spread over the whole window, long words get smaller letters
-letter_space = window.x / max(1, len(label));
-letter_height = min(window.x * 0.17, window.y * 0.2, letter_space * MAX_LETTER_FILL);
-letter_pitch = min(letter_space, letter_height * 2);
+// The text fills the window, but covers at most a quarter of its height
+label_space = window.x - 1;
+letter_height = min(window.y / 4, label_space * CAPITAL_HEIGHT / max(1, label_width(len(label))));
+font_size = letter_height / CAPITAL_HEIGHT;
+// Short words get more space between their letters
+letter_gap = min(
+    letter_height * 0.6,
+    (label_space - label_width(len(label)) * font_size) / max(1, len(label) - 1)
+);
+label_start = -(label_width(len(label)) * font_size + (len(label) - 1) * letter_gap) / 2;
 
 assert(letter_height >= MIN_LETTER_HEIGHT, "label is too long for this photo_width");
 
 // --- Overview: everything on the print bed, small parts inside the windows ---
+// Photos of 100 x 150 mm fit on a bed of 256 mm both ways
 module photo_frame() {
-    front_half();
-    translate([0, window_bottom + window.y / 2, 0]) letters();
-    translate(back_half_position)
-        rotate(is_portrait ? 180 : 0) {
-            back_half();
-            translate([0, window_bottom + window.y / 2, 0]) pins();
-        }
+    is_portrait = frame_height > frame_width;
+    translate([0, 0, HALF_THICKNESS])
+        rotate([0, 180, 0]) front_half();
+    translate([0, frame_height / 2, 0]) letters();
+    translate(is_portrait ? [frame_width + PART_DISTANCE, 0] : [0, frame_height + PART_DISTANCE]) {
+        back_half();
+        translate([0, frame_height / 2, 0]) pins();
+    }
 }
 
 // The finished frame on a table, only to look at
 module photo_frame_assembled() {
-    rotate([90, 0, 0]) {
-        color("white") front_half();
-        translate([0, window_bottom, 0]) color("crimson") letters();
-    }
-    rotate([90, 0, 180]) color("gainsboro") back_half();
+    rotate([90 - LEAN_ANGLE, 0, 0])
+        translate([0, 0, -HALF_THICKNESS]) {
+            color("white") front_half();
+            translate([0, window_bottom, 0]) color("crimson") letters();
+            rotate([0, 180, 0]) color("gainsboro") back_half();
+        }
 }
 
-// --- Front half: lies on the side that touches the back half ---
+// --- Front half: z = 0 is the side that touches the back half ---
 module front_half() {
     difference() {
         linear_extrude(HALF_THICKNESS) frame_sketch();
@@ -119,11 +140,7 @@ module front_half() {
             linear_extrude(HALF_THICKNESS + 2) window_sketch();
         front_half_letter_pockets();
         pin_holes();
-    }
-    difference() {
-        foot_half();
-        front_half_letter_pockets();
-        pin_holes();
+        rotate([0, 180, 0]) table();
     }
 }
 
@@ -135,29 +152,44 @@ module front_half_letter_pockets() {
                 letter_places() letter_sketch(label[$letter]);
 }
 
-// --- Back half: lies on the side that touches the front half ---
+// --- Back half: z = 0 is the side that touches the front half ---
 module back_half() {
     difference() {
-        union() {
-            linear_extrude(HALF_THICKNESS) frame_sketch();
-            foot_half();
-        }
+        linear_extrude(HALF_THICKNESS) frame_sketch();
         back_half_photo_pocket();
         pin_holes();
+        table();
     }
+    back_half_foot();
 }
 
 // Open at the top. The 45 degree slope holds the photo and needs no supports.
 module back_half_photo_pocket() {
-    bottom = FOOT_HEIGHT - PHOTO_CLEARANCE;
     size = [photo_width + 2 * PHOTO_CLEARANCE, 2 * frame_height];
     slope = PHOTO_OVERLAP + PHOTO_CLEARANCE;
     opening = size - 2 * [slope, slope];
-    translate([0, bottom + size.y / 2, 0]) {
+    translate([0, RIM + size.y / 2, 0]) {
         translate([0, 0, -1]) linear_extrude(PHOTO_GAP + 1.01) square(size, center = true);
         translate([0, 0, PHOTO_GAP]) tapered_block(size, opening, slope);
-        // Continues to the end of the foot
-        translate([0, 0, PHOTO_GAP + slope - 0.01]) linear_extrude(foot_depth) square(opening, center = true);
+        translate([0, 0, PHOTO_GAP + slope - 0.01]) linear_extrude(HALF_THICKNESS) square(opening, center = true);
+    }
+}
+
+// Lies on the table, its front part is inside the half
+module back_half_foot() {
+    intersection() {
+        on_table() translate([0, 0, -FOOT_THICKNESS]) linear_extrude(FOOT_THICKNESS) foot_sketch();
+        translate([-frame_width, -frame_width, 0]) cube([2 * frame_width, 4 * frame_width, 2 * foot_length]);
+    }
+}
+
+module foot_sketch() {
+    width = frame_width - 2 * CORNER_RADIUS;
+    radius = 12;
+    hull() {
+        translate([-width / 2, 0]) square([width, 1]);
+        for (side = [-1, 1])
+            translate([side * (width / 2 - radius), foot_length - radius]) circle(r = radius);
     }
 }
 
@@ -165,7 +197,7 @@ module back_half_photo_pocket() {
 module letters() {
     letter_places() {
         linear_extrude(LETTER_THICKNESS) letter_sketch(label[$letter]);
-        if (len(search(label[$letter], DOTTED_LETTERS)) > 0)
+        if (is_one_of(label[$letter], DOTTED_LETTERS))
             linear_extrude(LETTER_BACK) letter_back_sketch(label[$letter]);
     }
 }
@@ -174,14 +206,16 @@ module letters() {
 module letter_places() {
     if (len(label) > 0)
         for ($letter = [0 : len(label) - 1])
-            if (label[$letter] != " ")
-                translate([($letter - (len(label) - 1) / 2) * letter_pitch, 0, 0])
+            if (label[$letter] != " ") {
+                before = label_width($letter) * font_size + $letter * letter_gap;
+                translate([label_start + before + letter_width(label[$letter]) * font_size / 2, 0, 0])
                     children();
+            }
 }
 
 module letter_sketch(character) {
     letter_character_sketch(character);
-    letter_base_sketch();
+    letter_base_sketch(letter_width(character) * font_size * 0.75);
 }
 
 module letter_character_sketch(character) {
@@ -192,20 +226,29 @@ module letter_character_sketch(character) {
 // Fills narrow gaps, so that dots hold on to their letter
 module letter_back_sketch(character) {
     gap = letter_height * 0.12;
-    offset(delta = -gap) offset(delta = gap) letter_character_sketch(character);
+    if (is_one_of(character, ":;")) hull() letter_character_sketch(character);
+    else offset(delta = -gap) offset(delta = gap) letter_character_sketch(character);
 }
 
 // A bar that every letter stands on and a tab that gets wider, so it cannot be pulled out
-module letter_base_sketch() {
-    width = letter_height * 0.9;
-    neck = letter_height * 0.3;
-    end = letter_height * 0.5;
+module letter_base_sketch(width) {
+    neck = min(6, width * 0.45);
+    end = min(10, width * 0.8);
     translate([-width / 2, -BASE_HEIGHT]) square([width, BASE_HEIGHT]);
     polygon([
         [-neck / 2, -BASE_HEIGHT / 2], [-neck / 2, -BASE_HEIGHT], [-end / 2, -TAB_LENGTH],
         [end / 2, -TAB_LENGTH], [neck / 2, -BASE_HEIGHT], [neck / 2, -BASE_HEIGHT / 2]
     ]);
 }
+
+function is_one_of(character, characters) = len(search(character, characters)) > 0;
+
+function letter_width(character) =
+    let (widths = [for (group = LETTER_WIDTHS) if (is_one_of(character, group[1])) group[0]])
+    (len(widths) > 0 ? widths[0] : DEFAULT_LETTER_WIDTH) + LETTER_DISTANCE;
+
+// Width of the first letters of the label
+function label_width(count) = count <= 0 ? 0 : label_width(count - 1) + letter_width(label[count - 1]);
 
 // --- Pins: lie on a flat side ---
 module pins() {
@@ -219,29 +262,36 @@ module pins() {
 
 // --- Shared ---
 module frame_sketch() {
-    translate([-frame_width / 2, 0]) square([frame_width, frame_height]);
+    translate([0, frame_height / 2])
+        offset(r = CORNER_RADIUS)
+            square([frame_width, frame_height] - 2 * [CORNER_RADIUS, CORNER_RADIUS], center = true);
 }
 
 module window_sketch() {
-    translate([-window.x / 2, window_bottom]) square(window);
+    translate([0, window_bottom])
+        hull() {
+            translate([-window.x / 2, 0]) square([window.x, 1]);
+            for (side = [-1, 1])
+                translate([side * (window.x / 2 - WINDOW_RADIUS), window.y - WINDOW_RADIUS])
+                    circle(r = WINDOW_RADIUS);
+        }
 }
 
-// Half of an oval foot with rounded edges
-module foot_half() {
-    intersection() {
-        translate([0, FOOT_HEIGHT, 0])
-            rotate([90, 0, 0])
-                rounded_extrude(FOOT_HEIGHT, FOOT_ROUNDING) slot(foot_width, foot_depth);
-        translate([-foot_width, -1, 0]) cube(2 * foot_width);
-    }
+// Seen from the back half: the table touches the front edge and rises towards the back.
+// Children are drawn on the table with x along the frame and y towards the back, z points down.
+module on_table() {
+    translate([0, 0, -HALF_THICKNESS])
+        rotate([90 - LEAN_ANGLE, 0, 0]) children();
 }
 
-// Same positions in both halves: two in the foot, two at the top
+module table() {
+    on_table() translate([-frame_width, -10, 0]) cube([2 * frame_width, 60, 20]);
+}
+
+// Same positions in both halves, on the straight part of the sides
 module pin_holes() {
-    for (side = [-1, 1]) {
-        translate([side * frame_width / 2, FOOT_HEIGHT / 2, 0]) pin_hole();
-        translate([side * (frame_width - RIM) / 2, frame_height - RIM, 0]) pin_hole();
-    }
+    for (side = [-1, 1], y = [CORNER_RADIUS + 4, frame_height - CORNER_RADIUS - 4])
+        translate([side * (frame_width - RIM) / 2, y, 0]) pin_hole();
 }
 
 // Slightly wider at the opening, where the first layer gets squeezed
@@ -255,31 +305,5 @@ module tapered_block(bottom_size, top_size, height) {
     linear_extrude(height, scale = [top_size.x / bottom_size.x, top_size.y / bottom_size.y])
         square(bottom_size, center = true);
 }
-
-// --- begin: slot ---
-// Rounded slot, length is measured over the ends
-// Example: slot(30, 8);
-module slot(length, width) {
-    assert(length >= width, "length must not be smaller than width");
-    hull() {
-        translate([-(length - width) / 2, 0]) circle(d = width);
-        translate([(length - width) / 2, 0]) circle(d = width);
-    }
-}
-// --- end: slot ---
-
-// --- begin: rounded_extrude ---
-// Extrudes a 2D shape with rounded edges, outer size stays the same
-// Example: rounded_extrude(8, 2) circle(20);
-module rounded_extrude(height, radius) {
-    assert(2 * radius < height, "radius must be smaller than half the height");
-    translate([0, 0, radius])
-        minkowski() {
-            linear_extrude(height - 2 * radius)
-                offset(delta = -radius) children();
-            sphere(r = radius, $fn = 32);
-        }
-}
-// --- end: rounded_extrude ---
 
 photo_frame();

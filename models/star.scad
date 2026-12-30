@@ -1,5 +1,5 @@
 /* ---
-public_page: true
+public_page: public
 title_de: Stern
 title_en: Star
 description_de: Flacher Stern mit Rahmen, Speichen und Nabe. Zacken, Größe und Breiten sind einstellbar.

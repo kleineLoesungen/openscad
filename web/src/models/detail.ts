@@ -46,6 +46,7 @@ export function showModel(
   main.append(
     back,
     element('h1', {}, translate(model.title)),
+    ...(model.status === 'draft' ? [draftNotice()] : []),
     element('p', { class: 'lead' }, translate(model.description)),
     printSettings(model),
     sharing(model, values),
@@ -63,6 +64,9 @@ export function showModel(
     viewer?.dispose()
   }
 }
+
+const draftNotice = (): HTMLElement =>
+  element('p', { class: 'draft-notice' }, element('strong', {}, `${t('draft')}: `), t('draftText'))
 
 const supportTexts = {
   none: 'noSupports',

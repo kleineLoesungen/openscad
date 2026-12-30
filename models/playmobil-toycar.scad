@@ -1,5 +1,5 @@
 /* ---
-public_page: true
+public_page: public
 title_de: Spielzeugauto, passend für Playmobil-Figuren
 title_en: Toy car, fits Playmobil figures
 description_de: Kleines Spielzeugauto für Playmobil-Figuren.

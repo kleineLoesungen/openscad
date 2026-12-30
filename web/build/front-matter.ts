@@ -1,4 +1,10 @@
-import type { CheatsheetEntry, PrintSettings, Supports, Translated } from '../src/catalog.ts'
+import type {
+  CheatsheetEntry,
+  ModelStatus,
+  PrintSettings,
+  Supports,
+  Translated,
+} from '../src/catalog.ts'
 import { type Category, categoryKeys } from '../src/cheatsheet/categories.ts'
 import { type Platform, platformKeys, platforms } from './platforms.ts'
 
@@ -15,6 +21,7 @@ export interface SharedLink {
 }
 
 export interface ModelFrontMatter extends TemplateFrontMatter {
+  status: ModelStatus
   title: Translated
   print: PrintSettings
   links: SharedLink[]
@@ -62,20 +69,21 @@ const FRONT_MATTER = /^\s*\/\* ---\r?\n([\s\S]*?)\r?\n--- \*\/\s*/
 
 /**
  * Reads the block at the start of a model, for example with the line `title_de: Stern`.
- * @returns undefined for drafts, which means no block or `public_page: false`
- * @throws FileError if a public model has missing or unknown entries
+ * @returns undefined for private models, which means no block or `public_page: private`
+ * @throws FileError if a draft or public model has missing or unknown entries
  */
 export function readModelFrontMatter(source: string): ModelFrontMatter | undefined {
   const block = source.match(FRONT_MATTER)?.[1]
   if (block === undefined) return undefined
 
   const entries = parseEntries(block, MODEL_KEYS)
-  const isPublic = entries.get('public_page')
-  if (isPublic !== 'true' && isPublic !== 'false') {
-    throw new FileError('public_page must be true or false')
+  const status = entries.get('public_page')
+  if (status === 'private') return undefined
+  if (status !== 'draft' && status !== 'public') {
+    throw new FileError(`public_page must be private, draft or public, found "${status ?? ''}"`)
   }
-  if (isPublic === 'false') return undefined
   return {
+    status,
     title: requireTranslated(entries, 'title'),
     ...readSharedEntries(entries),
     print: readPrintSettings(entries),

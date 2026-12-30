@@ -12,7 +12,7 @@ Der Block steht ganz am Anfang der Datei:
 
 ```scad
 /* ---
-public_page: true
+public_page: public
 title_de: Stern
 title_en: Star
 description_de: Flacher Stern mit Rahmen, Speichen und Nabe.
@@ -28,7 +28,10 @@ other_links: https://example.com/star https://example.org/star
 --- */
 ```
 
-- **Entwurf:** ohne Block oder mit `public_page: false`. Entwürfe werden nicht geprüft und dürfen kaputt sein. Auf GitHub sind sie trotzdem für alle sichtbar, weil das Repo öffentlich ist.
+- **`public_page`:** drei Stufen.
+  - `private`: nicht auf der Website, ebenso Dateien ohne Block. Wird nicht geprüft und darf kaputt sein. Auf GitHub ist die Datei trotzdem für alle sichtbar, weil das Repo öffentlich ist.
+  - `draft`: auf der Website, deutlich als Entwurf gekennzeichnet und am Ende der Liste. Wird geprüft wie `public`.
+  - `public`: normal veröffentlicht.
 - **Kommentare** sind hinter einem Wert erlaubt, ohne eckige Klammern: `print_supports: none // none, bed, everywhere`.
 - **`print_supports`:** `none` (keine), `bed` (nur Druckplatte) oder `everywhere` (überall).
 - **`print_infill`** in Prozent und **`print_perimeters`** als Anzahl, beides ohne Einheit.

@@ -6,7 +6,7 @@ import { beforeEach, test } from 'node:test'
 import { publishModels } from '../build/models.ts'
 
 const FRONT_MATTER = `/* ---
-public_page: true
+public_page: public
 title_de: Würfel
 title_en: Cube
 description_de: Ein Würfel
@@ -48,11 +48,17 @@ test('publishes a public model with size, parameters and files', async () => {
   assert.deepEqual(await readdir(join(siteFolder, 'images')), ['cube.png'])
 })
 
-test('keeps drafts away from the website, even broken ones', async () => {
-  await saveModel('draft.scad', CUBE.replace('true', 'false'))
+test('keeps private models away from the website, even broken ones', async () => {
+  await saveModel('hidden.scad', CUBE.replace('public_page: public', 'public_page: private'))
   await saveModel('sketch.scad', 'cube(')
   assert.deepEqual(await publish(), [])
   assert.deepEqual(await readdir(join(siteFolder, 'models')), [])
+})
+
+test('publishes drafts, but marks them', async () => {
+  await saveModel('cube.scad', CUBE.replace('public_page: public', 'public_page: draft'))
+  const [model] = await publish()
+  assert.equal(model?.status, 'draft')
 })
 
 const rejected: [string, string, RegExp][] = [
@@ -80,7 +86,8 @@ test('reports the problems of all models at once', async () => {
 })
 
 test('renders text with a font that the website brings along', async () => {
-  const text = 'linear_extrude(1) text("Hi", font = str("Liberation ", "Serif", ":style=Bold"));'
+  const text =
+    '// text() without a font only in this comment\nlinear_extrude(1) text("Hi", font = str("Liberation ", "Serif", ":style=Bold"));'
   await saveModel('text.scad', `${FRONT_MATTER}${text}`)
   const [model] = await publish()
   assert.ok(model?.size.every((length) => length > 0))
