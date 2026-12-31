@@ -9,6 +9,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 - Modell `photo-frame`: Schalter für den Text. Voreingestellt ist jetzt „MAMA“.
 - Modell `photo-frame`: Regler für die Rahmenbreite.
 - Website: STL-Datei direkt an eine andere App teilen, wenn der Browser das kann. Dazu Hinweise zum Drucken am Handy.
+- Modell `photo-table-bar`: Fotoleiste zum Stehen, mit Schattenfuge und spitzem Nischenboden gegen eine sichtbare Linie auf der Vorderseite.
+
+### Behoben
+
+- Modell `photo-table-bar`: liegt bei jeder Höhe auf dem Druckbett. Der Regler heißt jetzt `niche_depth` statt `niche_deth`.
 
 ## [0.9.0] - 2026-12-30
 
