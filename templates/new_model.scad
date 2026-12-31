@@ -22,9 +22,6 @@ thingiverse:
 other_links:
 --- */
 
-// Short description of the model.
-// Print flat on the bed, no supports needed.
-
 // de: Modell
 /* [Model] */
 // de: Außendurchmesser (mm)
