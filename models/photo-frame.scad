@@ -6,7 +6,7 @@ description_de: Rahmen mit Fuß auf der Rückseite, das Foto wird von oben einge
 description_en: Frame with a foot at the back, the photo slides in from the top. If you like, your own text fills the width and holds without glue.
 print_supports: none
 print_infill: 15
-print_perimeters: 3
+print_perimeters: 2
 print_de: Für eine zweite Farbe im Slicer in Objekte teilen und die Buchstaben mit anderem Filament drucken.
 print_en: For a second color, split to objects in the slicer and print the letters with another filament.
 tags: decoration, photo
