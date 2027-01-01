@@ -7,7 +7,7 @@ description_en: Keeps only what all objects have in common.
 fusion_de: Kombinieren: Schnittmenge
 fusion_en: Combine: Intersect
 keywords: schnittmenge überschneidung
-related: missing-parts-in-playground
+related: missing-parts-in-playground split-body
 docs: CSG_Modelling#intersection
 --- */
 

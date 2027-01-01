@@ -10,6 +10,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/), Versionen gelten
 - Modell `photo-frame`: Regler für die Rahmenbreite.
 - Website: STL-Datei direkt an eine andere App teilen, wenn der Browser das kann. Dazu Hinweise zum Drucken am Handy.
 - Modell `photo-table-bar`: Fotoleiste zum Stehen, mit Schattenfuge und spitzem Nischenboden gegen eine sichtbare Linie auf der Vorderseite.
+- Cheatsheet: Körper teilen.
 
 ### Behoben
 
