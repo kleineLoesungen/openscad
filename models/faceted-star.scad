@@ -7,10 +7,10 @@ description_en: Faceted star with points, the same on both sides. Two identical 
 print_supports: none // none, bed, everywhere
 print_infill: 15
 print_perimeters: 3
-print_de: Die Hälften stehen auf der schmalen Schnittfläche, ein Brim gibt ihnen Halt.
-print_en: The halves stand on their narrow cut face, a brim keeps them in place.
+print_de:
+print_en:
 tags: decoration, christmas
-makerworld:
+makerworld: https://makerworld.com/de/models/3666438-your-winter-star
 printables:
 thingiverse:
 other_links:
