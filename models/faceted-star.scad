@@ -68,13 +68,13 @@ assert(inner_diameter < outer_diameter, "inner_diameter must be smaller than out
 // --- Overview: one line per part, * hides it, % makes it transparent ---
 module model() {
     half_position = height / 2 + PART_DISTANCE + pin_diameter / 2;
-    translate([0, half_position, 0]) star_half(show_hanging_hole);
+    translate([0, half_position, 0]) star_half();
     translate([0, -half_position, 0]) star_half();
     pins();
 }
 
-// --- Star half: both are the same except for the hanging hole, the cut face lies on the print bed ---
-module star_half(has_hanging_hole = false) {
+// --- Star half: both are the same, the cut face lies on the print bed ---
+module star_half() {
     rotate([0, -90, -90])
         difference() {
             intersection() {
@@ -82,7 +82,7 @@ module star_half(has_hanging_hole = false) {
                 translate([0, -outer_diameter, -height]) cube(2 * max(outer_diameter, height));
             }
             pin_holes();
-            if (has_hanging_hole) hanging_hole();
+            if (show_hanging_hole) hanging_hole();
         }
 }
 
@@ -118,11 +118,10 @@ module pin_holes() {
         }
 }
 
-// In the tip next to the cut. There the halves hang side by side and hardly pull on the pins.
+// In the tip on the cut, each half gets half of it. The star hangs straight and does not pull on the pins.
 module hanging_hole() {
-    rotate(90 - 360 / tips)
-        translate([outer_diameter / 2 - hanging_hole_from_tip, 0, 0])
-            cylinder(h = 2 * height, d = HANGING_HOLE_DIAMETER, center = true);
+    translate([0, outer_diameter / 2 - hanging_hole_from_tip, 0])
+        cylinder(h = 2 * height, d = HANGING_HOLE_DIAMETER, center = true);
 }
 
 // --- Pins: lie on a flat side, so they do not break between two layers ---
